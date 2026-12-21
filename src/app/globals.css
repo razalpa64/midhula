@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+:root {
+  --bg-cream: #f7f4ec;
+  --bg-cream-alt: #efe9dc;
+  --teal-abyss: #082b2f;
+  --teal-deep: #0e3d42;
+  --teal-mid: #165358;
+  --forest: #133a2e;
+  --forest-soft: #1c4e3e;
+  --coral: #d95f43;
+  --coral-hover: #c14c31;
+  --whatsapp: #187a4f;
+  --whatsapp-hover: #136440;
+  --ink: #102325;
+  --ink-muted: #4b6163;
+  --border-sand: #dfd7c7;
+}
+
+@theme inline {
+  --color-cream: var(--bg-cream);
+  --color-cream-alt: var(--bg-cream-alt);
+  --color-teal-abyss: var(--teal-abyss);
+  --color-teal-deep: var(--teal-deep);
+  --color-teal-mid: var(--teal-mid);
+  --color-forest: var(--forest);
+  --color-forest-soft: var(--forest-soft);
+  --color-coral: var(--coral);
+  --color-coral-hover: var(--coral-hover);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-hover: var(--whatsapp-hover);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-border-sand: var(--border-sand);
+
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-cream);
+  color: var(--ink);
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle water-caustic surface shimmer for Hero backdrop */
+@keyframes causticDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.14;
+  }
+  50% {
+    transform: translate3d(-1.5%, 1.5%, 0) scale(1.04);
+    opacity: 0.22;
+  }
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-caustic {
+  animation: causticDrift 14s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: gentleFloat 7s ease-in-out infinite;
+}
+
+/* Respect reduced motion preferences completely */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-caustic,
+  .animate-float-slow {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Accessible focus ring across light and dark surfaces */
+:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 3px;
+}
+
+/* Skip to main content helper */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--coral);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  border-radius: 0 0 0.75rem 0;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+}
