@@ -1,29 +1,32 @@
 import Image from "next/image";
 import { BRAND_INFO } from "@/data/farmData";
 import { ExternalLinkIcon, InstagramIcon, MapPinIcon } from "./Icons";
-import { CornerFillet, Reveal, ShapePillLink } from "./ShapeUI";
+import { Reveal, ShapePillLink } from "./ShapeUI";
 
 export function FarmStorySection() {
   return (
-    <section id="our-farm" className="scroll-mt-20 px-3 py-6 sm:px-6 sm:py-10 lg:px-8">
+    <section
+      id="our-farm"
+      className="scroll-mt-20 px-3 py-6 sm:px-6 sm:py-10 lg:px-8"
+    >
       <div className="mx-auto max-w-[1380px] overflow-hidden rounded-[26px] bg-[#0b0d0c] px-5 py-10 text-[#f4f5f2] sm:rounded-[36px] sm:px-10 sm:py-14 lg:px-16 lg:py-16">
-        <div className="grid items-center gap-9 lg:grid-cols-12 lg:gap-14">
-          {/* Left: Dual-Layer Dawn Farm Photography & Founder Card */}
+        <div className="grid items-start gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
+          {/* Left: Clean Dawn Farm Photography & Compact Founder Row */}
           <Reveal className="lg:col-span-6">
             <div
-              data-cursor="NOOLUVALY"
-              className="group relative overflow-hidden rounded-[28px] bg-[#131614]"
+              data-cursor="NOOLUVALLY"
+              className="group relative overflow-hidden rounded-[24px] bg-[#131614]"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden">
                 <Image
                   src="/images/previews/farm-sanctuary.jpg"
                   alt="Representative view of shade-netted freshwater breeding ponds surrounded by Kerala coconut palms"
                   fill
+                  quality={90}
                   loading="lazy"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="dual-wipe-base object-cover"
                 />
-                {/* Curtain wipe to generated golden-dawn farm view */}
                 <div
                   aria-hidden="true"
                   className="dual-wipe-overlay absolute inset-0"
@@ -32,6 +35,7 @@ export function FarmStorySection() {
                     src="/images/generated/hero-studio-farm.jpg"
                     alt=""
                     fill
+                    quality={90}
                     loading="lazy"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
@@ -39,57 +43,42 @@ export function FarmStorySection() {
                 </div>
                 <div
                   aria-hidden="true"
-                  className="dual-wipe-line pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-[#d0ff71]"
+                  className="dual-wipe-line pointer-events-none absolute inset-x-0 h-[3px] bg-[#d0ff71] shadow-[0_0_12px_rgba(208,255,113,0.85)]"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
                 />
 
-                {/* Bottom-Left Concave Inverted Corner Cutout */}
-                <div className="absolute bottom-0 left-0 z-10">
-                  <div className="relative flex items-center gap-2 rounded-tr-[22px] bg-[#0b0d0c] pb-2 pl-3 pr-4 pt-3">
-                    <CornerFillet
-                      size={20}
-                      fill="#0b0d0c"
-                      className="absolute -top-[20px] left-0 -rotate-90"
-                    />
-                    <CornerFillet
-                      size={20}
-                      fill="#0b0d0c"
-                      className="absolute -right-[20px] bottom-0 -rotate-90"
-                    />
-                    <MapPinIcon className="h-3.5 w-3.5 text-[#d0ff71]" />
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-white/90">
-                      Representative Farm Pond Visual
-                    </span>
-                  </div>
-                </div>
+                <span className="absolute bottom-3.5 left-3.5 z-10 inline-flex items-center gap-2 rounded-full bg-black/60 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-white/95 backdrop-blur-md">
+                  <MapPinIcon className="h-3.5 w-3.5 text-[#d0ff71]" />
+                  <span>Representative Farm Pond Visual</span>
+                </span>
               </div>
             </div>
 
-            {/* Founder Attribution Card */}
-            <div className="mt-5 flex flex-col gap-4 rounded-[24px] border border-white/10 bg-[#141715] p-5 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-center gap-4">
-                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-white/15 bg-[#0b0d0c]">
+            {/* Clean Founder Strip */}
+            <div className="mt-4 flex flex-col gap-3 rounded-[20px] border border-white/10 bg-[#141715] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+              <div className="flex items-center gap-3.5">
+                <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-white/15 bg-[#0b0d0c]">
                   <Image
                     src="/images/brand/logo-transparent.png"
                     alt="Midhula Farm Hut official brand mark"
                     fill
                     loading="lazy"
-                    sizes="56px"
+                    sizes="48px"
                     className="object-contain p-0.5"
                   />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#d0ff71]">
                     Founder Profile
                   </p>
-                  <p className="mt-0.5 text-lg font-medium tracking-tight text-white">
+                  <p className="truncate text-base font-medium tracking-tight text-white">
                     {BRAND_INFO.founderHandle}
                   </p>
-                  <p className="text-xs text-white/60">
-                    Nooluvally, Chembuchira · Thrissur, Kerala
+                  <p className="text-xs text-white/55">
+                    Nooluvally, Chembuchira · Thrissur
                   </p>
                 </div>
               </div>
@@ -98,42 +87,42 @@ export function FarmStorySection() {
                 href={BRAND_INFO.founderInstagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition-all duration-300 hover:border-[#d0ff71] hover:bg-[#d0ff71] hover:text-[#0b0d0c]"
+                className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-[#d0ff71] hover:bg-[#d0ff71] hover:text-[#0b0d0c]"
               >
                 <InstagramIcon className="h-4 w-4" />
-                <span>Founder on Instagram</span>
+                <span>Instagram</span>
               </a>
             </div>
           </Reveal>
 
           {/* Right: Editorial Origin Story */}
-          <Reveal delay={100} className="lg:col-span-6">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#d0ff71]">
-              (03) — Our Farm Story
+          <Reveal delay={80} className="lg:col-span-6">
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#d0ff71] sm:text-[11px]">
+              Our Farm Story
             </p>
-            <h2 className="mt-3 text-[clamp(2.1rem,4vw,3.75rem)] font-medium leading-[0.98] tracking-[-0.04em] text-white">
+            <h2 className="mt-2.5 text-[clamp(2rem,4vw,3.5rem)] font-medium leading-[1.0] tracking-[-0.04em] text-white">
               Built from passion, named in honour of{" "}
               <span className="font-serif italic font-normal text-[#d0ff71]">
                 Midhula
               </span>
             </h2>
 
-            <blockquote className="mt-6 rounded-[20px] border border-white/10 bg-[#141715] p-5 sm:mt-7 sm:rounded-[24px] sm:p-6">
-              <p className="font-serif text-xl italic leading-[1.35] text-white/95 sm:text-2xl">
+            <blockquote className="mt-6 border-l-2 border-[#d0ff71] pl-5 sm:mt-7">
+              <p className="font-serif text-xl italic leading-[1.38] text-white/95 sm:text-2xl">
                 &ldquo;{BRAND_INFO.storyQuote}&rdquo;
               </p>
-              <footer className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3.5 text-xs text-white/60">
-                <span className="font-mono text-[10px] uppercase tracking-wider sm:text-xs">
-                  Official Midhula Farm Hut Community Post
+              <footer className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/55">
+                <span className="font-mono text-[10px] uppercase tracking-wider">
+                  Official Community Post
                 </span>
                 <a
                   href={BRAND_INFO.storyQuoteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-semibold text-[#d0ff71] underline-offset-4 hover:underline"
+                  className="inline-flex items-center gap-1 font-semibold text-[#d0ff71] underline-offset-4 hover:underline"
                 >
                   <span>View post</span>
-                  <ExternalLinkIcon className="h-3.5 w-3.5" />
+                  <ExternalLinkIcon className="h-3 w-3" />
                 </a>
               </footer>
             </blockquote>
@@ -166,7 +155,7 @@ export function FarmStorySection() {
                 label="Find Farm on Google Maps"
                 variant="lime"
                 external
-                cursorText="MAPS ↗"
+                cursorText="MAPS"
                 className="w-full sm:w-auto"
                 icon={<MapPinIcon className="h-4 w-4" />}
               />
