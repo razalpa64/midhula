@@ -5,8 +5,8 @@ import { CornerFillet, Reveal, ShapePillLink } from "./ShapeUI";
 
 export function FarmStorySection() {
   return (
-    <section id="our-farm" className="scroll-mt-24 px-3 py-8 sm:px-5 sm:py-12">
-      <div className="mx-auto max-w-[1440px] overflow-hidden rounded-[32px] bg-[#0b0d0c] px-6 py-14 text-[#f4f5f2] sm:rounded-[40px] sm:px-10 sm:py-20 lg:px-16 lg:py-24">
+    <section id="our-farm" className="scroll-mt-24 px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
+      <div className="mx-auto max-w-[1380px] overflow-hidden rounded-[32px] bg-[#0b0d0c] px-6 py-16 text-[#f4f5f2] sm:rounded-[40px] sm:px-12 sm:py-24 lg:px-20 lg:py-28">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left: Dual-Layer Dawn Farm Photography & Founder Card */}
           <Reveal className="lg:col-span-6">

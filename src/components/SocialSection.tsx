@@ -14,9 +14,9 @@ export function SocialSection() {
   return (
     <section
       id="community"
-      className="scroll-mt-24 px-3 py-14 sm:px-5 sm:py-24"
+      className="scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-32"
     >
-      <div className="mx-auto max-w-[1440px]">
+      <div className="mx-auto max-w-[1380px]">
         <Reveal>
           <div className="max-w-3xl">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
@@ -113,17 +113,17 @@ export function SocialSection() {
         </div>
 
         {/* Curated Community Highlights Grid */}
-        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {COMMUNITY_HIGHLIGHTS.map((item) => (
             <a
               key={item.id}
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              data-cursor="OPEN ↗"
-              className="group flex flex-col overflow-hidden rounded-[26px] border border-[var(--border-subtle)] bg-[var(--surface-card)] transition-all duration-500 ease-shape hover:-translate-y-1 hover:border-[#d0ff71] hover:shadow-[0_22px_50px_-22px_rgba(0,0,0,0.22)]"
+              data-cursor="OPEN"
+              className="group flex flex-col"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0b0d0c]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[24px] bg-[#0b0d0c]">
                 {item.videoId ? (
                   <YouTubeThumb
                     videoId={item.videoId}
@@ -135,6 +135,7 @@ export function SocialSection() {
                     src={item.fallbackImage}
                     alt={item.title}
                     fill
+                    quality={90}
                     loading="lazy"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="dual-wipe-base object-cover"
@@ -142,43 +143,35 @@ export function SocialSection() {
                 )}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/15"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"
                 />
 
                 {/* Top-Left Cutout Platform Tag */}
                 <div className="absolute left-0 top-0 z-10">
-                  <div className="relative rounded-br-[18px] bg-[var(--surface-card)] pb-2 pl-3.5 pr-3 pt-2 transition-colors duration-450">
+                  <div className="relative rounded-br-[18px] bg-[var(--surface-bg)] pb-2 pl-3.5 pr-3 pt-2 transition-colors duration-450">
                     <span className="text-[11px] font-semibold text-[var(--text-main)]">
                       {item.platform}
                     </span>
                     <CornerFillet
                       size={16}
-                      fill="var(--surface-card)"
                       className="absolute -right-[16px] top-0"
                     />
                     <CornerFillet
                       size={16}
-                      fill="var(--surface-card)"
                       className="absolute -bottom-[16px] left-0"
                     />
                   </div>
                 </div>
-
-                {item.isRepresentativeVisual && (
-                  <span className="absolute bottom-2.5 left-3.5 rounded-full bg-black/65 px-2.5 py-0.5 font-mono text-[10px] text-white/90 backdrop-blur-sm">
-                    Representative Visual · Tap for Original Post
-                  </span>
-                )}
               </div>
 
-              <div className="flex flex-1 flex-col p-5">
-                <h3 className="text-xl font-medium leading-snug tracking-[-0.025em] text-[var(--text-main)]">
+              <div className="flex flex-1 flex-col pt-5">
+                <h3 className="text-lg font-medium leading-snug tracking-[-0.02em] text-[var(--text-main)] sm:text-xl">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
                   {item.excerpt}
                 </p>
-                <div className="mt-auto flex items-center justify-between border-t border-[var(--border-subtle)] pt-4 text-xs font-semibold text-[var(--text-main)]">
+                <div className="mt-auto flex items-center gap-1.5 pt-4 text-xs font-semibold text-[var(--text-main)]">
                   <span>{item.ctaLabel}</span>
                   <ExternalLinkIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </div>

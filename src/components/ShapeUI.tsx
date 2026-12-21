@@ -116,7 +116,7 @@ export function ShapePillLink({
  * Scroll-linked #D0FF71 top reading progress bar.
  */
 export function ScrollProgressRail() {
-  const [progress, setProgress] = useState(0);
+  const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let rafId = 0;
@@ -124,8 +124,11 @@ export function ScrollProgressRail() {
       const scrollTop = window.scrollY;
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
-      setProgress(pct);
+      const pct =
+        docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+      if (barRef.current) {
+        barRef.current.style.transform = `scaleX(${pct})`;
+      }
       rafId = 0;
     };
 
@@ -137,8 +140,10 @@ export function ScrollProgressRail() {
 
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, []);
@@ -146,11 +151,12 @@ export function ScrollProgressRail() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 right-0 top-0 z-50 h-[3px] bg-transparent"
+      className="pointer-events-none fixed left-0 right-0 top-0 z-50 h-[2.5px] bg-transparent"
     >
       <div
-        className="h-full origin-left bg-[#d0ff71] shadow-[0_0_10px_rgba(208,255,113,0.65)] transition-transform duration-100 ease-out"
-        style={{ transform: `scaleX(${progress})` }}
+        ref={barRef}
+        className="h-full origin-left bg-[#d0ff71] shadow-[0_0_8px_rgba(208,255,113,0.6)]"
+        style={{ transform: "scaleX(0)" }}
       />
     </div>
   );
@@ -184,7 +190,7 @@ export function Reveal({
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
     );
 
     observer.observe(el);
@@ -204,12 +210,31 @@ export function Reveal({
 
 /**
  * Desktop-only floating magnetic label cursor inspired by MadeByShape.
- * Activates only on elements with `data-cursor="LABEL"`.
+ * Fixes:
+ * - Zero fly-in from offscreen on first move (snaps immediately on initial pointer entry).
+ * - Scroll-synced label lookup via document.elementFromPoint (never stuck on stale labels).
+ * - Preserves display text while fading out (no empty lime-dot flash).
+ * - Safely guards non-Element targets, input fields, blur, and visibilitychange.
+ * - Demand-driven rAF loop (zero wasted frames when idle).
  */
 export function CustomCursor() {
   const pillRef = useRef<HTMLDivElement>(null);
-  const posRef = useRef({ x: -120, y: -120, tx: -120, ty: -120 });
-  const [label, setLabel] = useState<string | null>(null);
+  const stateRef = useRef({
+    x: 0,
+    y: 0,
+    tx: 0,
+    ty: 0,
+    clientX: -1,
+    clientY: -1,
+    initialized: false,
+    rafId: 0,
+    activeLabel: null as string | null,
+  });
+
+  const [cursorState, setCursorState] = useState<{
+    visible: boolean;
+    text: string;
+  }>({ visible: false, text: "" });
 
   useEffect(() => {
     if (
@@ -220,36 +245,108 @@ export function CustomCursor() {
       return;
     }
 
-    let rafId = 0;
+    const s = stateRef.current;
+
+    const applyLabel = (next: string | null) => {
+      if (next === s.activeLabel) return;
+      s.activeLabel = next;
+      if (next) {
+        setCursorState({ visible: true, text: next });
+      } else {
+        setCursorState((prev) => ({ ...prev, visible: false }));
+      }
+    };
+
+    const resolveCursorLabel = (el: Element | null): string | null => {
+      if (!el) return null;
+      if (el.closest("input, textarea, select, [contenteditable='true']")) {
+        return null;
+      }
+      const tagged = el.closest("[data-cursor]");
+      if (!tagged) return null;
+      return tagged.getAttribute("data-cursor") || null;
+    };
+
+    const applyTransform = () => {
+      if (pillRef.current) {
+        pillRef.current.style.transform = `translate3d(${s.x}px, ${s.y}px, 0) translate(-50%, -135%)`;
+      }
+    };
 
     const tick = () => {
-      const p = posRef.current;
-      p.x += (p.tx - p.x) * 0.18;
-      p.y += (p.ty - p.y) * 0.18;
-      if (pillRef.current) {
-        pillRef.current.style.transform = `translate3d(${p.x}px, ${p.y}px, 0) translate(-50%, -50%)`;
+      const dx = s.tx - s.x;
+      const dy = s.ty - s.y;
+      if (Math.abs(dx) < 0.2 && Math.abs(dy) < 0.2) {
+        s.x = s.tx;
+        s.y = s.ty;
+        applyTransform();
+        s.rafId = 0;
+        return;
       }
-      rafId = window.requestAnimationFrame(tick);
+      s.x += dx * 0.22;
+      s.y += dy * 0.22;
+      applyTransform();
+      s.rafId = window.requestAnimationFrame(tick);
     };
 
-    const onMove = (e: MouseEvent) => {
-      posRef.current.tx = e.clientX;
-      posRef.current.ty = e.clientY;
-      const target = (e.target as HTMLElement | null)?.closest("[data-cursor]");
-      const nextLabel = target?.getAttribute("data-cursor") || null;
-      setLabel((prev) => (prev === nextLabel ? prev : nextLabel));
+    const scheduleTick = () => {
+      if (!s.rafId) {
+        s.rafId = window.requestAnimationFrame(tick);
+      }
     };
 
-    const onLeave = () => setLabel(null);
+    const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") {
+        applyLabel(null);
+        return;
+      }
 
-    rafId = window.requestAnimationFrame(tick);
-    window.addEventListener("mousemove", onMove, { passive: true });
-    document.addEventListener("mouseleave", onLeave);
+      s.clientX = e.clientX;
+      s.clientY = e.clientY;
+      s.tx = e.clientX;
+      s.ty = e.clientY;
+
+      if (!s.initialized) {
+        s.initialized = true;
+        s.x = e.clientX;
+        s.y = e.clientY;
+        applyTransform();
+      } else {
+        scheduleTick();
+      }
+
+      const targetEl =
+        e.target instanceof Element
+          ? e.target
+          : document.elementFromPoint(e.clientX, e.clientY);
+      applyLabel(resolveCursorLabel(targetEl));
+    };
+
+    const onScroll = () => {
+      if (!s.initialized || s.clientX < 0 || s.clientY < 0) return;
+      const elUnderPointer = document.elementFromPoint(s.clientX, s.clientY);
+      applyLabel(resolveCursorLabel(elUnderPointer));
+    };
+
+    const hideCursor = () => applyLabel(null);
+
+    const onVisibilityChange = () => {
+      if (document.hidden) hideCursor();
+    };
+
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("blur", hideCursor);
+    document.documentElement.addEventListener("mouseleave", hideCursor);
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     return () => {
-      window.cancelAnimationFrame(rafId);
-      window.removeEventListener("mousemove", onMove);
-      document.removeEventListener("mouseleave", onLeave);
+      if (s.rafId) window.cancelAnimationFrame(s.rafId);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("blur", hideCursor);
+      document.documentElement.removeEventListener("mouseleave", hideCursor);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, []);
 
@@ -257,11 +354,11 @@ export function CustomCursor() {
     <div
       ref={pillRef}
       aria-hidden="true"
-      className={`pointer-events-none fixed left-0 top-0 z-[60] hidden items-center gap-1.5 rounded-full bg-[#d0ff71] px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0b0d0c] shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition-[opacity,scale] duration-300 ease-shape md:inline-flex ${
-        label ? "scale-100 opacity-100" : "scale-50 opacity-0"
+      className={`pointer-events-none fixed left-0 top-0 z-[60] hidden items-center rounded-full bg-[#d0ff71] px-3.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-[#0b0d0c] shadow-[0_12px_28px_rgba(0,0,0,0.28)] transition-opacity duration-200 ease-shape md:inline-flex ${
+        cursorState.visible ? "opacity-100" : "opacity-0"
       }`}
     >
-      <span>{label}</span>
+      <span>{cursorState.text}</span>
     </div>
   );
 }

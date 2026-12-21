@@ -7,10 +7,10 @@ export function DeliverySection() {
   return (
     <section
       id="delivery"
-      className="scroll-mt-24 px-3 py-14 sm:px-5 sm:py-24"
+      className="scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-32"
     >
-      <div className="mx-auto max-w-[1440px]">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+      <div className="mx-auto max-w-[1380px]">
+        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
           {/* Left: Process Steps */}
           <Reveal className="lg:col-span-7">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">

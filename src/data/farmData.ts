@@ -147,40 +147,20 @@ export const HERO_SCENES: HeroScene[] = [
     id: "guppies-stage",
     index: "01",
     label: "Fancy Guppies",
-    caption: "Vibrant locally-bred strains in sunlit planted tanks",
+    caption: "Locally-bred ornamental strains in sunlit planted tanks",
     imageSrc: "/images/previews/hero-aquatic.jpg",
     imageAlt:
       "Vibrant ornamental fancy guppies swimming among lush aquatic Vallisneria plants in clear deep-teal water",
-    objectPosition: "72% center",
-  },
-  {
-    id: "betta-stage",
-    index: "02",
-    label: "Galaxy Betta",
-    caption: "Studio portrait of iridescent ornamental betta scales",
-    imageSrc: "/images/generated/alt-betta.jpg",
-    imageAlt:
-      "Studio underwater portrait of a Galaxy Multicolour Plakat betta with iridescent electric blue, magenta, and emerald scales against obsidian black water",
-    objectPosition: "center center",
+    objectPosition: "68% center",
   },
   {
     id: "farm-stage",
-    index: "03",
+    index: "02",
     label: "Thrissur Farm",
-    caption: "Dawn over shade-netted freshwater breeding ponds",
+    caption: "Morning light over our shade-netted breeding ponds in Nooluvally",
     imageSrc: "/images/generated/hero-studio-farm.jpg",
     imageAlt:
       "Architectural dawn view of shade-netted freshwater ornamental fish breeding ponds framed by Kerala coconut palms",
-    objectPosition: "center center",
-  },
-  {
-    id: "zebra-stage",
-    index: "04",
-    label: "Green Zebra",
-    caption: "Schooling glow danios — our 235K+ view breeding guide star",
-    imageSrc: "/images/generated/alt-green-zebra.jpg",
-    imageAlt:
-      "School of five glowing lime-green Zebra danios swimming diagonally through deep matte obsidian black water",
     objectPosition: "center center",
   },
 ];

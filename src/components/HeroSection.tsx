@@ -3,41 +3,42 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { BRAND_INFO, HERO_SCENES } from "@/data/farmData";
-import {
-  ArrowRightIcon,
-  ArrowUpRightIcon,
-  MapPinIcon,
-  WhatsAppIcon,
-} from "./Icons";
+import { ArrowRightIcon, MapPinIcon, WhatsAppIcon } from "./Icons";
 import { CornerFillet, ShapePillLink } from "./ShapeUI";
 
 const SCENE_DURATION_MS = 6000;
 
 export function HeroSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [prevIndex, setPrevIndex] = useState(0);
-  const [scrollY, setScrollY] = useState(0);
-  const stageRef = useRef<HTMLDivElement>(null);
+  const [sceneState, setSceneState] = useState({ active: 0, prev: 0 });
+  const parallaxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
-      setActiveIndex((current) => {
-        setPrevIndex(current);
-        return (current + 1) % HERO_SCENES.length;
-      });
+      setSceneState((s) => ({
+        prev: s.active,
+        active: (s.active + 1) % HERO_SCENES.length,
+      }));
     }, SCENE_DURATION_MS);
     return () => window.clearInterval(timer);
-  }, [activeIndex]);
+  }, [sceneState.active]);
 
+  // Direct DOM parallax — zero React re-renders during scroll
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let rafId = 0;
-    const onScroll = () => {
-      if (rafId) return;
-      rafId = window.requestAnimationFrame(() => {
-        setScrollY(Math.min(window.scrollY, 800));
-        rafId = 0;
-      });
+
+    const applyParallax = () => {
+      if (parallaxRef.current) {
+        const y = Math.min(window.scrollY, 700) * 0.08;
+        parallaxRef.current.style.transform = `translate3d(0, ${y}px, 0)`;
+      }
+      rafId = 0;
     };
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(applyParallax);
+    };
+
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
@@ -46,92 +47,82 @@ export function HeroSection() {
   }, []);
 
   const handleSelectScene = (index: number) => {
-    if (index === activeIndex) return;
-    setPrevIndex(activeIndex);
-    setActiveIndex(index);
+    setSceneState((s) => (s.active === index ? s : { prev: s.active, active: index }));
   };
 
-  const activeScene = HERO_SCENES[activeIndex];
-  const parallaxY = scrollY * 0.14;
-  const parallaxScale = 1 + scrollY * 0.00018;
+  const activeScene = HERO_SCENES[sceneState.active];
+  const totalStr = String(HERO_SCENES.length).padStart(2, "0");
 
   return (
     <section
       id="home"
-      className="relative px-3 pb-10 pt-5 sm:px-5 sm:pb-14 sm:pt-8"
+      className="relative px-4 pb-16 pt-8 sm:px-6 sm:pb-24 sm:pt-12 lg:px-8"
     >
-      <div className="mx-auto max-w-[1440px]">
-        {/* Editorial Monumental Top Grid */}
-        <div className="grid items-end gap-6 pb-7 lg:grid-cols-12 lg:pb-9">
+      <div className="mx-auto max-w-[1380px]">
+        {/* Calm, Airy Editorial Headline */}
+        <div className="grid items-end gap-8 pb-10 lg:grid-cols-12 lg:pb-14">
           <div className="lg:col-span-8">
-            <div className="mb-4 flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-card)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-main)]">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#68d94b] opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#4abf2b]" />
-                </span>
-                <span>Live Ornamental Fish Farm</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface-muted)] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--text-muted)]">
-                <MapPinIcon className="h-3.5 w-3.5 text-[var(--text-main)]" />
-                <span>{BRAND_INFO.shortLocation}</span>
-              </span>
-            </div>
+            <p className="mb-5 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
+              <MapPinIcon className="h-3.5 w-3.5 text-[var(--text-main)]" />
+              <span>{BRAND_INFO.shortLocation}</span>
+            </p>
 
-            <h1 className="text-[clamp(2.65rem,6.6vw,6.25rem)] font-medium leading-[0.94] tracking-[-0.045em] text-[var(--text-main)]">
+            <h1 className="text-[clamp(2.6rem,6vw,5.6rem)] font-medium leading-[0.98] tracking-[-0.04em] text-[var(--text-main)]">
               The colourful world of{" "}
-              <span className="font-serif italic font-normal tracking-[-0.02em]">
+              <span className="font-serif italic font-normal tracking-[-0.015em]">
                 Midhula Farm Hut
               </span>
             </h1>
           </div>
 
-          <div className="flex flex-col justify-end gap-5 lg:col-span-4 lg:pb-2">
+          <div className="flex flex-col gap-6 lg:col-span-4 lg:pb-2">
             <p className="max-w-md text-[15px] leading-relaxed text-[var(--text-muted)] sm:text-base">
               Discover vibrant ornamental fish from our farm in Thrissur,
-              Kerala. Explore our varieties, Malayalam care guides, and enquire
-              directly about current availability.
+              Kerala. Explore varieties and enquire about current availability.
             </p>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-3">
               <ShapePillLink
                 href="#collection"
                 label="Explore Fish"
                 variant="lime"
-                cursorText="EXPLORE"
                 icon={<ArrowRightIcon className="h-4 w-4" />}
               />
               <ShapePillLink
                 href={BRAND_INFO.defaultWhatsappUrl}
-                label="Order on WhatsApp"
+                label="WhatsApp"
                 variant="outline"
                 external
-                cursorText="CHAT ↗"
                 icon={<WhatsAppIcon className="h-4 w-4" />}
               />
             </div>
           </div>
         </div>
 
-        {/* Monumental Rounded Showreel Frame with MadeByShape Inverted Corner Cutouts */}
+        {/* Crisp Native 16:9 Showreel Stage (Zero competing corner clutter) */}
         <div
-          ref={stageRef}
           data-cursor="NEXT SCENE"
+          role="button"
+          tabIndex={0}
+          aria-label={`Hero showcase: ${activeScene.label}. Activate to view next scene.`}
           onClick={() =>
-            handleSelectScene((activeIndex + 1) % HERO_SCENES.length)
+            handleSelectScene((sceneState.active + 1) % HERO_SCENES.length)
           }
-          className="group relative aspect-[16/11] w-full cursor-pointer overflow-hidden rounded-[28px] bg-[#0b0d0c] sm:aspect-[16/9] lg:aspect-[21/10] sm:rounded-[36px]"
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              handleSelectScene((sceneState.active + 1) % HERO_SCENES.length);
+            }
+          }}
+          className="relative aspect-[16/9] max-h-[700px] w-full cursor-pointer overflow-hidden rounded-[28px] bg-[#0b0d0c] sm:rounded-[36px]"
         >
-          {/* Animated Multi-Scene Curtain Wipe Stack */}
           <div
-            className="absolute inset-0 will-change-transform"
-            style={{
-              transform: `translate3d(0, ${parallaxY}px, 0) scale(${parallaxScale})`,
-            }}
+            ref={parallaxRef}
+            className="absolute -top-6 bottom-0 left-0 right-0 will-change-transform"
           >
             {HERO_SCENES.map((scene, idx) => {
-              const isActive = idx === activeIndex;
-              const isPrev = idx === prevIndex && idx !== activeIndex;
+              const isActive = idx === sceneState.active;
+              const isPrev = idx === sceneState.prev && idx !== sceneState.active;
 
               return (
                 <div
@@ -144,7 +135,7 @@ export function HeroSection() {
                       ? "inset(0% 0% 0% 0%)"
                       : "inset(0% 0% 0% 100%)",
                     transition: isActive
-                      ? "clip-path 0.95s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.6s ease"
+                      ? "clip-path 0.9s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.55s ease"
                       : "none",
                   }}
                   className={`absolute inset-0 overflow-hidden ${
@@ -155,175 +146,75 @@ export function HeroSection() {
                     src={scene.imageSrc}
                     alt={scene.imageAlt}
                     fill
+                    unoptimized
                     priority={idx === 0}
-                    sizes="(max-width: 1440px) 100vw, 1440px"
+                    sizes="(max-width: 1440px) 100vw, 1380px"
                     style={{ objectPosition: scene.objectPosition ?? "center" }}
                     className={`object-cover ${
-                      isActive ? "animate-ken-burns" : "scale-105"
+                      isActive ? "animate-ken-burns" : "scale-100"
                     }`}
                   />
-                  {/* Subtle editorial readability gradient */}
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/15"
+                    className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"
                   />
                 </div>
               );
             })}
           </div>
 
-          {/* Top-Left Inverted Corner Cutout Tab — Brand Meta */}
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="absolute left-0 top-0 z-10 hidden sm:block"
-          >
-            <div className="relative flex items-center gap-3 rounded-br-[24px] bg-[var(--surface-bg)] px-5 pb-3 pt-2 text-[var(--text-main)] transition-colors duration-450">
-              <div className="relative h-9 w-9 overflow-hidden rounded-full border border-black/10 bg-[#0b0d0c]">
-                <Image
-                  src="/images/brand/logo-transparent.png"
-                  alt="Midhula Farm Hut Crest"
-                  fill
-                  sizes="36px"
-                  className="object-contain p-0.5"
-                />
-              </div>
-              <div className="leading-tight">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em]">
-                  91.6K YT · 28.7K+ IG
-                </p>
-                <p className="text-xs text-[var(--text-muted)]">
-                  729 fish care &amp; breeding videos
-                </p>
-              </div>
-              {/* Right Concave Fillet */}
-              <CornerFillet
-                size={24}
-                className="absolute -right-[24px] top-0"
-              />
-              {/* Bottom Concave Fillet */}
-              <CornerFillet
-                size={24}
-                className="absolute -bottom-[24px] left-0"
-              />
-            </div>
-          </div>
-
-          {/* Top-Right Orbital Badge */}
-          <a
-            href="#collection"
-            onClick={(e) => e.stopPropagation()}
-            aria-label="Scroll to fish collection"
-            className="absolute right-4 top-4 z-10 hidden h-24 w-24 items-center justify-center rounded-full border border-white/20 bg-black/35 backdrop-blur-md transition-transform duration-500 ease-shape hover:scale-105 hover:border-[#d0ff71] md:flex"
-          >
-            <svg
-              viewBox="0 0 100 100"
-              className="animate-spin-slow h-20 w-20 text-white/90"
-              aria-hidden="true"
-            >
-              <defs>
-                <path
-                  id="heroOrbitPath"
-                  d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
-                />
-              </defs>
-              <text
-                fill="currentColor"
-                fontSize="8.8"
-                fontWeight="600"
-                letterSpacing="2.4"
-              >
-                <textPath href="#heroOrbitPath">
-                  MIDHULA FARM HUT • THRISSUR •
-                </textPath>
-              </text>
-            </svg>
-            <span className="absolute inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#d0ff71] text-[#0b0d0c]">
-              <ArrowUpRightIcon className="h-4 w-4" />
-            </span>
-          </a>
-
-          {/* Bottom-Left Active Scene Caption */}
-          <div className="absolute bottom-5 left-5 z-10 max-w-md pr-4 text-white sm:bottom-8 sm:left-8">
-            <p className="inline-flex items-center gap-2 rounded-full bg-black/45 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-[#d0ff71] backdrop-blur-md">
-              <span>{activeScene.index} / 04</span>
-              <span className="text-white/40">•</span>
-              <span className="text-white">{activeScene.label}</span>
+          {/* Minimal Bottom-Left Caption */}
+          <div className="pointer-events-none absolute bottom-6 left-6 z-10 max-w-md pr-6 text-white sm:bottom-9 sm:left-9">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#d0ff71]">
+              {activeScene.index} / {totalStr} — {activeScene.label}
             </p>
-            <p className="mt-2.5 text-base font-medium leading-snug text-white/95 sm:text-xl">
+            <p className="mt-2 text-base font-medium leading-snug text-white/95 sm:text-xl">
               {activeScene.caption}
             </p>
-            <p className="mt-1 text-[11px] font-mono uppercase tracking-wider text-white/60">
-              {BRAND_INFO.primaryPhoneDisplay} · Kerala &amp; All-India Live Fish Courier · Representative Showcase
-            </p>
           </div>
 
-          {/* Bottom-Right Inverted Corner Cutout Tab — Interactive Scene Switcher */}
+          {/* Minimal Bottom-Right Concave Cutout Scene Switcher */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="absolute bottom-0 right-0 z-10 hidden sm:block"
+            className="absolute bottom-0 right-0 z-10"
           >
-            <div className="relative flex items-center gap-2 rounded-tl-[26px] bg-[var(--surface-bg)] px-4 pb-2 pt-3 transition-colors duration-450">
-              {/* Top-Right Concave Fillet */}
+            <div className="relative flex items-center gap-2 rounded-tl-[24px] bg-[var(--surface-bg)] pb-2 pl-4 pr-2 pt-3 transition-colors duration-450">
               <CornerFillet
-                size={24}
-                className="absolute -top-[24px] right-0 rotate-180"
+                size={22}
+                className="absolute -top-[22px] right-0 rotate-180"
               />
-              {/* Bottom-Left Concave Fillet */}
               <CornerFillet
-                size={24}
-                className="absolute -left-[24px] bottom-0 rotate-180"
+                size={22}
+                className="absolute -left-[22px] bottom-0 rotate-180"
               />
 
               {HERO_SCENES.map((scene, idx) => {
-                const isActive = idx === activeIndex;
+                const isActive = idx === sceneState.active;
                 return (
                   <button
                     key={scene.id}
                     type="button"
                     aria-label={`View scene ${scene.index}: ${scene.label}`}
                     onClick={() => handleSelectScene(idx)}
-                    className={`group/tab relative flex flex-col items-start overflow-hidden rounded-full px-3.5 py-2 text-left transition-all duration-300 ease-shape ${
+                    className={`relative overflow-hidden rounded-full px-4 py-2 font-mono text-[11px] font-semibold tracking-wider transition-colors duration-300 ${
                       isActive
                         ? "bg-[#0b0d0c] text-white dark:bg-[#d0ff71] dark:text-[#0b0d0c]"
                         : "bg-[var(--surface-muted)] text-[var(--text-muted)] hover:text-[var(--text-main)]"
                     }`}
                   >
-                    <span className="font-mono text-[10px] font-semibold leading-none tracking-wider">
-                      {scene.index}
-                    </span>
-                    <span className="mt-1 text-[11px] font-semibold leading-none">
-                      {scene.label.split(" ")[0]}
+                    <span>
+                      {scene.index} · {scene.label.split(" ")[0]}
                     </span>
                     {isActive && (
                       <span
-                        key={activeIndex}
-                        className="animate-hero-progress absolute bottom-0 left-0 right-0 h-[3px] bg-[#d0ff71] dark:bg-[#0b0d0c]"
+                        key={sceneState.active}
+                        className="animate-hero-progress absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#d0ff71] dark:bg-[#0b0d0c]"
                       />
                     )}
                   </button>
                 );
               })}
             </div>
-          </div>
-
-          {/* Mobile Scene Switcher Dots */}
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="absolute bottom-4 right-4 z-10 flex items-center gap-1.5 sm:hidden"
-          >
-            {HERO_SCENES.map((scene, idx) => (
-              <button
-                key={scene.id}
-                type="button"
-                aria-label={`View scene ${scene.label}`}
-                onClick={() => handleSelectScene(idx)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  idx === activeIndex
-                    ? "w-7 bg-[#d0ff71]"
-                    : "w-1.5 bg-white/50"
-                }`}
-              />
-            ))}
           </div>
         </div>
       </div>

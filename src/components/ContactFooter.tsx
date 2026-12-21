@@ -35,9 +35,9 @@ export function ContactFooter() {
   return (
     <footer
       id="contact"
-      className="scroll-mt-24 px-3 pb-5 pt-4 sm:px-5 sm:pb-6"
+      className="scroll-mt-24 px-4 pb-6 pt-8 sm:px-6 sm:pb-8 lg:px-8"
     >
-      <div className="mx-auto max-w-[1440px] overflow-hidden rounded-[32px] bg-[#0b0d0c] px-6 pb-8 pt-14 text-[#f4f5f2] sm:rounded-[40px] sm:px-10 sm:pt-20 lg:px-16">
+      <div className="mx-auto max-w-[1380px] overflow-hidden rounded-[32px] bg-[#0b0d0c] px-6 pb-10 pt-16 text-[#f4f5f2] sm:rounded-[40px] sm:px-12 sm:pt-24 lg:px-20">
         {/* Monumental Footer Headline */}
         <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-12 lg:flex-row lg:items-end">
           <div>
