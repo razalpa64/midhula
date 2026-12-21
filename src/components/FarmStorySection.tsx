@@ -5,9 +5,9 @@ import { CornerFillet, Reveal, ShapePillLink } from "./ShapeUI";
 
 export function FarmStorySection() {
   return (
-    <section id="our-farm" className="scroll-mt-24 px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
-      <div className="mx-auto max-w-[1380px] overflow-hidden rounded-[32px] bg-[#0b0d0c] px-6 py-16 text-[#f4f5f2] sm:rounded-[40px] sm:px-12 sm:py-24 lg:px-20 lg:py-28">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+    <section id="our-farm" className="scroll-mt-20 px-3 py-6 sm:px-6 sm:py-10 lg:px-8">
+      <div className="mx-auto max-w-[1380px] overflow-hidden rounded-[26px] bg-[#0b0d0c] px-5 py-10 text-[#f4f5f2] sm:rounded-[36px] sm:px-10 sm:py-14 lg:px-16 lg:py-16">
+        <div className="grid items-center gap-9 lg:grid-cols-12 lg:gap-14">
           {/* Left: Dual-Layer Dawn Farm Photography & Founder Card */}
           <Reveal className="lg:col-span-6">
             <div
@@ -118,12 +118,12 @@ export function FarmStorySection() {
               </span>
             </h2>
 
-            <blockquote className="mt-8 rounded-[24px] border border-white/10 bg-[#141715] p-6 sm:p-7">
-              <p className="font-serif text-2xl italic leading-[1.35] text-white/95 sm:text-[26px]">
+            <blockquote className="mt-6 rounded-[20px] border border-white/10 bg-[#141715] p-5 sm:mt-7 sm:rounded-[24px] sm:p-6">
+              <p className="font-serif text-xl italic leading-[1.35] text-white/95 sm:text-2xl">
                 &ldquo;{BRAND_INFO.storyQuote}&rdquo;
               </p>
-              <footer className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-xs text-white/60">
-                <span className="font-mono uppercase tracking-wider">
+              <footer className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3.5 text-xs text-white/60">
+                <span className="font-mono text-[10px] uppercase tracking-wider sm:text-xs">
                   Official Midhula Farm Hut Community Post
                 </span>
                 <a
@@ -138,7 +138,7 @@ export function FarmStorySection() {
               </footer>
             </blockquote>
 
-            <div className="mt-7 space-y-4 text-[15px] leading-relaxed text-white/75 sm:text-base">
+            <div className="mt-6 space-y-3.5 text-sm leading-relaxed text-white/75 sm:text-[15px]">
               <p>
                 Located along the{" "}
                 <strong className="font-semibold text-white">
@@ -160,13 +160,14 @@ export function FarmStorySection() {
               </p>
             </div>
 
-            <div className="mt-9 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <ShapePillLink
                 href={BRAND_INFO.googleMapsUrl}
                 label="Find Farm on Google Maps"
                 variant="lime"
                 external
                 cursorText="MAPS ↗"
+                className="w-full sm:w-auto"
                 icon={<MapPinIcon className="h-4 w-4" />}
               />
               <ShapePillLink
@@ -174,6 +175,7 @@ export function FarmStorySection() {
                 label="Watch Malayalam Guides"
                 variant="light"
                 cursorText="GUIDES"
+                className="w-full sm:w-auto"
               />
             </div>
           </Reveal>

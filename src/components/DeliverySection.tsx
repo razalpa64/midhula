@@ -7,40 +7,40 @@ export function DeliverySection() {
   return (
     <section
       id="delivery"
-      className="scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-32"
+      className="scroll-mt-20 px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
     >
       <div className="mx-auto max-w-[1380px]">
-        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left: Process Steps */}
           <Reveal className="lg:col-span-7">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
-              (04) — Delivery &amp; Enquiries
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--text-muted)] sm:text-[11px]">
+              Delivery &amp; Enquiries
             </p>
-            <h2 className="mt-2.5 text-[clamp(2.2rem,4.5vw,4.1rem)] font-medium leading-[0.97] tracking-[-0.04em] text-[var(--text-main)]">
+            <h2 className="mt-2 text-[clamp(2rem,4.3vw,3.75rem)] font-medium leading-[1.0] tracking-[-0.04em] text-[var(--text-main)]">
               How live fish{" "}
               <span className="font-serif italic font-normal">enquiries</span>{" "}
               work
             </h2>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-muted)]">
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
               Every live fish dispatch is coordinated personally with the farm
               so you know exact batch availability, packing dates, and courier
               options before paying.
             </p>
 
-            <ol className="mt-9 space-y-3.5">
+            <ol className="mt-7 space-y-3">
               {DELIVERY_STEPS.map((step) => (
                 <li
                   key={step.stepNumber}
-                  className="group flex gap-5 rounded-[24px] border border-[var(--border-subtle)] bg-[var(--surface-card)] p-5 transition-all duration-400 ease-shape hover:-translate-y-0.5 hover:border-[#d0ff71] sm:p-6"
+                  className="group flex gap-3.5 rounded-[20px] border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4 transition-all duration-350 ease-shape hover:border-[#d0ff71] sm:gap-5 sm:rounded-[24px] sm:p-5"
                 >
-                  <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--surface-muted)] font-mono text-sm font-bold text-[var(--text-main)] transition-colors duration-400 group-hover:bg-[#d0ff71] group-hover:text-[#0b0d0c]">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--surface-muted)] font-mono text-xs font-bold text-[var(--text-main)] transition-colors duration-350 group-hover:bg-[#d0ff71] group-hover:text-[#0b0d0c] sm:h-11 sm:w-11 sm:text-sm">
                     {step.stepNumber}
                   </span>
-                  <div>
-                    <h3 className="text-xl font-medium tracking-[-0.025em] text-[var(--text-main)]">
+                  <div className="min-w-0">
+                    <h3 className="text-base font-medium tracking-[-0.02em] text-[var(--text-main)] sm:text-lg">
                       {step.title}
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-muted)]">
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)] sm:text-sm">
                       {step.description}
                     </p>
                   </div>
@@ -49,20 +49,21 @@ export function DeliverySection() {
             </ol>
 
             {/* Transparent Dispatch Policy Note */}
-            <div className="mt-6 rounded-[26px] border border-[var(--border-subtle)] bg-[var(--surface-muted)]/75 p-6">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--text-main)]">
+            <div className="mt-5 rounded-[22px] border border-[var(--border-subtle)] bg-[var(--surface-muted)]/75 p-5 sm:p-6">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--text-main)] sm:text-[11px]">
                 Dispatch &amp; Courier Transparency
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+              <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)] sm:text-sm">
                 {BRAND_INFO.shippingNote}
               </p>
-              <div className="mt-5">
+              <div className="mt-4">
                 <ShapePillLink
                   href={BRAND_INFO.defaultWhatsappUrl}
-                  label="Check Courier & Availability on WhatsApp"
+                  label="Check Courier on WhatsApp"
                   variant="obsidian"
                   external
-                  cursorText="CHAT ↗"
+                  cursorText="CHAT"
+                  className="w-full sm:w-auto"
                   icon={<WhatsAppIcon className="h-4 w-4" />}
                 />
               </div>

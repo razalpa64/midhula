@@ -58,20 +58,20 @@ export function Navbar({ selectedCount, onOpenEnquiryList }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 px-4 pt-3 sm:px-6 sm:pt-4 lg:px-8">
+    <header className="sticky top-0 z-40 px-3 pt-2.5 sm:px-6 sm:pt-3.5 lg:px-8">
       <div
-        className={`mx-auto flex max-w-[1380px] items-center justify-between gap-4 rounded-full border px-3.5 py-2 transition-all duration-500 ease-shape sm:px-5 ${
+        className={`mx-auto flex max-w-[1380px] items-center justify-between gap-2.5 rounded-full border px-2.5 py-1.5 transition-all duration-400 ease-shape sm:gap-4 sm:px-4 sm:py-2 ${
           scrolled
-            ? "border-[var(--border-subtle)] bg-[var(--surface-card)]/90 shadow-[0_14px_40px_-20px_rgba(0,0,0,0.2)] backdrop-blur-xl"
-            : "border-transparent bg-[var(--surface-bg)]/60 backdrop-blur-md"
+            ? "border-[var(--border-subtle)] bg-[var(--surface-card)]/92 shadow-[0_12px_32px_-18px_rgba(0,0,0,0.22)] backdrop-blur-xl"
+            : "border-transparent bg-[var(--surface-bg)]/65 backdrop-blur-md"
         }`}
       >
         {/* Brand Identity */}
         <a
           href="#home"
-          className="group flex items-center gap-3 rounded-full pr-2"
+          className="group flex min-w-0 items-center gap-2.5 rounded-full pr-1"
         >
-          <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-black/10 bg-[#0b0d0c] transition-transform duration-500 ease-shape group-hover:rotate-12">
+          <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full border border-black/10 bg-[#0b0d0c] transition-transform duration-500 ease-shape group-hover:rotate-12 sm:h-9 sm:w-9">
             <Image
               src="/images/brand/logo-transparent.png"
               alt="Midhula Farm Hut official logo"
@@ -81,7 +81,7 @@ export function Navbar({ selectedCount, onOpenEnquiryList }: NavbarProps) {
               priority
             />
           </div>
-          <span className="text-[15px] font-semibold tracking-[-0.025em] text-[var(--text-main)]">
+          <span className="truncate text-[14px] font-semibold tracking-[-0.025em] text-[var(--text-main)] sm:text-[15px]">
             {BRAND_INFO.name}
           </span>
         </a>

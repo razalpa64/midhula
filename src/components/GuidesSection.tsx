@@ -7,29 +7,28 @@ export function GuidesSection() {
   return (
     <section
       id="guides"
-      className="scroll-mt-24 px-4 py-12 sm:px-6 sm:py-20 lg:px-8"
+      className="scroll-mt-20 px-3 py-6 sm:px-6 sm:py-10 lg:px-8"
     >
-      <div className="mx-auto max-w-[1380px] rounded-[32px] border border-[var(--border-subtle)] bg-[var(--surface-muted)]/50 px-6 py-16 sm:rounded-[40px] sm:px-12 sm:py-24 lg:px-16">
+      <div className="mx-auto max-w-[1380px] rounded-[26px] border border-[var(--border-subtle)] bg-[var(--surface-muted)]/55 px-5 py-10 sm:rounded-[36px] sm:px-10 sm:py-14 lg:px-14">
         <Reveal>
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-3xl">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
-                (05) — Fish Care Guides · YouTube
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--text-muted)] sm:text-[11px]">
+                Fish Care Guides · YouTube
               </p>
-              <h2 className="mt-2.5 text-[clamp(2.2rem,4.5vw,4.1rem)] font-medium leading-[0.97] tracking-[-0.04em] text-[var(--text-main)]">
+              <h2 className="mt-2 text-[clamp(1.95rem,4.3vw,3.7rem)] font-medium leading-[1.0] tracking-[-0.04em] text-[var(--text-main)]">
                 Learn breeding &amp; care{" "}
                 <span className="font-serif italic font-normal">
                   directly from the farm
                 </span>
               </h2>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-muted)]">
+              <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
                 Explore verified Malayalam tutorials from our{" "}
                 <span className="font-semibold text-[var(--text-main)]">
                   {BRAND_INFO.social.youtube.handle}
                 </span>{" "}
                 channel ({BRAND_INFO.social.youtube.subscribers} subscribers ·{" "}
-                {BRAND_INFO.social.youtube.videos} videos) covering breeding,
-                live feeds, and beginner tank care.
+                {BRAND_INFO.social.youtube.videos} videos).
               </p>
             </div>
 
@@ -38,13 +37,14 @@ export function GuidesSection() {
               label="Visit YouTube Channel"
               variant="obsidian"
               external
-              cursorText="YOUTUBE ↗"
+              cursorText="YOUTUBE"
+              className="w-full sm:w-auto"
               icon={<YouTubeIcon className="h-4 w-4" />}
             />
           </div>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-9 grid grid-cols-1 gap-x-7 gap-y-9 sm:mt-10 md:grid-cols-2 lg:grid-cols-3">
           {YOUTUBE_GUIDES.map((guide) => (
             <a
               key={guide.id}

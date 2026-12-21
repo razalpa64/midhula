@@ -81,22 +81,22 @@ export function ShapePillLink({
       rel={external ? "noopener noreferrer" : undefined}
       onClick={onClick}
       data-cursor={cursorText}
-      className={`group/pill inline-flex min-h-[48px] items-center gap-3 rounded-full py-1.5 pl-6 pr-1.5 text-sm font-semibold tracking-tight transition-colors duration-300 ease-shape ${styles} ${className}`}
+      className={`group/pill inline-flex min-h-[46px] max-w-full items-center justify-between gap-3 rounded-full py-1.5 pl-5 pr-1.5 text-[13px] font-semibold tracking-tight transition-colors duration-300 ease-shape sm:min-h-[48px] sm:pl-6 sm:text-sm ${styles} ${className}`}
     >
-      <span className="relative inline-flex h-5 overflow-hidden">
-        <span className="inline-flex items-center gap-2 transition-transform duration-500 ease-shape group-hover/pill:-translate-y-full">
+      <span className="relative inline-flex min-w-0 overflow-hidden leading-tight">
+        <span className="inline-flex items-center gap-2 truncate transition-transform duration-500 ease-shape group-hover/pill:-translate-y-full">
           {label}
         </span>
         <span
           aria-hidden="true"
-          className="absolute inset-0 inline-flex translate-y-full items-center gap-2 transition-transform duration-500 ease-shape group-hover/pill:translate-y-0"
+          className="absolute inset-0 inline-flex translate-y-full items-center gap-2 truncate transition-transform duration-500 ease-shape group-hover/pill:translate-y-0"
         >
           {label}
         </span>
       </span>
 
       <span
-        className={`relative inline-flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full transition-transform duration-500 ease-shape group-hover/pill:scale-105 ${discStyles}`}
+        className={`relative inline-flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full transition-transform duration-500 ease-shape group-hover/pill:scale-105 sm:h-9 sm:w-9 ${discStyles}`}
       >
         <span className="transition-transform duration-500 ease-shape group-hover/pill:translate-x-5 group-hover/pill:-translate-y-5">
           {icon ?? <ArrowUpRightIcon className="h-4 w-4" />}

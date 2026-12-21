@@ -35,16 +35,16 @@ export function ContactFooter() {
   return (
     <footer
       id="contact"
-      className="scroll-mt-24 px-4 pb-6 pt-8 sm:px-6 sm:pb-8 lg:px-8"
+      className="scroll-mt-20 px-3 pb-4 pt-4 sm:px-6 sm:pb-6 lg:px-8"
     >
-      <div className="mx-auto max-w-[1380px] overflow-hidden rounded-[32px] bg-[#0b0d0c] px-6 pb-10 pt-16 text-[#f4f5f2] sm:rounded-[40px] sm:px-12 sm:pt-24 lg:px-20">
+      <div className="mx-auto max-w-[1380px] overflow-hidden rounded-[26px] bg-[#0b0d0c] px-5 pb-8 pt-12 text-[#f4f5f2] sm:rounded-[36px] sm:px-10 sm:pt-16 lg:px-16">
         {/* Monumental Footer Headline */}
-        <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-12 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-9 lg:flex-row lg:items-end lg:pb-10">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#d0ff71]">
-              (07) — Contact &amp; Visit
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#d0ff71] sm:text-[11px]">
+              Contact &amp; Visit
             </p>
-            <h2 className="mt-3 text-[clamp(2.6rem,6vw,5.4rem)] font-medium leading-[0.94] tracking-[-0.045em] text-white">
+            <h2 className="mt-2 text-[clamp(2.4rem,5.5vw,4.8rem)] font-medium leading-[0.95] tracking-[-0.045em] text-white">
               Let&apos;s talk{" "}
               <span className="font-serif italic font-normal text-[#d0ff71]">
                 live fish
@@ -56,18 +56,18 @@ export function ContactFooter() {
             href={BRAND_INFO.defaultWhatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            data-cursor="MESSAGE ↗"
-            className="group inline-flex min-h-[58px] w-fit items-center gap-4 rounded-full bg-[#d0ff71] pl-7 pr-2 text-base font-semibold text-[#0b0d0c] transition-colors hover:bg-[#befa45]"
+            data-cursor="MESSAGE"
+            className="group inline-flex min-h-[52px] w-full items-center justify-between gap-4 rounded-full bg-[#d0ff71] pl-6 pr-2 text-sm font-semibold text-[#0b0d0c] transition-colors hover:bg-[#befa45] sm:min-h-[56px] sm:w-fit sm:text-base"
           >
             <span>Start WhatsApp Chat</span>
-            <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#0b0d0c] text-[#d0ff71] transition-transform duration-500 ease-shape group-hover:rotate-45">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#0b0d0c] text-[#d0ff71] transition-transform duration-500 ease-shape group-hover:rotate-45 sm:h-11 sm:w-11">
               <ArrowUpRightIcon className="h-5 w-5" />
             </span>
           </a>
         </div>
 
         {/* Main Footer Grid */}
-        <div className="grid gap-12 pt-12 lg:grid-cols-12">
+        <div className="grid gap-10 pt-10 lg:grid-cols-12">
           {/* Left: Farm Identity & Verified Contact Details */}
           <div className="lg:col-span-6">
             <div className="flex items-center gap-4">
@@ -301,15 +301,15 @@ export function ContactFooter() {
         {/* Monumental Subtle Footer Wordmark */}
         <div
           aria-hidden="true"
-          className="mt-14 select-none overflow-hidden border-t border-white/10 pt-8 text-center"
+          className="mt-10 select-none overflow-hidden border-t border-white/10 pt-6 text-center"
         >
-          <p className="whitespace-nowrap text-[clamp(2.4rem,9.5vw,9rem)] font-semibold leading-[0.88] tracking-[-0.055em] text-white/[0.06]">
+          <p className="whitespace-nowrap text-[clamp(1.9rem,9.2vw,8.4rem)] font-semibold leading-[0.9] tracking-[-0.05em] text-white/[0.06]">
             Midhula Farm Hut
           </p>
         </div>
 
         {/* Bottom Copyright & Navigation Strip */}
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-5 text-xs text-white/55 sm:flex-row sm:items-center">
           <p>
             Midhula Farm Hut · Nooluvally, Chembuchira, Thrissur – 680684,
             Kerala · Founder{" "}

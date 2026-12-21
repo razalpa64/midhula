@@ -38,29 +38,29 @@ export function CollectionSection({
   return (
     <section
       id="collection"
-      className="scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-32"
+      className="scroll-mt-20 px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
     >
       <div className="mx-auto max-w-[1380px]">
-        {/* Airy Heading Row */}
+        {/* Tight Balanced Heading Row */}
         <Reveal>
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--text-muted)] sm:text-[11px]">
                 Explore the Collection
               </p>
-              <h2 className="mt-3 text-[clamp(2.25rem,4.6vw,4.25rem)] font-medium leading-[1.0] tracking-[-0.04em] text-[var(--text-main)]">
+              <h2 className="mt-2 text-[clamp(2rem,4.5vw,3.9rem)] font-medium leading-[1.0] tracking-[-0.04em] text-[var(--text-main)]">
                 Ornamental Fish &amp;{" "}
                 <span className="font-serif italic font-normal">
                   Live Feeds
                 </span>
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-[var(--text-muted)]">
+              <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
                 Live farm batches change each week — confirm exact strains,
                 pricing, and current batch videos directly on WhatsApp.
               </p>
             </div>
 
-            <p className="font-mono text-xs text-[var(--text-muted)]">
+            <p className="font-mono text-[11px] text-[var(--text-muted)] sm:text-xs">
               {filteredItems.length}{" "}
               {filteredItems.length === 1 ? "variety" : "varieties"} ·
               Representative visuals
@@ -68,11 +68,11 @@ export function CollectionSection({
           </div>
         </Reveal>
 
-        {/* Clean Filter Bar */}
+        {/* Edge-to-Edge Swipeable Filter Bar on Mobile */}
         <div
           role="group"
           aria-label="Filter fish collection by category"
-          className="no-scrollbar mt-10 flex items-center gap-2 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible"
+          className="no-scrollbar -mx-4 mt-7 flex items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:mt-8 sm:flex-wrap sm:overflow-visible sm:px-0"
         >
           {FISH_CATEGORIES.map((category) => {
             const isActive = activeCategory === category;
@@ -83,7 +83,7 @@ export function CollectionSection({
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => onChangeCategory(category)}
-                className={`min-h-[42px] shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors duration-250 ease-shape ${
+                className={`min-h-[40px] shrink-0 rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-250 ease-shape sm:min-h-[42px] sm:px-4 sm:py-2 sm:text-sm ${
                   isActive
                     ? "border-[#0b0d0c] bg-[#0b0d0c] text-white dark:border-[#d0ff71] dark:bg-[#d0ff71] dark:text-[#0b0d0c]"
                     : "border-[var(--border-subtle)] bg-transparent text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
@@ -95,10 +95,10 @@ export function CollectionSection({
           })}
         </div>
 
-        {/* Calm, Uniform Gallery Grid with Dual-Image Curtain Hover Wipe */}
+        {/* Balanced Uniform Gallery Grid */}
         <div
           key={activeCategory}
-          className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3"
+          className="mt-8 grid grid-cols-1 gap-x-6 gap-y-9 sm:mt-10 sm:gap-x-8 sm:gap-y-11 md:grid-cols-2 lg:grid-cols-3"
         >
           {filteredItems.map((fish, idx) => {
             const isSelected = selectedIds.includes(fish.id);

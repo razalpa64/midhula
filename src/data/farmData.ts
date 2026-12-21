@@ -154,8 +154,48 @@ export const HERO_SCENES: HeroScene[] = [
     objectPosition: "68% center",
   },
   {
-    id: "farm-stage",
+    id: "betta-stage",
     index: "02",
+    label: "Halfmoon Betta",
+    caption: "Ruby-crimson & cobalt iridescent show-fin centerpiece",
+    imageSrc: "/images/generated/hero-betta-16x9.jpg",
+    imageAlt:
+      "Widescreen studio portrait of a Halfmoon Betta fish with sweeping ruby-crimson and cobalt iridescent fins against pure obsidian black water",
+    objectPosition: "65% center",
+  },
+  {
+    id: "zebra-stage",
+    index: "03",
+    label: "Green Zebra",
+    caption: "Glowing acid-lime danios — our 235K+ view breeding guide star",
+    imageSrc: "/images/generated/hero-zebra-16x9.jpg",
+    imageAlt:
+      "School of glowing chartreuse-lime Green Zebra danios gliding across deep matte obsidian water",
+    objectPosition: "center center",
+  },
+  {
+    id: "cichlids-stage",
+    index: "04",
+    label: "Polar Blue",
+    caption: "Icy-blue Polar Blue Parrot cichlids over volcanic rock",
+    imageSrc: "/images/generated/hero-cichlids-16x9.jpg",
+    imageAlt:
+      "Two icy-blue Polar Blue Parrot cichlids hovering above dark volcanic stone and emerald Java fern",
+    objectPosition: "center center",
+  },
+  {
+    id: "shrimp-stage",
+    index: "05",
+    label: "Red Sakura",
+    caption: "Freshwater ornamental shrimp grazing on pearling moss",
+    imageSrc: "/images/generated/hero-shrimp-16x9.jpg",
+    imageAlt:
+      "Macro portrait of a vivid crimson Red Sakura freshwater shrimp grazing atop pearling lime-green moss on driftwood",
+    objectPosition: "center center",
+  },
+  {
+    id: "farm-stage",
+    index: "06",
     label: "Thrissur Farm",
     caption: "Morning light over our shade-netted breeding ponds in Nooluvally",
     imageSrc: "/images/generated/hero-studio-farm.jpg",
@@ -301,8 +341,8 @@ export const FISH_COLLECTION: FishItem[] = [
     careNote: "Keep shrimps apart from larger predatory fish",
     availabilityLabel: "Confirm current batch on WhatsApp",
     imageSrc: "/images/previews/shrimp.jpg",
-    hoverImageSrc: "/images/previews/shrimp.jpg",
-    hasDedicatedStudioAlt: false,
+    hoverImageSrc: "/images/generated/hero-shrimp-16x9.jpg",
+    hasDedicatedStudioAlt: true,
     imageAlt:
       "Representative visual of red freshwater shrimp grazing on aquatic moss",
     visualCaption: "Representative visual · Enquire for current batch photos",
@@ -425,7 +465,7 @@ export const ATLAS_CATEGORIES: AtlasCategoryRow[] = [
     subtitle: "Freshwater invertebrates for moss aquascapes",
     count: 1,
     previewImage: "/images/previews/shrimp.jpg",
-    studioImage: "/images/previews/shrimp.jpg",
+    studioImage: "/images/generated/hero-shrimp-16x9.jpg",
   },
   {
     index: "06",

@@ -10,17 +10,17 @@ interface SpeciesAtlasProps {
   onSelectCategory: (category: FishCategory) => void;
 }
 
-const PREVIEW_W = 280;
-const PREVIEW_H = 210;
+const PREVIEW_W = 290;
+const PREVIEW_H = 218;
+const CURSOR_GAP = 26;
 
 /**
- * Iconic MadeByShape interactive hover-reveal index.
- * Fixes:
- * - Zero swoop from (0,0) on first hover/focus (snaps directly into position).
- * - Right-lane alignment & safe bounds clamping so text is never blocked or clipped.
- * - Live scroll recalculation so preview tracks accurately while scrolling.
- * - Full keyboard focus support positioning preview cleanly beside the focused row.
- * - Touch device guard so taps never leave a stuck floating preview card.
+ * MadeByShape interactive Species Atlas with true smooth cursor-following preview.
+ * - Follows both X & Y cursor coordinates with damped spring inertia + subtle velocity tilt.
+ * - Snaps cleanly on initial hover/focus (never flies in from (0,0)).
+ * - Automatically flips left/right near edges so it never clips off-screen.
+ * - Syncs accurately on scroll while pointer stays still.
+ * - Compact, crisp thumbnail layout on mobile (touch-safe, zero stuck overlays).
  */
 export function SpeciesAtlas({ onSelectCategory }: SpeciesAtlasProps) {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
@@ -31,12 +31,18 @@ export function SpeciesAtlas({ onSelectCategory }: SpeciesAtlasProps) {
     y: 0,
     tx: 0,
     ty: 0,
-    clientY: 0,
+    rot: 0,
+    clientX: -1,
+    clientY: -1,
     isPointerActive: false,
     initialized: false,
     rafId: 0,
     finePointer: false,
   });
+
+  const updateTargetRef = useRef<
+    ((clientX: number, clientY: number, snap: boolean) => void) | null
+  >(null);
 
   useEffect(() => {
     const s = stateRef.current;
@@ -46,22 +52,32 @@ export function SpeciesAtlas({ onSelectCategory }: SpeciesAtlasProps) {
 
     const applyTransform = () => {
       if (floatRef.current) {
-        floatRef.current.style.transform = `translate3d(${s.x}px, ${s.y}px, 0) translate(-50%, -50%)`;
+        floatRef.current.style.transform = `translate3d(${s.x}px, ${s.y}px, 0) translate(-50%, -50%) rotate(${s.rot.toFixed(2)}deg)`;
       }
     };
 
     const tick = () => {
       const dx = s.tx - s.x;
       const dy = s.ty - s.y;
-      if (Math.abs(dx) < 0.2 && Math.abs(dy) < 0.2) {
+      const targetRot = Math.max(-5.5, Math.min(5.5, dx * 0.045));
+      const dRot = targetRot - s.rot;
+
+      if (
+        Math.abs(dx) < 0.15 &&
+        Math.abs(dy) < 0.15 &&
+        Math.abs(dRot) < 0.08
+      ) {
         s.x = s.tx;
         s.y = s.ty;
+        s.rot = 0;
         applyTransform();
         s.rafId = 0;
         return;
       }
+
       s.x += dx * 0.16;
       s.y += dy * 0.16;
+      s.rot += dRot * 0.18;
       applyTransform();
       s.rafId = window.requestAnimationFrame(tick);
     };
@@ -72,20 +88,27 @@ export function SpeciesAtlas({ onSelectCategory }: SpeciesAtlasProps) {
       }
     };
 
-    const updateVerticalFromClientY = (clientY: number, snap = false) => {
+    const updateFromClient = (clientX: number, clientY: number, snap = false) => {
       const container = sectionRef.current;
       if (!container) return;
       const rect = container.getBoundingClientRect();
-      // Place preview cleanly in a dedicated right-hand lane so row titles stay readable
-      const targetX = Math.max(
-        PREVIEW_W / 2 + 16,
-        rect.width - PREVIEW_W / 2 - 110
-      );
-      const rawY = clientY - rect.top;
-      const targetY = Math.min(
-        Math.max(PREVIEW_H / 2 + 8, rawY),
-        Math.max(PREVIEW_H / 2 + 8, rect.height - PREVIEW_H / 2 - 8)
-      );
+
+      const relX = clientX - rect.left;
+      const relY = clientY - rect.top;
+
+      // Smart side flip: sit right of cursor unless near right edge, then flip left
+      const fitsRight = relX + CURSOR_GAP + PREVIEW_W < rect.width;
+      const desiredX = fitsRight
+        ? relX + CURSOR_GAP + PREVIEW_W / 2
+        : relX - CURSOR_GAP - PREVIEW_W / 2;
+
+      const minX = PREVIEW_W / 2 + 8;
+      const maxX = Math.max(minX, rect.width - PREVIEW_W / 2 - 8);
+      const targetX = Math.min(Math.max(minX, desiredX), maxX);
+
+      const minY = PREVIEW_H / 2 - 12;
+      const maxY = Math.max(minY, rect.height - PREVIEW_H / 2 + 12);
+      const targetY = Math.min(Math.max(minY, relY), maxY);
 
       s.tx = targetX;
       s.ty = targetY;
@@ -94,23 +117,19 @@ export function SpeciesAtlas({ onSelectCategory }: SpeciesAtlasProps) {
         s.initialized = true;
         s.x = targetX;
         s.y = targetY;
+        s.rot = 0;
         applyTransform();
       } else {
         scheduleTick();
       }
     };
 
-    const onScroll = () => {
-      if (!s.isPointerActive || !s.finePointer) return;
-      updateVerticalFromClientY(s.clientY, false);
-    };
+    updateTargetRef.current = updateFromClient;
 
-    // Store helper on container dataset via closure
-    (
-      containerRefCallback as {
-        current: ((clientY: number, snap: boolean) => void) | null;
-      }
-    ).current = updateVerticalFromClientY;
+    const onScroll = () => {
+      if (!s.isPointerActive || !s.finePointer || s.clientX < 0) return;
+      updateFromClient(s.clientX, s.clientY, false);
+    };
 
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
@@ -119,17 +138,14 @@ export function SpeciesAtlas({ onSelectCategory }: SpeciesAtlasProps) {
     };
   }, []);
 
-  const containerRefCallback = useRef<
-    ((clientY: number, snap: boolean) => void) | null
-  >(null);
-
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
     const s = stateRef.current;
     if (!s.finePointer) return;
+    s.clientX = e.clientX;
     s.clientY = e.clientY;
     s.isPointerActive = true;
-    containerRefCallback.current?.(e.clientY, !s.initialized);
+    updateTargetRef.current?.(e.clientX, e.clientY, !s.initialized);
   };
 
   const handleRowEnter = (
@@ -140,10 +156,11 @@ export function SpeciesAtlas({ onSelectCategory }: SpeciesAtlasProps) {
     const s = stateRef.current;
     if (!s.finePointer) return;
     const wasHidden = hoveredIdx === null;
+    s.clientX = e.clientX;
     s.clientY = e.clientY;
     s.isPointerActive = true;
     setHoveredIdx(idx);
-    containerRefCallback.current?.(e.clientY, wasHidden || !s.initialized);
+    updateTargetRef.current?.(e.clientX, e.clientY, wasHidden || !s.initialized);
   };
 
   const handleRowFocus = (
@@ -153,12 +170,18 @@ export function SpeciesAtlas({ onSelectCategory }: SpeciesAtlasProps) {
     const s = stateRef.current;
     if (!s.finePointer) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const centerY = rect.top + rect.height / 2;
+    const targetClientX = rect.left + rect.width * 0.62;
+    const targetClientY = rect.top + rect.height / 2;
     const wasHidden = hoveredIdx === null;
-    s.clientY = centerY;
+    s.clientX = targetClientX;
+    s.clientY = targetClientY;
     s.isPointerActive = false;
     setHoveredIdx(idx);
-    containerRefCallback.current?.(centerY, wasHidden || !s.initialized);
+    updateTargetRef.current?.(
+      targetClientX,
+      targetClientY,
+      wasHidden || !s.initialized
+    );
   };
 
   const handleLeaveContainer = () => {
@@ -169,23 +192,22 @@ export function SpeciesAtlas({ onSelectCategory }: SpeciesAtlasProps) {
   return (
     <section
       aria-label="Species Atlas Index"
-      className="px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-28"
+      className="px-4 py-10 sm:px-6 sm:py-14 lg:px-8"
     >
       <div className="mx-auto max-w-[1380px]">
         <Reveal>
-          <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="mb-6 flex flex-col justify-between gap-3 sm:mb-8 sm:flex-row sm:items-end">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--text-muted)] sm:text-[11px]">
                 Species Index
               </p>
-              <h2 className="mt-3 text-[clamp(2.1rem,4.2vw,3.6rem)] font-medium leading-[1.02] tracking-[-0.04em] text-[var(--text-main)]">
+              <h2 className="mt-2 text-[clamp(1.9rem,4vw,3.3rem)] font-medium leading-[1.02] tracking-[-0.04em] text-[var(--text-main)]">
                 What we breed at{" "}
                 <span className="font-serif italic font-normal">the farm</span>
               </h2>
             </div>
-            <p className="max-w-xs text-sm leading-relaxed text-[var(--text-muted)]">
-              Hover a line to preview each species. Click to filter the full
-              collection below.
+            <p className="hidden max-w-xs text-sm text-[var(--text-muted)] sm:block">
+              Move over any row to preview each species. Tap to filter below.
             </p>
           </div>
         </Reveal>
@@ -196,12 +218,12 @@ export function SpeciesAtlas({ onSelectCategory }: SpeciesAtlasProps) {
           onPointerLeave={handleLeaveContainer}
           className="relative border-y border-[var(--border-subtle)]"
         >
-          {/* Dedicated Right-Lane Cursor-Tracked Preview Card (Desktop) */}
+          {/* Floating Cursor-Following Preview Card (Desktop fine pointer) */}
           <div
             ref={floatRef}
             aria-hidden="true"
             style={{ width: PREVIEW_W, height: PREVIEW_H }}
-            className={`pointer-events-none absolute left-0 top-0 z-20 hidden overflow-hidden rounded-[24px] border border-white/15 bg-[#0b0d0c] shadow-[0_28px_60px_-16px_rgba(0,0,0,0.45)] transition-opacity duration-300 ease-shape lg:block ${
+            className={`pointer-events-none absolute left-0 top-0 z-20 hidden overflow-hidden rounded-[22px] border border-white/20 bg-[#0b0d0c] shadow-[0_28px_60px_-14px_rgba(0,0,0,0.48)] transition-opacity duration-250 ease-shape lg:block ${
               hoveredIdx !== null ? "opacity-100" : "opacity-0"
             }`}
           >
@@ -215,7 +237,7 @@ export function SpeciesAtlas({ onSelectCategory }: SpeciesAtlasProps) {
                       ? "inset(0% 0% 0% 0%)"
                       : "inset(100% 0% 0% 0%)",
                     transition:
-                      "clip-path 0.5s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.3s ease",
+                      "clip-path 0.45s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.28s ease",
                   }}
                   className={`absolute inset-0 ${
                     active ? "z-10 opacity-100" : "z-0 opacity-0"
@@ -226,19 +248,19 @@ export function SpeciesAtlas({ onSelectCategory }: SpeciesAtlasProps) {
                     alt={row.headline}
                     fill
                     quality={90}
-                    sizes="280px"
+                    sizes="290px"
                     className="object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                   <span className="absolute bottom-3 left-3.5 font-mono text-[10px] uppercase tracking-widest text-[#d0ff71]">
-                    {row.category}
+                    {row.index} · {row.category}
                   </span>
                 </div>
               );
             })}
           </div>
 
-          {/* Spacious Editorial Rows */}
+          {/* Balanced Responsive Rows */}
           <div className="divide-y divide-[var(--border-subtle)]">
             {ATLAS_CATEGORIES.map((row, idx) => {
               const isActive = hoveredIdx === idx;
@@ -252,45 +274,44 @@ export function SpeciesAtlas({ onSelectCategory }: SpeciesAtlasProps) {
                   onFocus={(e) => handleRowFocus(idx, e)}
                   onBlur={handleLeaveContainer}
                   onClick={() => onSelectCategory(row.category)}
-                  className={`group flex w-full items-center justify-between gap-6 py-7 text-left transition-opacity duration-300 ease-shape sm:py-9 ${
-                    isDimmed ? "opacity-40" : "opacity-100"
+                  className={`group flex w-full items-center justify-between gap-3 py-4 text-left transition-opacity duration-300 ease-shape sm:gap-6 sm:py-6 ${
+                    isDimmed ? "lg:opacity-40" : "opacity-100"
                   }`}
                 >
-                  <div className="flex items-baseline gap-5 sm:gap-10">
-                    <span className="w-7 font-mono text-xs text-[var(--text-muted)] transition-colors duration-300 group-hover:text-[var(--text-main)]">
+                  <div className="flex min-w-0 items-center gap-3.5 sm:items-baseline sm:gap-8">
+                    <span className="hidden w-6 shrink-0 font-mono text-xs text-[var(--text-muted)] transition-colors duration-300 group-hover:text-[var(--text-main)] sm:inline">
                       {row.index}
                     </span>
 
-                    <div>
-                      <span className="block text-[clamp(1.6rem,3.4vw,2.85rem)] font-medium leading-[1.06] tracking-[-0.035em] text-[var(--text-main)] transition-transform duration-400 ease-shape group-hover:translate-x-2">
+                    <div className="relative h-12 w-14 shrink-0 overflow-hidden rounded-xl bg-[#0b0d0c] lg:hidden">
+                      <Image
+                        src={row.previewImage}
+                        alt={row.headline}
+                        fill
+                        sizes="56px"
+                        className="object-cover"
+                      />
+                    </div>
+
+                    <div className="min-w-0">
+                      <span className="block truncate text-[1.15rem] font-medium leading-tight tracking-[-0.025em] text-[var(--text-main)] transition-transform duration-400 ease-shape sm:text-[clamp(1.65rem,3vw,2.6rem)] sm:leading-[1.06] sm:tracking-[-0.035em] lg:group-hover:translate-x-2">
                         {row.headline}
                       </span>
-                      <span className="mt-1.5 block text-sm text-[var(--text-muted)]">
+                      <span className="mt-0.5 block truncate text-xs text-[var(--text-muted)] sm:mt-1 sm:text-sm">
                         {row.subtitle}
                       </span>
                     </div>
                   </div>
 
-                  <div className="flex shrink-0 items-center gap-4">
-                    <div className="relative h-12 w-16 overflow-hidden rounded-xl bg-[#0b0d0c] lg:hidden">
-                      <Image
-                        src={row.previewImage}
-                        alt={row.headline}
-                        fill
-                        sizes="64px"
-                        className="object-cover"
-                      />
-                    </div>
-                    <span
-                      className={`inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-subtle)] transition-all duration-400 ease-shape ${
-                        isActive
-                          ? "rotate-45 border-[#d0ff71] bg-[#d0ff71] text-[#0b0d0c]"
-                          : "text-[var(--text-main)]"
-                      }`}
-                    >
-                      <ArrowUpRightIcon className="h-4 w-4" />
-                    </span>
-                  </div>
+                  <span
+                    className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] transition-all duration-350 ease-shape sm:h-11 sm:w-11 ${
+                      isActive
+                        ? "rotate-45 border-[#d0ff71] bg-[#d0ff71] text-[#0b0d0c]"
+                        : "text-[var(--text-main)]"
+                    }`}
+                  >
+                    <ArrowUpRightIcon className="h-4 w-4" />
+                  </span>
                 </button>
               );
             })}

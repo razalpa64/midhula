@@ -48,29 +48,29 @@ export function EnquiryDrawer({
     <>
       {/* Floating Obsidian Summary Pill Bar */}
       {selectedItems.length > 0 && !isOpen && (
-        <div className="fixed bottom-4 left-1/2 z-40 w-[calc(100%-1.5rem)] max-w-xl -translate-x-1/2">
-          <div className="flex items-center justify-between gap-3 rounded-full border border-white/15 bg-[#0b0d0c]/95 px-3 py-2 text-white shadow-[0_24px_60px_-15px_rgba(0,0,0,0.5)] backdrop-blur-xl">
+        <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-40 w-[calc(100%-1.5rem)] max-w-md -translate-x-1/2 sm:max-w-xl">
+          <div className="flex items-center justify-between gap-2 rounded-full border border-white/15 bg-[#0b0d0c]/95 px-2.5 py-2 text-white shadow-[0_24px_60px_-15px_rgba(0,0,0,0.5)] backdrop-blur-xl sm:gap-3 sm:px-3">
             <button
               type="button"
               onClick={onOpen}
-              className="flex min-h-[40px] items-center gap-3 pl-1 text-left text-sm font-medium"
+              className="flex min-h-[40px] min-w-0 items-center gap-2.5 pl-0.5 text-left text-xs font-medium sm:gap-3 sm:pl-1 sm:text-sm"
             >
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#d0ff71] font-mono text-xs font-bold text-[#0b0d0c]">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#d0ff71] font-mono text-xs font-bold text-[#0b0d0c]">
                 {selectedItems.length}
               </span>
               <span className="truncate">
                 {selectedItems.length === 1
-                  ? `${selectedItems[0].name} in list`
-                  : `${selectedItems.length} varieties in Enquiry List`}
+                  ? `${selectedItems[0].name}`
+                  : `${selectedItems.length} varieties selected`}
               </span>
             </button>
 
             <button
               type="button"
               onClick={onOpen}
-              className="min-h-[40px] shrink-0 rounded-full bg-[#d0ff71] px-4 py-2 text-xs font-semibold text-[#0b0d0c] transition-colors hover:bg-[#befa45] sm:text-sm"
+              className="min-h-[38px] shrink-0 rounded-full bg-[#d0ff71] px-3.5 py-1.5 text-xs font-semibold text-[#0b0d0c] transition-colors hover:bg-[#befa45] sm:min-h-[40px] sm:px-4 sm:py-2 sm:text-sm"
             >
-              Review &amp; Send
+              Send
             </button>
           </div>
         </div>

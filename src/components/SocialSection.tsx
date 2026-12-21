@@ -14,30 +14,29 @@ export function SocialSection() {
   return (
     <section
       id="community"
-      className="scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-32"
+      className="scroll-mt-20 px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
     >
       <div className="mx-auto max-w-[1380px]">
         <Reveal>
-          <div className="max-w-3xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
-              (06) — Social Community
+          <div className="max-w-2xl">
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--text-muted)] sm:text-[11px]">
+              Social Community
             </p>
-            <h2 className="mt-2.5 text-[clamp(2.2rem,4.5vw,4.1rem)] font-medium leading-[0.97] tracking-[-0.04em] text-[var(--text-main)]">
+            <h2 className="mt-2 text-[clamp(1.95rem,4.3vw,3.75rem)] font-medium leading-[1.0] tracking-[-0.04em] text-[var(--text-main)]">
               Follow farm life across our{" "}
               <span className="font-serif italic font-normal">
                 official channels
               </span>
             </h2>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-muted)]">
+            <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
               Daily breeding tank updates, community offers, and aquarium tips
-              across YouTube, Instagram, and Facebook — every card below links
-              to its original verified post or channel.
+              across YouTube, Instagram, and Facebook.
             </p>
           </div>
         </Reveal>
 
         {/* Official Channel Follow Row */}
-        <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="mt-7 grid grid-cols-1 gap-3 sm:mt-8 md:grid-cols-3 md:gap-4">
           <a
             href={BRAND_INFO.social.instagram.url}
             target="_blank"
