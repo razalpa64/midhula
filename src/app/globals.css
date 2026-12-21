@@ -1,87 +1,240 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --bg-cream: #f7f4ec;
-  --bg-cream-alt: #efe9dc;
-  --teal-abyss: #082b2f;
-  --teal-deep: #0e3d42;
-  --teal-mid: #165358;
-  --forest: #133a2e;
-  --forest-soft: #1c4e3e;
-  --coral: #d95f43;
-  --coral-hover: #c14c31;
+  --surface-bg: #f4f5f2;
+  --surface-card: #ffffff;
+  --surface-muted: #e8ebe4;
+  --surface-contrast: #0b0d0c;
+  --text-main: #0b0d0c;
+  --text-muted: #555c57;
+  --text-contrast: #f4f5f2;
+  --border-subtle: rgba(11, 13, 12, 0.11);
+  --border-strong: rgba(11, 13, 12, 0.22);
+  --accent-lime: #d0ff71;
+  --accent-lime-hover: #befa45;
+  --accent-ink: #0b0d0c;
+  --obsidian: #0b0d0c;
+  --obsidian-soft: #131614;
+  --obsidian-elevated: #1a1e1b;
   --whatsapp: #187a4f;
   --whatsapp-hover: #136440;
-  --ink: #102325;
-  --ink-muted: #4b6163;
-  --border-sand: #dfd7c7;
+  --coral-dot: #d95f43;
+}
+
+.dark {
+  --surface-bg: #0a0c0b;
+  --surface-card: #121513;
+  --surface-muted: #191e1b;
+  --surface-contrast: #f4f5f2;
+  --text-main: #f3f5f1;
+  --text-muted: #9aa39d;
+  --text-contrast: #0b0d0c;
+  --border-subtle: rgba(243, 245, 241, 0.12);
+  --border-strong: rgba(243, 245, 241, 0.24);
+  --accent-lime: #d0ff71;
+  --accent-lime-hover: #befa45;
+  --accent-ink: #0b0d0c;
 }
 
 @theme inline {
-  --color-cream: var(--bg-cream);
-  --color-cream-alt: var(--bg-cream-alt);
-  --color-teal-abyss: var(--teal-abyss);
-  --color-teal-deep: var(--teal-deep);
-  --color-teal-mid: var(--teal-mid);
-  --color-forest: var(--forest);
-  --color-forest-soft: var(--forest-soft);
-  --color-coral: var(--coral);
-  --color-coral-hover: var(--coral-hover);
+  --color-lime-accent: #d0ff71;
+  --color-lime-hover: #befa45;
+  --color-obsidian: #0b0d0c;
+  --color-obsidian-soft: #131614;
+  --color-obsidian-elevated: #1a1e1b;
+  --color-canvas: var(--surface-bg);
+  --color-card: var(--surface-card);
+  --color-muted-surface: var(--surface-muted);
+  --color-ink: var(--text-main);
+  --color-ink-muted: var(--text-muted);
+  --color-border-line: var(--border-subtle);
   --color-whatsapp: var(--whatsapp);
   --color-whatsapp-hover: var(--whatsapp-hover);
-  --color-ink: var(--ink);
-  --color-ink-muted: var(--ink-muted);
-  --color-border-sand: var(--border-sand);
 
-  --font-serif: var(--font-fraunces), Georgia, serif;
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, Cambria, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-cream);
-  color: var(--ink);
+  background-color: var(--surface-bg);
+  color: var(--text-main);
 }
 
 body {
-  background-color: var(--bg-cream);
-  color: var(--ink);
+  background-color: var(--surface-bg);
+  color: var(--text-main);
   font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Subtle water-caustic surface shimmer for Hero backdrop */
-@keyframes causticDrift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.14;
-  }
-  50% {
-    transform: translate3d(-1.5%, 1.5%, 0) scale(1.04);
-    opacity: 0.22;
-  }
+/* Signature MadeByShape ease */
+.ease-shape {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes gentleFloat {
-  0%,
-  100% {
+/* Infinite smooth marquee */
+@keyframes shapeMarquee {
+  0% {
     transform: translate3d(0, 0, 0);
   }
-  50% {
-    transform: translate3d(0, -6px, 0);
+  100% {
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
-.animate-caustic {
-  animation: causticDrift 14s ease-in-out infinite;
+.animate-shape-marquee {
+  animation: shapeMarquee 32s linear infinite;
+  will-change: transform;
 }
 
-.animate-float-slow {
-  animation: gentleFloat 7s ease-in-out infinite;
+.marquee-wrapper:hover .animate-shape-marquee {
+  animation-play-state: paused;
+}
+
+/* Subtle slow orbital rotation for hero crest */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 24s linear infinite;
+}
+
+/* Hero Ken Burns gentle zoom */
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1.09);
+  }
+}
+
+.animate-ken-burns {
+  animation: heroKenBurns 8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Hero linear progress bar inside active scene dot */
+@keyframes heroProgressFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-hero-progress {
+  transform-origin: left center;
+  animation: heroProgressFill 6s linear forwards;
+}
+
+/* Collection filter card enter transition */
+@keyframes cardCurtainIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.975);
+    clip-path: inset(8% 0% 0% 0% round 28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    clip-path: inset(0% 0% 0% 0% round 28px);
+  }
+}
+
+.animate-card-in {
+  animation: cardCurtainIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Slide drawer enter */
+@keyframes drawerSlideIn {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Dual-layer image reveal on hover (MadeByShape curtain wipe) */
+.dual-wipe-overlay {
+  clip-path: inset(100% 0% 0% 0%);
+  transform: scale(1.1);
+  transition: clip-path 0.78s cubic-bezier(0.76, 0, 0.24, 1),
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: clip-path, transform;
+}
+
+.group:hover .dual-wipe-overlay,
+.group:focus-visible .dual-wipe-overlay {
+  clip-path: inset(0% 0% 0% 0%);
+  transform: scale(1.01);
+}
+
+.dual-wipe-base {
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.group:hover .dual-wipe-base,
+.group:focus-visible .dual-wipe-base {
+  transform: scale(1.07);
+  filter: brightness(0.84);
+}
+
+/* Electric lime sweep line moving with curtain edge */
+.dual-wipe-line {
+  transform: translate3d(0, 100%, 0);
+  opacity: 0;
+  transition: transform 0.78s cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 0.25s ease;
+}
+
+.group:hover .dual-wipe-line {
+  transform: translate3d(0, -100%, 0);
+  opacity: 0.9;
+}
+
+/* Hide scrollbars cleanly where used */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Scroll Reveal utility */
+.reveal-base {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-base.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 /* Respect reduced motion preferences completely */
@@ -90,9 +243,24 @@ body {
     scroll-behavior: auto;
   }
 
-  .animate-caustic,
-  .animate-float-slow {
+  .animate-shape-marquee,
+  .animate-spin-slow,
+  .animate-ken-burns,
+  .animate-hero-progress,
+  .animate-card-in,
+  .animate-drawer-in {
     animation: none !important;
+  }
+
+  .reveal-base {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .dual-wipe-overlay,
+  .dual-wipe-base,
+  .dual-wipe-line {
+    transition-duration: 0.01ms !important;
   }
 
   *,
@@ -102,20 +270,19 @@ body {
   }
 }
 
-/* Accessible focus ring across light and dark surfaces */
+/* Accessible focus ring */
 :focus-visible {
-  outline: 2px solid var(--coral);
+  outline: 2px solid #d0ff71;
   outline-offset: 3px;
 }
 
-/* Skip to main content helper */
 .skip-link {
   position: absolute;
   left: -9999px;
   top: 0;
   z-index: 100;
-  background: var(--coral);
-  color: #ffffff;
+  background: #d0ff71;
+  color: #0b0d0c;
   padding: 0.75rem 1.25rem;
   font-weight: 600;
   border-radius: 0 0 0.75rem 0;

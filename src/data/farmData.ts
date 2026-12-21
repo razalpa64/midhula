@@ -10,15 +10,39 @@ export type FishCategory =
 
 export interface FishItem {
   id: string;
+  index: string;
   name: string;
   category: Exclude<FishCategory, "All">;
   shortDescription: string;
   careNote: string;
   availabilityLabel: string;
   imageSrc: string;
+  hoverImageSrc: string;
+  hasDedicatedStudioAlt: boolean;
   imageAlt: string;
   visualCaption: string;
   isRepresentativeVisual: boolean;
+  featured?: boolean;
+}
+
+export interface HeroScene {
+  id: string;
+  index: string;
+  label: string;
+  caption: string;
+  imageSrc: string;
+  imageAlt: string;
+  objectPosition?: string;
+}
+
+export interface AtlasCategoryRow {
+  index: string;
+  category: Exclude<FishCategory, "All">;
+  headline: string;
+  subtitle: string;
+  count: number;
+  previewImage: string;
+  studioImage: string;
 }
 
 export interface TrustHighlight {
@@ -118,6 +142,49 @@ export const BRAND_INFO = {
     "Live ornamental fish are packed with oxygen for Kerala & All-India courier dispatch. Exact dispatch days, minimum order requirements, courier charges, and live-arrival / DOA handling terms are confirmed directly via WhatsApp (+91 81291 20437) prior to dispatch.",
 } as const;
 
+export const HERO_SCENES: HeroScene[] = [
+  {
+    id: "guppies-stage",
+    index: "01",
+    label: "Fancy Guppies",
+    caption: "Vibrant locally-bred strains in sunlit planted tanks",
+    imageSrc: "/images/previews/hero-aquatic.jpg",
+    imageAlt:
+      "Vibrant ornamental fancy guppies swimming among lush aquatic Vallisneria plants in clear deep-teal water",
+    objectPosition: "72% center",
+  },
+  {
+    id: "betta-stage",
+    index: "02",
+    label: "Galaxy Betta",
+    caption: "Studio portrait of iridescent ornamental betta scales",
+    imageSrc: "/images/generated/alt-betta.jpg",
+    imageAlt:
+      "Studio underwater portrait of a Galaxy Multicolour Plakat betta with iridescent electric blue, magenta, and emerald scales against obsidian black water",
+    objectPosition: "center center",
+  },
+  {
+    id: "farm-stage",
+    index: "03",
+    label: "Thrissur Farm",
+    caption: "Dawn over shade-netted freshwater breeding ponds",
+    imageSrc: "/images/generated/hero-studio-farm.jpg",
+    imageAlt:
+      "Architectural dawn view of shade-netted freshwater ornamental fish breeding ponds framed by Kerala coconut palms",
+    objectPosition: "center center",
+  },
+  {
+    id: "zebra-stage",
+    index: "04",
+    label: "Green Zebra",
+    caption: "Schooling glow danios — our 235K+ view breeding guide star",
+    imageSrc: "/images/generated/alt-green-zebra.jpg",
+    imageAlt:
+      "School of five glowing lime-green Zebra danios swimming diagonally through deep matte obsidian black water",
+    objectPosition: "center center",
+  },
+];
+
 export const TRUST_HIGHLIGHTS: TrustHighlight[] = [
   {
     id: "kerala-farm",
@@ -129,25 +196,29 @@ export const TRUST_HIGHLIGHTS: TrustHighlight[] = [
     id: "youtube",
     label: "YouTube Community",
     value: "91.6K Subscribers",
-    detail: "729 Malayalam fish care, breeding & live-feed guides on @Midhula_Farm_Hut",
+    detail:
+      "729 Malayalam fish care, breeding & live-feed guides on @Midhula_Farm_Hut",
   },
   {
     id: "instagram",
     label: "Instagram & Facebook",
     value: "28.7K+ Followers",
-    detail: "Regular farm updates, breeding reels & community posts on @midhula_farm_hut",
+    detail:
+      "Regular farm updates, breeding reels & community posts on @midhula_farm_hut",
   },
   {
     id: "whatsapp",
     label: "Live Batch Support",
     value: "Direct WhatsApp",
-    detail: "Real-time batch photos, pricing & stock confirmation on +91 81291 20437",
+    detail:
+      "Real-time batch photos, pricing & stock confirmation on +91 81291 20437",
   },
   {
     id: "delivery",
     label: "Delivery Coverage",
     value: "Kerala & All-India",
-    detail: "Oxygen-packed live fish courier; dispatch schedule confirmed on enquiry",
+    detail:
+      "Oxygen-packed live fish courier; dispatch schedule confirmed on enquiry",
   },
 ];
 
@@ -164,13 +235,16 @@ export const FISH_CATEGORIES: FishCategory[] = [
 
 /**
  * Editable homepage catalog.
- * To replace any representative visual with an authentic supplied farm photograph,
- * drop the photo into `/public/images/supplied/` and update `imageSrc` and set
+ * Each item supports a primary habitat visual (`imageSrc`) and a secondary
+ * transition image (`hoverImageSrc`) for the dual-layer curtain hover reveal.
+ * To replace any representative visual with an authentic supplied farm photo,
+ * drop the photo into `/public/images/supplied/` and update `imageSrc` /
  * `isRepresentativeVisual: false`.
  */
 export const FISH_COLLECTION: FishItem[] = [
   {
     id: "fancy-guppies",
+    index: "01",
     name: "Fancy Guppies",
     category: "Guppies",
     shortDescription:
@@ -178,12 +252,17 @@ export const FISH_COLLECTION: FishItem[] = [
     careNote: "Peaceful community livebearer · Beginner friendly",
     availabilityLabel: "Confirm current strains on WhatsApp",
     imageSrc: "/images/previews/guppies.jpg",
-    imageAlt: "Representative visual of colorful fancy guppies swimming in planted freshwater",
+    hoverImageSrc: "/images/generated/alt-guppies.jpg",
+    hasDedicatedStudioAlt: true,
+    imageAlt:
+      "Representative visual of colorful fancy guppies swimming in planted freshwater",
     visualCaption: "Representative visual · Enquire for current batch photos",
     isRepresentativeVisual: true,
+    featured: true,
   },
   {
     id: "red-platy-varieties",
+    index: "02",
     name: "Red Platy & Varieties",
     category: "Platies",
     shortDescription:
@@ -191,12 +270,16 @@ export const FISH_COLLECTION: FishItem[] = [
     careNote: "Peaceful community fish · Thrives in groups",
     availabilityLabel: "Confirm current batch on WhatsApp",
     imageSrc: "/images/previews/platies.jpg",
-    imageAlt: "Representative visual of vibrant red platies near green aquatic foliage",
+    hoverImageSrc: "/images/previews/platies.jpg",
+    hasDedicatedStudioAlt: false,
+    imageAlt:
+      "Representative visual of vibrant red platies near green aquatic foliage",
     visualCaption: "Representative visual · Enquire for current batch photos",
     isRepresentativeVisual: true,
   },
   {
     id: "polar-blue-cichlids",
+    index: "03",
     name: "Polar Blue Parrot & Cichlids",
     category: "Cichlids",
     shortDescription:
@@ -204,12 +287,16 @@ export const FISH_COLLECTION: FishItem[] = [
     careNote: "Semi-aggressive · Best kept with compatible tankmates",
     availabilityLabel: "Confirm current batch on WhatsApp",
     imageSrc: "/images/previews/cichlids.jpg",
-    imageAlt: "Representative visual of Polar Blue Parrot cichlids and colorful dwarf cichlids",
+    hoverImageSrc: "/images/generated/alt-cichlids.jpg",
+    hasDedicatedStudioAlt: true,
+    imageAlt:
+      "Representative visual of Polar Blue Parrot cichlids and colorful dwarf cichlids",
     visualCaption: "Representative visual · Enquire for current batch photos",
     isRepresentativeVisual: true,
   },
   {
     id: "swordtails",
+    index: "04",
     name: "Swordtails",
     category: "Swordtails",
     shortDescription:
@@ -217,12 +304,16 @@ export const FISH_COLLECTION: FishItem[] = [
     careNote: "Active swimmer · Ideal for spacious planted tanks",
     availabilityLabel: "Confirm current batch on WhatsApp",
     imageSrc: "/images/previews/swordtails.jpg",
-    imageAlt: "Representative visual of vibrant orange-red swordtail fish beside aquatic plants",
+    hoverImageSrc: "/images/previews/swordtails.jpg",
+    hasDedicatedStudioAlt: false,
+    imageAlt:
+      "Representative visual of vibrant orange-red swordtail fish beside aquatic plants",
     visualCaption: "Representative visual · Enquire for current batch photos",
     isRepresentativeVisual: true,
   },
   {
     id: "freshwater-shrimp-crayfish",
+    index: "05",
     name: "Freshwater Shrimps & Crayfish",
     category: "Shrimp",
     shortDescription:
@@ -230,12 +321,16 @@ export const FISH_COLLECTION: FishItem[] = [
     careNote: "Keep shrimps apart from larger predatory fish",
     availabilityLabel: "Confirm current batch on WhatsApp",
     imageSrc: "/images/previews/shrimp.jpg",
-    imageAlt: "Representative visual of red freshwater shrimp grazing on aquatic moss",
+    hoverImageSrc: "/images/previews/shrimp.jpg",
+    hasDedicatedStudioAlt: false,
+    imageAlt:
+      "Representative visual of red freshwater shrimp grazing on aquatic moss",
     visualCaption: "Representative visual · Enquire for current batch photos",
     isRepresentativeVisual: true,
   },
   {
     id: "moina-live-culture",
+    index: "06",
     name: "Moina Live Culture",
     category: "Live Food & Feeds",
     shortDescription:
@@ -243,12 +338,17 @@ export const FISH_COLLECTION: FishItem[] = [
     careNote: "Natural high-protein live food for fry & adults",
     availabilityLabel: "Confirm culture batch on WhatsApp",
     imageSrc: "/images/previews/live-food.jpg",
-    imageAlt: "Representative visual of live food culture jars alongside papaya leaves",
-    visualCaption: "Representative visual · Enquire for live culture availability",
+    hoverImageSrc: "/images/generated/alt-moina-live.jpg",
+    hasDedicatedStudioAlt: true,
+    imageAlt:
+      "Representative visual of live food culture jars alongside papaya leaves",
+    visualCaption:
+      "Representative visual · Enquire for live culture availability",
     isRepresentativeVisual: true,
   },
   {
     id: "artemia-spirulina-feeds",
+    index: "07",
     name: "Artemia Capsules & Spirulina Flakes",
     category: "Live Food & Feeds",
     shortDescription:
@@ -256,12 +356,17 @@ export const FISH_COLLECTION: FishItem[] = [
     careNote: "Easy fry hatching & daily conditioning diet",
     availabilityLabel: "Enquire anytime on WhatsApp",
     imageSrc: "/images/previews/artemia-feeds.jpg",
-    imageAlt: "Representative visual of Artemia cysts and Spirulina fish food flakes",
-    visualCaption: "Representative visual · Confirm pack options on WhatsApp",
+    hoverImageSrc: "/images/generated/alt-artemia-feeds.jpg",
+    hasDedicatedStudioAlt: true,
+    imageAlt:
+      "Representative visual of Artemia cysts and Spirulina fish food flakes",
+    visualCaption:
+      "Representative visual · Confirm pack options on WhatsApp",
     isRepresentativeVisual: true,
   },
   {
     id: "green-zebra-fish",
+    index: "08",
     name: "Green Zebra / Glow Zebra Fish",
     category: "Bettas & Zebras",
     shortDescription:
@@ -269,12 +374,17 @@ export const FISH_COLLECTION: FishItem[] = [
     careNote: "Peaceful active schooler · Thrives in groups",
     availabilityLabel: "Confirm current batch on WhatsApp",
     imageSrc: "/images/previews/green-zebra.jpg",
-    imageAlt: "Representative visual of schooling green zebra danios in planted tank",
+    hoverImageSrc: "/images/generated/alt-green-zebra.jpg",
+    hasDedicatedStudioAlt: true,
+    imageAlt:
+      "Representative visual of schooling green zebra danios in planted tank",
     visualCaption: "Representative visual · Enquire for current batch photos",
     isRepresentativeVisual: true,
+    featured: true,
   },
   {
     id: "betta-fish",
+    index: "09",
     name: "Ornamental Betta Fish",
     category: "Bettas & Zebras",
     shortDescription:
@@ -282,9 +392,78 @@ export const FISH_COLLECTION: FishItem[] = [
     careNote: "Keep male Bettas solo · Gentle filtration preferred",
     availabilityLabel: "Confirm current batch on WhatsApp",
     imageSrc: "/images/previews/betta-zebra.jpg",
-    imageAlt: "Representative visual of ornamental crimson-and-teal betta fish",
+    hoverImageSrc: "/images/generated/alt-betta.jpg",
+    hasDedicatedStudioAlt: true,
+    imageAlt:
+      "Representative visual of ornamental crimson-and-teal betta fish",
     visualCaption: "Representative visual · Enquire for current batch photos",
     isRepresentativeVisual: true,
+  },
+];
+
+export const ATLAS_CATEGORIES: AtlasCategoryRow[] = [
+  {
+    index: "01",
+    category: "Guppies",
+    headline: "Fancy Guppies",
+    subtitle: "Vibrant strains & hardy outdoor-bred fry",
+    count: 1,
+    previewImage: "/images/previews/guppies.jpg",
+    studioImage: "/images/generated/alt-guppies.jpg",
+  },
+  {
+    index: "02",
+    category: "Platies",
+    headline: "Red Platies",
+    subtitle: "Rich colour batches for planted tanks",
+    count: 1,
+    previewImage: "/images/previews/platies.jpg",
+    studioImage: "/images/previews/platies.jpg",
+  },
+  {
+    index: "03",
+    category: "Cichlids",
+    headline: "Polar Blue & Cichlids",
+    subtitle: "Polar Blue Parrot, Green Terror & Red Jewel",
+    count: 1,
+    previewImage: "/images/previews/cichlids.jpg",
+    studioImage: "/images/generated/alt-cichlids.jpg",
+  },
+  {
+    index: "04",
+    category: "Swordtails",
+    headline: "Swordtails",
+    subtitle: "Vivid livebearers with elongated sword fins",
+    count: 1,
+    previewImage: "/images/previews/swordtails.jpg",
+    studioImage: "/images/previews/swordtails.jpg",
+  },
+  {
+    index: "05",
+    category: "Shrimp",
+    headline: "Shrimps & Crayfish",
+    subtitle: "Freshwater invertebrates for moss aquascapes",
+    count: 1,
+    previewImage: "/images/previews/shrimp.jpg",
+    studioImage: "/images/previews/shrimp.jpg",
+  },
+  {
+    index: "06",
+    category: "Live Food & Feeds",
+    headline: "Moina & Artemia Feeds",
+    subtitle: "Natural high-protein fry cultures & flakes",
+    count: 2,
+    previewImage: "/images/generated/alt-moina-live.jpg",
+    studioImage: "/images/generated/alt-artemia-feeds.jpg",
+  },
+  {
+    index: "07",
+    category: "Bettas & Zebras",
+    headline: "Bettas & Glow Zebras",
+    subtitle: "Show-fin centerpieces & glowing schoolers",
+    count: 2,
+    previewImage: "/images/generated/alt-betta.jpg",
+    studioImage: "/images/generated/alt-green-zebra.jpg",
   },
 ];
 
@@ -390,10 +569,10 @@ export const COMMUNITY_HIGHLIGHTS: SocialPostItem[] = [
     platform: "YouTube Community",
     title: "Named with love in honor of Midhula",
     excerpt:
-      "\"What started as a passion has now grown into my home, my dream, and my identity...\"",
+      '"What started as a passion has now grown into my home, my dream, and my identity..."',
     url: "https://www.youtube.com/post/Ugkxcpnm6u7WU8VyqiUPWY3wn8XP0TBix8P1",
     ctaLabel: "Read original post",
-    fallbackImage: "/images/previews/farm-sanctuary.jpg",
+    fallbackImage: "/images/generated/hero-studio-farm.jpg",
     isRepresentativeVisual: true,
   },
   {
@@ -416,7 +595,7 @@ export const COMMUNITY_HIGHLIGHTS: SocialPostItem[] = [
     url: "https://www.youtube.com/watch?v=mbYrTBN6lGs",
     ctaLabel: "Watch walkthrough",
     videoId: "mbYrTBN6lGs",
-    fallbackImage: "/images/previews/guppies.jpg",
+    fallbackImage: "/images/generated/alt-guppies.jpg",
   },
   {
     id: "post-all-india-courier",
@@ -438,7 +617,7 @@ export const COMMUNITY_HIGHLIGHTS: SocialPostItem[] = [
     url: "https://www.youtube.com/shorts/M_rtnUbnCVU",
     ctaLabel: "Watch Short",
     videoId: "M_rtnUbnCVU",
-    fallbackImage: "/images/previews/cichlids.jpg",
+    fallbackImage: "/images/generated/alt-cichlids.jpg",
   },
   {
     id: "post-facebook-reel",
@@ -448,7 +627,22 @@ export const COMMUNITY_HIGHLIGHTS: SocialPostItem[] = [
       "Short reel directly from Midhula Farm Hut's official Facebook page (28K+ followers).",
     url: "https://www.facebook.com/reel/1502279191833245/",
     ctaLabel: "View on Facebook",
-    fallbackImage: "/images/previews/betta-zebra.jpg",
+    fallbackImage: "/images/generated/alt-betta.jpg",
     isRepresentativeVisual: true,
   },
+];
+
+export const MARQUEE_ITEMS = [
+  "Fancy Guppies",
+  "91.6K YouTube Subscribers",
+  "Polar Blue Parrot Cichlids",
+  "28.7K+ Instagram Community",
+  "Moina Live Cultures",
+  "729 Malayalam Farm Guides",
+  "Galaxy Ornamental Bettas",
+  "Thrissur, Kerala — 680684",
+  "Green Zebra Danios",
+  "Oxygen-Packed All-India Courier",
+  "Freshwater Shrimps & Crayfish",
+  "Artemia & Spirulina Feeds",
 ];

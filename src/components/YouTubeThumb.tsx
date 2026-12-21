@@ -35,7 +35,7 @@ export function YouTubeThumb({
       }}
       className={`object-cover ${
         failed ? "" : "scale-[1.04]"
-      } transition-transform duration-500 ease-out group-hover:scale-[1.08] ${className}`}
+      } transition-transform duration-700 ease-shape group-hover:scale-[1.1] ${className}`}
     />
   );
 }

@@ -1,31 +1,11 @@
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  display: "swap",
-  axes: ["SOFT", "opsz"],
-});
-
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
   ),
-  title: "Midhula Farm Hut | Ornamental Fish Farm in Thrissur, Kerala",
+  title: "Midhula Farm Hut — Ornamental Fish Farm in Thrissur, Kerala",
   description:
     "Explore vibrant farm-bred guppies, platies, cichlids, swordtails, freshwater shrimp, and live fish feeds from Midhula Farm Hut in Nooluvally, Chembuchira, Thrissur, Kerala. Enquire directly on WhatsApp.",
   icons: {
@@ -73,11 +53,25 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${fraunces.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} h-full`}
-    >
-      <body className="min-h-full flex flex-col bg-cream text-ink selection:bg-coral/20 selection:text-teal-abyss">
+    <html lang="en" className="h-full" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="min-h-full flex flex-col bg-[var(--surface-bg)] text-[var(--text-main)] selection:bg-[#d0ff71] selection:text-[#0b0d0c]">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem('mfh-theme')==='dark'){document.documentElement.classList.add('dark');}}catch(e){}`,
+          }}
+        />
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

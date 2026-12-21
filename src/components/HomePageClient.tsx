@@ -1,7 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { FISH_COLLECTION, type FishItem } from "@/data/farmData";
+import {
+  FISH_COLLECTION,
+  type FishCategory,
+  type FishItem,
+} from "@/data/farmData";
 import { CollectionSection } from "./CollectionSection";
 import { ContactFooter } from "./ContactFooter";
 import { DeliverySection } from "./DeliverySection";
@@ -10,12 +14,15 @@ import { FarmStorySection } from "./FarmStorySection";
 import { GuidesSection } from "./GuidesSection";
 import { HeroSection } from "./HeroSection";
 import { Navbar } from "./Navbar";
+import { CustomCursor, ScrollProgressRail } from "./ShapeUI";
 import { SocialSection } from "./SocialSection";
+import { SpeciesAtlas } from "./SpeciesAtlas";
 import { TrustStrip } from "./TrustStrip";
 
 export function HomePageClient() {
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [activeCategory, setActiveCategory] = useState<FishCategory>("All");
 
   const selectedItems = FISH_COLLECTION.filter((item) =>
     selectedIds.includes(item.id)
@@ -38,8 +45,19 @@ export function HomePageClient() {
     setDrawerOpen(false);
   };
 
+  const handleAtlasSelectCategory = (category: FishCategory) => {
+    setActiveCategory(category);
+    const section = document.getElementById("collection");
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   return (
     <div className="flex min-h-screen flex-col">
+      <ScrollProgressRail />
+      <CustomCursor />
+
       <Navbar
         selectedCount={selectedItems.length}
         onOpenEnquiryList={() => setDrawerOpen(true)}
@@ -48,8 +66,11 @@ export function HomePageClient() {
       <main id="main-content" className="flex-1">
         <HeroSection />
         <TrustStrip />
+        <SpeciesAtlas onSelectCategory={handleAtlasSelectCategory} />
         <CollectionSection
           selectedIds={selectedIds}
+          activeCategory={activeCategory}
+          onChangeCategory={setActiveCategory}
           onToggleSelect={handleToggleSelect}
         />
         <FarmStorySection />
