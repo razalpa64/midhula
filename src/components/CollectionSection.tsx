@@ -15,7 +15,7 @@ import {
   PlusIcon,
   WhatsAppIcon,
 } from "./Icons";
-import { Reveal } from "./ShapeUI";
+import { CornerFillet, Reveal } from "./ShapeUI";
 
 interface CollectionSectionProps {
   quantities: Record<string, number>;
@@ -113,8 +113,30 @@ export function CollectionSection({
               <article
                 key={fish.id}
                 style={{ animationDelay: `${idx * 45}ms` }}
-                className="animate-card-in group flex h-full flex-col overflow-hidden rounded-[26px] border border-[var(--border-subtle)] bg-[var(--surface-card)]/70 transition-all duration-350 ease-shape hover:border-[#d0ff71] hover:bg-[var(--surface-card)] hover:shadow-[0_22px_52px_-26px_rgba(0,0,0,0.22)] dark:hover:shadow-[0_24px_56px_-22px_rgba(0,0,0,0.65)]"
+                className="animate-card-in group relative flex h-full flex-col rounded-[26px] border border-[var(--border-subtle)] bg-[var(--surface-card)]/70 transition-all duration-350 ease-shape hover:border-[#d0ff71] hover:bg-[var(--surface-card)] hover:shadow-[0_22px_52px_-26px_rgba(0,0,0,0.22)] dark:hover:shadow-[0_24px_56px_-22px_rgba(0,0,0,0.65)]"
               >
+                {/* Sculpted Top-Left Border Corner Cutout (traces border continuously, no fish name clutter) */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-[1px] -top-[1px] z-20 flex h-10 min-w-[52px] items-center justify-center rounded-br-[22px] border-b border-r border-[var(--border-subtle)] bg-[var(--page-bg)] px-3.5 transition-colors duration-350 ease-shape group-hover:border-[#d0ff71]"
+                >
+                  <span className="font-mono text-xs font-semibold text-[var(--text-muted)] transition-colors duration-300 group-hover:text-[var(--text-main)]">
+                    {fish.index}
+                  </span>
+                  <CornerFillet
+                    size={18}
+                    fill="var(--page-bg)"
+                    stroke="var(--border-subtle)"
+                    className="absolute -right-[17px] top-0"
+                  />
+                  <CornerFillet
+                    size={18}
+                    fill="var(--page-bg)"
+                    stroke="var(--border-subtle)"
+                    className="absolute -bottom-[17px] left-0"
+                  />
+                </div>
+
                 {/* Flush Top Image Frame — Reveals fish name on cursor hover & opens Quick-View Care Sheet */}
                 <div
                   data-cursor={fish.name}
@@ -128,7 +150,7 @@ export function CollectionSection({
                       onQuickView(fish);
                     }
                   }}
-                  className="relative aspect-[4/3] w-full cursor-pointer overflow-hidden border-b border-[var(--border-subtle)] bg-[#0b0d0c]"
+                  className="relative aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-t-[25px] border-b border-[var(--border-subtle)] bg-[#0b0d0c]"
                 >
                   {/* Base Layer */}
                   <Image
@@ -185,14 +207,11 @@ export function CollectionSection({
                   <button
                     type="button"
                     onClick={() => onQuickView(fish)}
-                    className="flex items-baseline justify-between gap-4 text-left transition-opacity hover:opacity-80"
+                    className="text-left transition-opacity hover:opacity-80"
                   >
                     <h3 className="text-lg font-semibold leading-snug tracking-[-0.025em] text-[var(--text-main)] sm:text-xl">
                       {fish.name}
                     </h3>
-                    <span className="shrink-0 font-mono text-xs text-[var(--text-muted)]">
-                      {fish.index}
-                    </span>
                   </button>
 
                   <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[var(--text-muted)]">

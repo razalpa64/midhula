@@ -11,12 +11,14 @@ interface CornerFilletProps {
   className?: string;
   size?: number;
   fill?: string;
+  stroke?: string;
 }
 
 export function CornerFillet({
   className = "",
   size = 24,
   fill = "var(--page-bg)",
+  stroke,
 }: CornerFilletProps) {
   return (
     <svg
@@ -27,7 +29,17 @@ export function CornerFillet({
       aria-hidden="true"
       className={`pointer-events-none block shrink-0 ${className}`}
     >
-      <path d="M0 0H24C10.7452 0 0 10.7452 0 24V0Z" fill={fill} />
+      <path d="M-1 -1H25V0C10.7452 0 0 10.7452 0 25H-1V-1Z" fill={fill} />
+      {stroke && (
+        <path
+          d="M24 0.5C11.0213 0.5 0.5 11.0213 0.5 24"
+          stroke={stroke}
+          strokeWidth={1}
+          fill="none"
+          vectorEffect="non-scaling-stroke"
+          className="transition-[stroke] duration-350 ease-shape group-hover:stroke-[#d0ff71]"
+        />
+      )}
     </svg>
   );
 }
