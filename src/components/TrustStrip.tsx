@@ -14,7 +14,7 @@ export function TrustStrip() {
               key={`${label}-${index}`}
               className="flex shrink-0 items-center gap-8 sm:gap-12"
             >
-              <span className="whitespace-nowrap text-[15px] font-medium tracking-[-0.02em] text-white/90 sm:text-lg">
+              <span className="whitespace-nowrap text-[14px] font-medium tracking-[-0.02em] text-white/90 sm:text-lg">
                 {label}
               </span>
               <span
@@ -26,26 +26,26 @@ export function TrustStrip() {
         </div>
       </div>
 
-      {/* Compact Mobile 2-Up / Desktop 5-Column Credential Strip */}
-      <div className="mx-auto max-w-[1380px] px-4 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+      {/* Neat Mobile 2-Up Card Tiles / Open Desktop 5-Column Hairline Strip */}
+      <div className="mx-auto max-w-[1380px] px-4 pt-6 sm:px-6 sm:pt-12 lg:px-8">
         <Reveal>
-          <div className="grid grid-cols-2 gap-x-5 gap-y-6 border-b border-[var(--border-subtle)] pb-8 sm:gap-x-8 sm:pb-12 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-x-8 sm:gap-y-6 lg:grid-cols-5 lg:border-b lg:border-[var(--border-subtle)] lg:pb-12">
             {TRUST_HIGHLIGHTS.map((item, idx) => (
               <div
                 key={item.id}
-                className={`flex flex-col ${
+                className={`flex flex-col rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-3.5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 ${
                   idx === TRUST_HIGHLIGHTS.length - 1
                     ? "col-span-2 lg:col-span-1"
                     : ""
                 }`}
               >
-                <span className="font-mono text-xs uppercase tracking-[0.1em] text-[var(--text-muted)]">
+                <span className="font-mono text-xs uppercase tracking-[0.08em] text-[var(--text-muted)]">
                   {item.label}
                 </span>
-                <p className="mt-1.5 text-base font-semibold tracking-[-0.025em] text-[var(--text-main)] sm:mt-2 sm:text-xl">
+                <p className="mt-1.5 text-[15px] font-semibold leading-tight tracking-[-0.02em] text-[var(--text-main)] sm:mt-2 sm:text-xl">
                   {item.value}
                 </p>
-                <p className="mt-1 text-xs leading-snug text-[var(--text-muted)] sm:mt-1.5 sm:leading-relaxed">
+                <p className="mt-1 line-clamp-2 text-xs leading-snug text-[var(--text-muted)] sm:mt-1.5 sm:line-clamp-none sm:leading-relaxed">
                   {item.detail}
                 </p>
               </div>

@@ -32,7 +32,7 @@ export function FarmStorySection() {
       id="our-farm"
       className="scroll-mt-20 px-3 py-6 sm:px-6 sm:py-10 lg:px-8"
     >
-      <div className="mx-auto max-w-[1380px] overflow-hidden rounded-[26px] bg-[#0b0d0c] px-5 py-10 text-[#f4f5f2] sm:rounded-[36px] sm:px-10 sm:py-14 lg:px-16 lg:py-16">
+      <div className="mx-auto max-w-[1380px] overflow-hidden rounded-[24px] bg-[#0b0d0c] px-4 py-8 text-[#f4f5f2] sm:rounded-[36px] sm:px-10 sm:py-14 lg:px-16 lg:py-16">
         {/* 1. Monumental Opening Chapter Header */}
         <Reveal>
           <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:pb-10">
@@ -136,10 +136,10 @@ export function FarmStorySection() {
                 </span>
               </a>
 
-              <div className="flex flex-col gap-2.5 sm:flex-row">
+              <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-row">
                 <ShapePillLink
                   href={BRAND_INFO.googleMapsUrl}
-                  label="Google Maps"
+                  label="Maps"
                   variant="lime"
                   external
                   cursorText="MAPS"
@@ -148,7 +148,7 @@ export function FarmStorySection() {
                 />
                 <ShapePillLink
                   href="#guides"
-                  label="Farm Guides"
+                  label="Guides"
                   variant="light"
                   cursorText="GUIDES"
                   className="w-full sm:flex-1"

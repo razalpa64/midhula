@@ -109,8 +109,12 @@ export function SocialSection() {
           </a>
         </div>
 
-        {/* Curated Community Highlights Grid — Platform badges moved below thumbnails */}
-        <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <p className="mt-8 font-mono text-xs text-[var(--text-muted)] md:hidden">
+          Swipe for community updates →
+        </p>
+
+        {/* Curated Community Highlights — Mobile Swipe Rail / Desktop 3-Column Grid */}
+        <div className="scrollbar-none -mx-4 mt-3 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:mt-12 md:grid md:grid-cols-2 md:gap-x-8 md:gap-y-12 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
           {COMMUNITY_HIGHLIGHTS.map((item) => (
             <a
               key={item.id}
@@ -118,7 +122,7 @@ export function SocialSection() {
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="OPEN"
-              className="group flex flex-col"
+              className="group flex w-[82vw] max-w-[320px] shrink-0 snap-start flex-col md:w-auto md:max-w-none md:shrink"
             >
               <div
                 className={`relative w-full overflow-hidden rounded-[24px] bg-[#0b0d0c] ${

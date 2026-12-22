@@ -83,11 +83,12 @@ export function HeroSection() {
               Kerala. Explore varieties and enquire about current availability.
             </p>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center">
               <ShapePillLink
                 href="#collection"
                 label="Explore Fish"
                 variant="lime"
+                className="w-full sm:w-auto"
                 icon={<ArrowRightIcon className="h-4 w-4" />}
               />
               <ShapePillLink
@@ -95,6 +96,7 @@ export function HeroSection() {
                 label="WhatsApp"
                 variant="outline"
                 external
+                className="w-full sm:w-auto"
                 icon={<WhatsAppIcon className="h-4 w-4" />}
               />
             </div>
@@ -168,12 +170,12 @@ export function HeroSection() {
             })}
           </div>
 
-          {/* Minimal Bottom-Left Caption */}
-          <div className="pointer-events-none absolute bottom-4 left-4 right-24 z-10 text-white sm:bottom-8 sm:left-8 sm:right-auto sm:max-w-md">
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#d0ff71] sm:text-[11px]">
+          {/* Minimal Bottom-Left Caption (Full-width on mobile, above dots) */}
+          <div className="pointer-events-none absolute inset-x-4 bottom-9 z-10 text-white sm:inset-x-auto sm:bottom-8 sm:left-8 sm:max-w-md">
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#d0ff71]">
               {activeScene.index} / {totalStr} — {activeScene.label}
             </p>
-            <p className="mt-1 text-sm font-medium leading-snug text-white/95 sm:mt-1.5 sm:text-xl">
+            <p className="mt-1 line-clamp-2 text-[13px] font-medium leading-snug text-white/95 sm:mt-1.5 sm:line-clamp-none sm:text-xl">
               {activeScene.caption}
             </p>
           </div>
@@ -222,10 +224,10 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Clean Mobile Dots */}
+          {/* Clean Mobile Dots Row (full width below caption, zero overlap) */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="absolute bottom-4 right-4 z-10 flex items-center gap-1.5 sm:hidden"
+            className="absolute bottom-3.5 left-4 z-10 flex items-center gap-1.5 sm:hidden"
           >
             {HERO_SCENES.map((scene, idx) => (
               <button
@@ -233,12 +235,16 @@ export function HeroSection() {
                 type="button"
                 aria-label={`View scene ${scene.label}`}
                 onClick={() => handleSelectScene(idx)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  idx === sceneState.active
-                    ? "w-6 bg-[#d0ff71]"
-                    : "w-1.5 bg-white/55"
-                }`}
-              />
+                className="flex h-6 items-center px-0.5"
+              >
+                <span
+                  className={`block h-1.5 rounded-full transition-all duration-300 ${
+                    idx === sceneState.active
+                      ? "w-6 bg-[#d0ff71]"
+                      : "w-1.5 bg-white/55"
+                  }`}
+                />
+              </button>
             ))}
           </div>
         </div>

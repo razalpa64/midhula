@@ -37,7 +37,7 @@ export function ContactFooter() {
       id="contact"
       className="scroll-mt-20 px-3 pb-4 pt-4 sm:px-6 sm:pb-6 lg:px-8"
     >
-      <div className="mx-auto max-w-[1380px] overflow-hidden rounded-[26px] bg-[#0b0d0c] px-5 pb-8 pt-12 text-[#f4f5f2] sm:rounded-[36px] sm:px-10 sm:pt-16 lg:px-16">
+      <div className="mx-auto max-w-[1380px] overflow-hidden rounded-[26px] bg-[#0b0d0c] px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-12 text-[#f4f5f2] sm:rounded-[36px] sm:px-10 sm:pb-8 sm:pt-16 lg:px-16">
         {/* Monumental Footer Headline */}
         <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-9 lg:flex-row lg:items-end lg:pb-10">
           <div>
@@ -175,13 +175,13 @@ export function ContactFooter() {
               </div>
             </dl>
 
-            {/* Social Links */}
-            <div className="mt-8 flex flex-wrap gap-2.5">
+            {/* Social Links — Clean 2x2 grid on mobile */}
+            <div className="mt-7 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap">
               <a
                 href={BRAND_INFO.social.youtube.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition-all hover:border-[#d0ff71] hover:bg-[#d0ff71] hover:text-[#0b0d0c]"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition-all hover:border-[#d0ff71] hover:bg-[#d0ff71] hover:text-[#0b0d0c] sm:justify-start"
               >
                 <YouTubeIcon className="h-4 w-4" />
                 <span>YouTube</span>
@@ -190,7 +190,7 @@ export function ContactFooter() {
                 href={BRAND_INFO.social.instagram.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition-all hover:border-[#d0ff71] hover:bg-[#d0ff71] hover:text-[#0b0d0c]"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition-all hover:border-[#d0ff71] hover:bg-[#d0ff71] hover:text-[#0b0d0c] sm:justify-start"
               >
                 <InstagramIcon className="h-4 w-4" />
                 <span>Instagram</span>
@@ -199,7 +199,7 @@ export function ContactFooter() {
                 href={BRAND_INFO.social.facebook.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition-all hover:border-[#d0ff71] hover:bg-[#d0ff71] hover:text-[#0b0d0c]"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition-all hover:border-[#d0ff71] hover:bg-[#d0ff71] hover:text-[#0b0d0c] sm:justify-start"
               >
                 <FacebookIcon className="h-4 w-4" />
                 <span>Facebook</span>
@@ -208,7 +208,7 @@ export function ContactFooter() {
                 href={BRAND_INFO.social.youtubeShorts.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition-all hover:border-[#d0ff71] hover:bg-[#d0ff71] hover:text-[#0b0d0c]"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition-all hover:border-[#d0ff71] hover:bg-[#d0ff71] hover:text-[#0b0d0c] sm:justify-start"
               >
                 <YouTubeIcon className="h-4 w-4" />
                 <span>Shorts</span>
@@ -275,22 +275,22 @@ export function ContactFooter() {
                 />
               </div>
 
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-6 grid grid-cols-2 gap-2.5 sm:flex sm:flex-row sm:gap-3">
                 <a
                   href={customWhatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full bg-[#d0ff71] px-6 py-3 text-sm font-semibold text-[#0b0d0c] transition-colors hover:bg-[#befa45]"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#d0ff71] px-4 py-3 text-sm font-semibold text-[#0b0d0c] transition-colors hover:bg-[#befa45] sm:flex-1 sm:px-6"
                 >
-                  <WhatsAppIcon className="h-4 w-4" />
-                  <span>Enquire on WhatsApp</span>
+                  <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                  <span>WhatsApp</span>
                 </a>
 
                 <a
                   href={BRAND_INFO.primaryPhoneHref}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/15"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/15 sm:px-5"
                 >
-                  <PhoneIcon className="h-4 w-4" />
+                  <PhoneIcon className="h-4 w-4 shrink-0" />
                   <span>Call Farm</span>
                 </a>
               </div>

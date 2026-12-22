@@ -49,34 +49,32 @@ export function FarmPondToggle() {
         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/72 via-transparent to-transparent"
       />
 
-      <div className="absolute inset-x-4 bottom-4 z-10 flex flex-wrap items-end justify-between gap-3 sm:inset-x-6 sm:bottom-6">
-        <div className="pointer-events-none">
-          <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#d0ff71]">
-            Chembuchira · Thrissur – 680684
-          </p>
-          <p className="mt-1 text-sm font-medium text-white sm:text-base">
-            Representative Kerala Breeding Ponds
-          </p>
-        </div>
-
-        <button
-          type="button"
-          aria-pressed={showDawn}
-          onClick={(e) => {
-            e.stopPropagation();
-            setShowDawn((prev) => !prev);
-          }}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/25 bg-black/70 px-4 py-2 font-mono text-xs font-medium uppercase tracking-wider text-white backdrop-blur-md transition-colors hover:border-[#d0ff71] hover:bg-[#d0ff71] hover:text-[#0b0d0c]"
-        >
-          <span
-            aria-hidden="true"
-            className={`h-2 w-2 rounded-full transition-colors ${
-              showDawn ? "bg-[#d0ff71]" : "bg-white/75"
-            }`}
-          />
-          <span>{showDawn ? "Day View" : "Dawn View"}</span>
-        </button>
+      <div className="pointer-events-none absolute inset-x-4 bottom-4 z-10 sm:inset-x-6 sm:bottom-6 sm:right-40">
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#d0ff71]">
+          Chembuchira · Thrissur – 680684
+        </p>
+        <p className="mt-1 text-sm font-medium text-white sm:text-base">
+          Representative Kerala Breeding Ponds
+        </p>
       </div>
+
+      <button
+        type="button"
+        aria-pressed={showDawn}
+        onClick={(e) => {
+          e.stopPropagation();
+          setShowDawn((prev) => !prev);
+        }}
+        className="absolute right-3 top-3 z-10 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/25 bg-black/70 px-4 py-2 font-mono text-xs font-medium uppercase tracking-wider text-white backdrop-blur-md transition-colors hover:border-[#d0ff71] hover:bg-[#d0ff71] hover:text-[#0b0d0c] sm:bottom-6 sm:right-6 sm:top-auto"
+      >
+        <span
+          aria-hidden="true"
+          className={`h-2 w-2 rounded-full transition-colors ${
+            showDawn ? "bg-[#d0ff71]" : "bg-white/75"
+          }`}
+        />
+        <span>{showDawn ? "Day View" : "Dawn View"}</span>
+      </button>
     </div>
   );
 }

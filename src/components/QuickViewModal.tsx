@@ -80,7 +80,15 @@ export function QuickViewModal({
         className="fixed inset-0 cursor-default"
       />
 
-      <div className="animate-modal-in relative z-10 flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-[28px] border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--text-main)] shadow-2xl sm:rounded-[30px]">
+      <div className="animate-modal-in relative z-10 flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-[28px] border border-[var(--border-subtle)] bg-[var(--surface-card)] pb-[env(safe-area-inset-bottom)] text-[var(--text-main)] shadow-2xl sm:rounded-[30px] sm:pb-0">
+        {/* Native Mobile Bottom-Sheet Handle */}
+        <div
+          aria-hidden="true"
+          className="flex shrink-0 justify-center py-2.5 sm:hidden"
+        >
+          <span className="h-1 w-10 rounded-full bg-[var(--border-strong)]" />
+        </div>
+
         {/* Close button */}
         <button
           type="button"

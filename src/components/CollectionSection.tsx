@@ -97,10 +97,10 @@ export function CollectionSection({
           })}
         </div>
 
-        {/* Stable min-h-[540px] Gallery Grid prevents viewport jump when filtering */}
+        {/* Stable min-h gallery grid prevents viewport jump when filtering */}
         <div
           key={activeCategory}
-          className="mt-8 grid min-h-[540px] grid-cols-1 content-start gap-x-6 gap-y-10 sm:mt-10 sm:gap-x-8 sm:gap-y-11 md:grid-cols-2 lg:grid-cols-3"
+          className="mt-7 grid min-h-[400px] grid-cols-1 content-start gap-x-6 gap-y-8 sm:mt-10 sm:gap-x-8 sm:gap-y-11 md:min-h-[540px] md:grid-cols-2 lg:grid-cols-3"
         >
           {filteredItems.map((fish, idx) => {
             const qty = quantities[fish.id] ?? 0;

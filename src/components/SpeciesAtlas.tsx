@@ -212,11 +212,51 @@ export function SpeciesAtlas({ onSelectCategory }: SpeciesAtlasProps) {
           </div>
         </Reveal>
 
+        {/* Mobile Native Horizontal Story-Card Carousel */}
+        <div className="scrollbar-none -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 lg:hidden">
+          {ATLAS_CATEGORIES.map((row) => (
+            <button
+              key={`mob-${row.category}`}
+              type="button"
+              onClick={() => onSelectCategory(row.category)}
+              className="group relative aspect-[4/3] w-[68vw] max-w-[250px] shrink-0 snap-start overflow-hidden rounded-[22px] bg-[#0b0d0c] text-left"
+            >
+              <Image
+                src={row.studioImage}
+                alt={row.headline}
+                fill
+                quality={75}
+                sizes="250px"
+                className="object-cover"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-black/82 via-black/20 to-transparent"
+              />
+              <span className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 font-mono text-xs font-semibold text-[#d0ff71] backdrop-blur-sm">
+                {row.index}
+              </span>
+              <span className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#d0ff71] text-[#0b0d0c]">
+                <ArrowUpRightIcon className="h-4 w-4" />
+              </span>
+              <div className="absolute inset-x-3.5 bottom-3.5 text-white">
+                <p className="text-base font-semibold leading-tight tracking-[-0.02em]">
+                  {row.headline}
+                </p>
+                <p className="mt-0.5 line-clamp-1 text-xs text-white/80">
+                  {row.subtitle}
+                </p>
+              </div>
+            </button>
+          ))}
+        </div>
+
+        {/* Desktop Interactive Cursor-Following Index */}
         <div
           ref={sectionRef}
           onPointerMove={handlePointerMove}
           onPointerLeave={handleLeaveContainer}
-          className="relative border-y border-[var(--border-subtle)]"
+          className="relative hidden border-y border-[var(--border-subtle)] lg:block"
         >
           {/* Floating Cursor-Following Preview Card (Desktop fine pointer) */}
           <div

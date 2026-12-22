@@ -9,7 +9,7 @@ export function GuidesSection() {
       id="guides"
       className="scroll-mt-20 px-3 py-6 sm:px-6 sm:py-10 lg:px-8"
     >
-      <div className="mx-auto max-w-[1380px] rounded-[26px] border border-[var(--border-subtle)] bg-[var(--guide-panel)] px-5 py-10 sm:rounded-[36px] sm:px-10 sm:py-14 lg:px-14">
+      <div className="mx-auto max-w-[1380px] overflow-hidden rounded-[26px] border border-[var(--border-subtle)] bg-[var(--guide-panel)] px-5 py-10 sm:rounded-[36px] sm:px-10 sm:py-14 lg:px-14">
         <Reveal>
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
@@ -44,7 +44,11 @@ export function GuidesSection() {
           </div>
         </Reveal>
 
-        <div className="mt-9 grid grid-cols-1 gap-x-7 gap-y-10 sm:mt-10 md:grid-cols-2 lg:grid-cols-3">
+        <p className="mt-6 font-mono text-xs text-[var(--text-muted)] md:hidden">
+          Swipe for more guides →
+        </p>
+
+        <div className="scrollbar-none -mx-5 mt-3 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:mt-10 md:grid md:grid-cols-2 md:gap-x-7 md:gap-y-10 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
           {YOUTUBE_GUIDES.map((guide) => (
             <a
               key={guide.id}
@@ -52,7 +56,7 @@ export function GuidesSection() {
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="WATCH"
-              className="group flex flex-col"
+              className="group flex w-[84vw] max-w-[330px] shrink-0 snap-start flex-col md:w-auto md:max-w-none md:shrink"
             >
               {/* Strictly 16:9 YouTube Thumbnail — zero crop on baked-in text */}
               <div className="relative aspect-video w-full overflow-hidden rounded-[22px] bg-[#0b0d0c]">

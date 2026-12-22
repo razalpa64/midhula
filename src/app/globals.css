@@ -250,20 +250,18 @@ body {
   scrollbar-width: none;
 }
 
-/* Subtle horizontal fade mask for mobile category pill strip */
+/* Subtle right-edge fade mask for mobile horizontal pill strip (keeps first pill sharp) */
 .filter-scroll-mask {
   -webkit-mask-image: linear-gradient(
     to right,
-    transparent 0,
-    #000 14px,
-    #000 calc(100% - 28px),
+    #000 0,
+    #000 calc(100% - 32px),
     transparent 100%
   );
   mask-image: linear-gradient(
     to right,
-    transparent 0,
-    #000 14px,
-    #000 calc(100% - 28px),
+    #000 0,
+    #000 calc(100% - 32px),
     transparent 100%
   );
 }
