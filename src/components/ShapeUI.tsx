@@ -354,7 +354,7 @@ export function CustomCursor() {
     <div
       ref={pillRef}
       aria-hidden="true"
-      className={`pointer-events-none fixed left-0 top-0 z-[60] hidden items-center rounded-full bg-[#d0ff71] px-3.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-[#0b0d0c] shadow-[0_12px_28px_rgba(0,0,0,0.28)] transition-opacity duration-200 ease-shape md:inline-flex ${
+      className={`pointer-events-none fixed left-0 top-0 z-[60] hidden items-center whitespace-nowrap rounded-full bg-[#d0ff71] px-3.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-[#0b0d0c] shadow-[0_12px_28px_rgba(0,0,0,0.28)] transition-opacity duration-200 ease-shape md:inline-flex ${
         cursorState.visible ? "opacity-100" : "opacity-0"
       }`}
     >

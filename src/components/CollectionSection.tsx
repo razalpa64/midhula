@@ -115,9 +115,9 @@ export function CollectionSection({
                 style={{ animationDelay: `${idx * 45}ms` }}
                 className="animate-card-in group flex flex-col"
               >
-                {/* Clickable Image Frame → Opens Quick-View Care Sheet */}
+                {/* Clickable Image Frame — Reveals fish name on cursor hover & opens Quick-View Care Sheet */}
                 <div
-                  data-cursor="CARE SHEET"
+                  data-cursor={fish.name}
                   role="button"
                   tabIndex={0}
                   aria-label={`Open care sheet for ${fish.name}`}
@@ -166,28 +166,6 @@ export function CollectionSection({
                     aria-hidden="true"
                     className="dual-wipe-line pointer-events-none absolute inset-x-0 h-[3px] bg-[#d0ff71] shadow-[0_0_12px_rgba(208,255,113,0.85)]"
                   />
-
-                  {/* Seamless Top-Left Category Cutout bound to --page-bg */}
-                  <div
-                    onClick={(e) => e.stopPropagation()}
-                    className="absolute left-0 top-0 z-10"
-                  >
-                    <div className="relative rounded-br-[20px] bg-[var(--page-bg)] pb-2 pl-4 pr-3.5 pt-2 transition-colors duration-400">
-                      <span className="text-xs font-medium text-[var(--text-main)]">
-                        {fish.category}
-                      </span>
-                      <CornerFillet
-                        size={18}
-                        fill="var(--page-bg)"
-                        className="absolute -right-[18px] top-0"
-                      />
-                      <CornerFillet
-                        size={18}
-                        fill="var(--page-bg)"
-                        className="absolute -bottom-[18px] left-0"
-                      />
-                    </div>
-                  </div>
 
                   {/* Seamless Bottom-Right Quick Arrow Cutout bound to --page-bg */}
                   <a
