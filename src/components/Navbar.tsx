@@ -58,12 +58,18 @@ export function Navbar({ selectedCount, onOpenEnquiryList }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 px-3 pt-2.5 sm:px-6 sm:pt-3.5 lg:px-8">
+    <header
+      className={`sticky top-0 z-40 transition-all duration-300 ease-shape ${
+        scrolled
+          ? "border-b border-[var(--border-subtle)] bg-[var(--page-bg)]/92 px-0 pt-0 shadow-[0_10px_30px_-20px_rgba(0,0,0,0.28)] backdrop-blur-xl"
+          : "border-b border-transparent bg-transparent px-3 pt-3 sm:px-6 sm:pt-4 lg:px-8"
+      }`}
+    >
       <div
-        className={`mx-auto flex max-w-[1380px] items-center justify-between gap-2.5 rounded-full border px-2.5 py-1.5 transition-all duration-400 ease-shape sm:gap-4 sm:px-4 sm:py-2 ${
+        className={`mx-auto flex max-w-[1380px] items-center justify-between gap-2.5 transition-all duration-300 ease-shape sm:gap-4 ${
           scrolled
-            ? "border-[var(--border-subtle)] bg-[var(--surface-card)]/92 shadow-[0_12px_32px_-18px_rgba(0,0,0,0.22)] backdrop-blur-xl"
-            : "border-transparent bg-[var(--surface-bg)]/65 backdrop-blur-md"
+            ? "rounded-none border border-transparent bg-transparent px-4 py-2 sm:px-6 lg:px-8"
+            : "rounded-full border border-transparent bg-[var(--page-bg)]/65 px-2.5 py-1.5 backdrop-blur-md sm:px-4 sm:py-2"
         }`}
       >
         {/* Brand Identity */}
@@ -160,51 +166,53 @@ export function Navbar({ selectedCount, onOpenEnquiryList }: NavbarProps) {
 
       {/* Mobile Navigation Overlay Card */}
       {menuOpen && (
-        <nav
-          id="mobile-navigation"
-          aria-label="Mobile Navigation"
-          className="animate-card-in mx-auto mt-3 max-w-[1380px] rounded-[28px] border border-white/10 bg-[#0b0d0c] p-6 text-[#f4f5f2] shadow-2xl lg:hidden"
-        >
-          <div className="flex flex-col divide-y divide-white/10">
-            {NAV_LINKS.map((item, idx) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMenuOpen(false)}
-                className="flex min-h-[56px] items-center justify-between py-2.5 text-2xl font-medium tracking-tight text-white/95 transition-colors hover:text-[#d0ff71]"
-              >
-                <span className="flex items-center gap-4">
-                  <span className="font-mono text-xs text-[#d0ff71]">
-                    0{idx + 1}
+        <div className={scrolled ? "px-3 pb-3 sm:px-6 lg:px-8" : ""}>
+          <nav
+            id="mobile-navigation"
+            aria-label="Mobile Navigation"
+            className="animate-card-in mx-auto mt-3 max-w-[1380px] rounded-[28px] border border-white/10 bg-[#0b0d0c] p-6 text-[#f4f5f2] shadow-2xl lg:hidden"
+          >
+            <div className="flex flex-col divide-y divide-white/10">
+              {NAV_LINKS.map((item, idx) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="flex min-h-[56px] items-center justify-between py-2.5 text-2xl font-medium tracking-tight text-white/95 transition-colors hover:text-[#d0ff71]"
+                >
+                  <span className="flex items-center gap-4">
+                    <span className="font-mono text-xs text-[#d0ff71]">
+                      0{idx + 1}
+                    </span>
+                    <span>{item.label}</span>
                   </span>
-                  <span>{item.label}</span>
-                </span>
-                <ArrowUpRightIcon className="h-5 w-5 text-[#d0ff71]" />
-              </a>
-            ))}
-          </div>
+                  <ArrowUpRightIcon className="h-5 w-5 text-[#d0ff71]" />
+                </a>
+              ))}
+            </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <a
-              href={BRAND_INFO.defaultWhatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMenuOpen(false)}
-              className="flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#d0ff71] px-5 py-3 text-sm font-semibold text-[#0b0d0c]"
-            >
-              <WhatsAppIcon className="h-4 w-4" />
-              <span>Order on WhatsApp</span>
-            </a>
-            <a
-              href={BRAND_INFO.primaryPhoneHref}
-              onClick={() => setMenuOpen(false)}
-              className="flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white"
-            >
-              <PhoneIcon className="h-4 w-4" />
-              <span>{BRAND_INFO.primaryPhoneDisplay}</span>
-            </a>
-          </div>
-        </nav>
+            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <a
+                href={BRAND_INFO.defaultWhatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMenuOpen(false)}
+                className="flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#d0ff71] px-5 py-3 text-sm font-semibold text-[#0b0d0c]"
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                <span>Order on WhatsApp</span>
+              </a>
+              <a
+                href={BRAND_INFO.primaryPhoneHref}
+                onClick={() => setMenuOpen(false)}
+                className="flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white"
+              >
+                <PhoneIcon className="h-4 w-4" />
+                <span>{BRAND_INFO.primaryPhoneDisplay}</span>
+              </a>
+            </div>
+          </nav>
+        </div>
       )}
     </header>
   );
