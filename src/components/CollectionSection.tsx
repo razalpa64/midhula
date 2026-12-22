@@ -18,17 +18,19 @@ import {
 import { CornerFillet, Reveal } from "./ShapeUI";
 
 interface CollectionSectionProps {
-  selectedIds: string[];
+  quantities: Record<string, number>;
   activeCategory: FishCategory;
   onChangeCategory: (category: FishCategory) => void;
   onToggleSelect: (fish: FishItem) => void;
+  onQuickView: (fish: FishItem) => void;
 }
 
 export function CollectionSection({
-  selectedIds,
+  quantities,
   activeCategory,
   onChangeCategory,
   onToggleSelect,
+  onQuickView,
 }: CollectionSectionProps) {
   const filteredItems =
     activeCategory === "All"
@@ -38,14 +40,14 @@ export function CollectionSection({
   return (
     <section
       id="collection"
-      className="scroll-mt-20 px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
+      className="scroll-mt-20 px-4 pb-24 pt-12 sm:px-6 sm:pt-16 lg:px-8"
     >
       <div className="mx-auto max-w-[1380px]">
         {/* Tight Balanced Heading Row */}
         <Reveal>
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--text-muted)] sm:text-[11px]">
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--text-muted)]">
                 Explore the Collection
               </p>
               <h2 className="mt-2 text-[clamp(2rem,4.5vw,3.9rem)] font-medium leading-[1.0] tracking-[-0.04em] text-[var(--text-main)]">
@@ -55,12 +57,12 @@ export function CollectionSection({
                 </span>
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
-                Live farm batches change each week — confirm exact strains,
-                pricing, and current batch videos directly on WhatsApp.
+                Live farm batches change each week — tap any card for a quick
+                care sheet, or enquire directly on WhatsApp.
               </p>
             </div>
 
-            <p className="font-mono text-[11px] text-[var(--text-muted)] sm:text-xs">
+            <p className="font-mono text-xs text-[var(--text-muted)]">
               {filteredItems.length}{" "}
               {filteredItems.length === 1 ? "variety" : "varieties"} ·
               Representative visuals
@@ -68,11 +70,11 @@ export function CollectionSection({
           </div>
         </Reveal>
 
-        {/* Edge-to-Edge Swipeable Filter Bar on Mobile */}
+        {/* Horizontally Scrollable Mobile Filter Pills with Edge Fade Masks */}
         <div
           role="group"
           aria-label="Filter fish collection by category"
-          className="no-scrollbar -mx-4 mt-7 flex items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:mt-8 sm:flex-wrap sm:overflow-visible sm:px-0"
+          className="scrollbar-none filter-scroll-mask -mx-4 mt-7 flex items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:mt-8 sm:flex-wrap sm:overflow-visible sm:px-0"
         >
           {FISH_CATEGORIES.map((category) => {
             const isActive = activeCategory === category;
@@ -83,7 +85,7 @@ export function CollectionSection({
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => onChangeCategory(category)}
-                className={`min-h-[40px] shrink-0 rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-250 ease-shape sm:min-h-[42px] sm:px-4 sm:py-2 sm:text-sm ${
+                className={`min-h-[44px] shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors duration-250 ease-shape ${
                   isActive
                     ? "border-[#0b0d0c] bg-[#0b0d0c] text-white dark:border-[#d0ff71] dark:bg-[#d0ff71] dark:text-[#0b0d0c]"
                     : "border-[var(--border-subtle)] bg-transparent text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
@@ -95,42 +97,51 @@ export function CollectionSection({
           })}
         </div>
 
-        {/* Balanced Uniform Gallery Grid */}
+        {/* Stable min-h-[540px] Gallery Grid prevents viewport jump when filtering */}
         <div
           key={activeCategory}
-          className="mt-8 grid grid-cols-1 gap-x-6 gap-y-9 sm:mt-10 sm:gap-x-8 sm:gap-y-11 md:grid-cols-2 lg:grid-cols-3"
+          className="mt-8 grid min-h-[540px] grid-cols-1 content-start gap-x-6 gap-y-10 sm:mt-10 sm:gap-x-8 sm:gap-y-11 md:grid-cols-2 lg:grid-cols-3"
         >
           {filteredItems.map((fish, idx) => {
-            const isSelected = selectedIds.includes(fish.id);
+            const qty = quantities[fish.id] ?? 0;
+            const isSelected = qty > 0;
             const whatsappHref = buildWhatsAppUrl(
-              buildFishEnquiryMessage(fish.name)
+              buildFishEnquiryMessage(fish.name, isSelected ? qty : 1)
             );
 
             return (
               <article
                 key={fish.id}
-                style={{ animationDelay: `${idx * 55}ms` }}
+                style={{ animationDelay: `${idx * 45}ms` }}
                 className="animate-card-in group flex flex-col"
               >
-                {/* Clean Image Frame — Minimal Corner Cutouts Only */}
+                {/* Clickable Image Frame → Opens Quick-View Care Sheet */}
                 <div
-                  data-cursor={
-                    fish.hasDedicatedStudioAlt ? "STUDIO VIEW" : "ENQUIRE"
-                  }
-                  className="relative aspect-[4/3] w-full overflow-hidden rounded-[26px] bg-[#0b0d0c]"
+                  data-cursor="CARE SHEET"
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Open care sheet for ${fish.name}`}
+                  onClick={() => onQuickView(fish)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      onQuickView(fish);
+                    }
+                  }}
+                  className="relative aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-[26px] bg-[#0b0d0c]"
                 >
                   {/* Base Layer */}
                   <Image
                     src={fish.imageSrc}
                     alt={fish.imageAlt}
                     fill
-                    quality={90}
+                    quality={85}
                     loading={idx < 3 ? "eager" : "lazy"}
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     className="dual-wipe-base object-cover"
                   />
 
-                  {/* Secondary Layer: Curtain-Wiped Studio Portrait */}
+                  {/* Decorative Curtain-Wiped Studio Portrait */}
                   <div
                     aria-hidden="true"
                     className="dual-wipe-overlay absolute inset-0 overflow-hidden bg-[#0b0d0c]"
@@ -139,7 +150,7 @@ export function CollectionSection({
                       src={fish.hoverImageSrc}
                       alt=""
                       fill
-                      quality={90}
+                      quality={85}
                       loading="lazy"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className={`object-cover ${
@@ -156,41 +167,49 @@ export function CollectionSection({
                     className="dual-wipe-line pointer-events-none absolute inset-x-0 h-[3px] bg-[#d0ff71] shadow-[0_0_12px_rgba(208,255,113,0.85)]"
                   />
 
-                  {/* Single Minimal Top-Left Category Cutout */}
-                  <div className="absolute left-0 top-0 z-10">
-                    <div className="relative rounded-br-[20px] bg-[var(--surface-bg)] pb-2 pl-4 pr-3.5 pt-2 transition-colors duration-450">
+                  {/* Seamless Top-Left Category Cutout bound to --page-bg */}
+                  <div
+                    onClick={(e) => e.stopPropagation()}
+                    className="absolute left-0 top-0 z-10"
+                  >
+                    <div className="relative rounded-br-[20px] bg-[var(--page-bg)] pb-2 pl-4 pr-3.5 pt-2 transition-colors duration-400">
                       <span className="text-xs font-medium text-[var(--text-main)]">
                         {fish.category}
                       </span>
                       <CornerFillet
                         size={18}
+                        fill="var(--page-bg)"
                         className="absolute -right-[18px] top-0"
                       />
                       <CornerFillet
                         size={18}
+                        fill="var(--page-bg)"
                         className="absolute -bottom-[18px] left-0"
                       />
                     </div>
                   </div>
 
-                  {/* Bottom-Right Quick Arrow Cutout */}
+                  {/* Seamless Bottom-Right Quick Arrow Cutout bound to --page-bg */}
                   <a
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
                     aria-label={`Quick WhatsApp enquiry for ${fish.name}`}
                     className="absolute bottom-0 right-0 z-10"
                   >
-                    <div className="relative rounded-tl-[22px] bg-[var(--surface-bg)] pb-1.5 pl-2.5 pr-1.5 pt-2.5 transition-colors duration-450">
+                    <div className="relative rounded-tl-[22px] bg-[var(--page-bg)] pb-1.5 pl-2.5 pr-1.5 pt-2.5 transition-colors duration-400">
                       <CornerFillet
                         size={18}
+                        fill="var(--page-bg)"
                         className="absolute -top-[18px] right-0 rotate-180"
                       />
                       <CornerFillet
                         size={18}
+                        fill="var(--page-bg)"
                         className="absolute -left-[18px] bottom-0 rotate-180"
                       />
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--surface-muted)] text-[var(--text-main)] transition-all duration-400 ease-shape group-hover:rotate-45 group-hover:bg-[#d0ff71] group-hover:text-[#0b0d0c]">
+                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--surface-muted)] text-[var(--text-main)] transition-all duration-400 ease-shape group-hover:rotate-45 group-hover:bg-[#d0ff71] group-hover:text-[#0b0d0c]">
                         <ArrowUpRightIcon className="h-4 w-4" />
                       </span>
                     </div>
@@ -199,14 +218,18 @@ export function CollectionSection({
 
                 {/* Open, Unboxed Editorial Card Copy */}
                 <div className="flex flex-1 flex-col pt-5">
-                  <div className="flex items-baseline justify-between gap-4">
+                  <button
+                    type="button"
+                    onClick={() => onQuickView(fish)}
+                    className="flex items-baseline justify-between gap-4 text-left transition-opacity hover:opacity-80"
+                  >
                     <h3 className="text-xl font-medium tracking-[-0.025em] text-[var(--text-main)] sm:text-2xl">
                       {fish.name}
                     </h3>
-                    <span className="shrink-0 font-mono text-[11px] text-[var(--text-muted)]">
+                    <span className="shrink-0 font-mono text-xs text-[var(--text-muted)]">
                       {fish.index}
                     </span>
-                  </div>
+                  </button>
 
                   <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
                     {fish.shortDescription}
@@ -245,7 +268,7 @@ export function CollectionSection({
                       {isSelected ? (
                         <>
                           <CheckIcon className="h-3.5 w-3.5" />
-                          <span>Added</span>
+                          <span>{qty > 1 ? `Added ×${qty}` : "Added"}</span>
                         </>
                       ) : (
                         <>

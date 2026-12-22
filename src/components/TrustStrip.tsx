@@ -39,7 +39,7 @@ export function TrustStrip() {
                     : ""
                 }`}
               >
-                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+                <span className="font-mono text-xs uppercase tracking-[0.1em] text-[var(--text-muted)]">
                   {item.label}
                 </span>
                 <p className="mt-1.5 text-base font-semibold tracking-[-0.025em] text-[var(--text-main)] sm:mt-2 sm:text-xl">

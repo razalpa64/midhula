@@ -8,6 +8,15 @@ export type FishCategory =
   | "Live Food & Feeds"
   | "Bettas & Zebras";
 
+export interface CareSheet {
+  tankSize: string;
+  temperature: string;
+  phHardness: string;
+  temperament: string;
+  diet: string;
+  tip: string;
+}
+
 export interface FishItem {
   id: string;
   index: string;
@@ -23,6 +32,7 @@ export interface FishItem {
   visualCaption: string;
   isRepresentativeVisual: boolean;
   featured?: boolean;
+  careSheet: CareSheet;
 }
 
 export interface HeroScene {
@@ -64,6 +74,7 @@ export interface YouTubeGuide {
   topic: string;
   title: string;
   originalTitle: string;
+  tags: string[];
   viewsLabel: string;
   url: string;
   summary: string;
@@ -78,13 +89,16 @@ export interface SocialPostItem {
   ctaLabel: string;
   videoId?: string;
   fallbackImage: string;
+  fallbackImageAlt: string;
   isRepresentativeVisual?: boolean;
+  todoNote?: string;
 }
 
 export const WHATSAPP_NUMBER = "918129120437";
 
-export function buildFishEnquiryMessage(fishName: string): string {
-  return `Hello Midhula Farm Hut, I am interested in ${fishName}. Could you please share current availability, price and delivery details?`;
+export function buildFishEnquiryMessage(fishName: string, qty = 1): string {
+  const qtySuffix = qty > 1 ? ` × ${qty}` : "";
+  return `Hello Midhula Farm Hut, I am interested in ${fishName}${qtySuffix}. Could you please share current availability, price and delivery details?`;
 }
 
 export function buildWhatsAppUrl(message: string): string {
@@ -97,7 +111,7 @@ export const BRAND_INFO = {
   founderHandle: "@t_a_l_l___b_u_d_d_y",
   founderInstagramUrl: "https://www.instagram.com/t_a_l_l___b_u_d_d_y/",
   storyQuote:
-    "While others saw just fish, I saw my future. What started as a passion has now grown into my home, my dream, and my identity. Named with love in honor of my sister, Midhula, today that dream proudly stands as Midhula Farm Hut.",
+    "While others saw just fish, I saw my future. What started as a passion has now grown into my home, my dream, and my identity. Named with love in honour of my sister, Midhula, today that dream proudly stands as Midhula Farm Hut.",
   storyQuoteUrl:
     "https://www.youtube.com/post/Ugkxcpnm6u7WU8VyqiUPWY3wn8XP0TBix8P1",
   address:
@@ -157,7 +171,7 @@ export const HERO_SCENES: HeroScene[] = [
     id: "betta-stage",
     index: "02",
     label: "Halfmoon Betta",
-    caption: "Ruby-crimson & cobalt iridescent show-fin centerpiece",
+    caption: "Ruby-crimson & cobalt iridescent show-fin centrepiece",
     imageSrc: "/images/generated/hero-betta-16x9.jpg",
     imageAlt:
       "Widescreen studio portrait of a Halfmoon Betta fish with sweeping ruby-crimson and cobalt iridescent fins against pure obsidian black water",
@@ -210,7 +224,7 @@ export const TRUST_HIGHLIGHTS: TrustHighlight[] = [
     id: "kerala-farm",
     label: "Thrissur, Kerala",
     value: "Nooluvally Farm",
-    detail: "Ornamental & edible fish breeding farm in Chembuchira (680684)",
+    detail: "Ornamental fish breeding farm in Chembuchira (680684)",
   },
   {
     id: "youtube",
@@ -254,12 +268,9 @@ export const FISH_CATEGORIES: FishCategory[] = [
 ];
 
 /**
- * Editable homepage catalog.
+ * Editable homepage catalogue.
  * Each item supports a primary habitat visual (`imageSrc`) and a secondary
  * transition image (`hoverImageSrc`) for the dual-layer curtain hover reveal.
- * To replace any representative visual with an authentic supplied farm photo,
- * drop the photo into `/public/images/supplied/` and update `imageSrc` /
- * `isRepresentativeVisual: false`.
  */
 export const FISH_COLLECTION: FishItem[] = [
   {
@@ -275,10 +286,18 @@ export const FISH_COLLECTION: FishItem[] = [
     hoverImageSrc: "/images/generated/alt-guppies.jpg",
     hasDedicatedStudioAlt: true,
     imageAlt:
-      "Representative visual of colorful fancy guppies swimming in planted freshwater",
+      "Representative visual of colourful fancy guppies swimming in planted freshwater",
     visualCaption: "Representative visual · Enquire for current batch photos",
     isRepresentativeVisual: true,
     featured: true,
+    careSheet: {
+      tankSize: "20–40 L+ (5–10 gal)",
+      temperature: "24–28 °C",
+      phHardness: "pH 6.8–7.8 · Moderate",
+      temperament: "Peaceful · Best in 1:2 male-to-female ratio",
+      diet: "Live Moina, baby Artemia, Spirulina & fine flakes",
+      tip: "Provide floating plants or moss so newborn fry can hide safely from adults.",
+    },
   },
   {
     id: "red-platy-varieties",
@@ -296,6 +315,14 @@ export const FISH_COLLECTION: FishItem[] = [
       "Representative visual of vibrant red platies near green aquatic foliage",
     visualCaption: "Representative visual · Enquire for current batch photos",
     isRepresentativeVisual: true,
+    careSheet: {
+      tankSize: "40 L+ (10 gal)",
+      temperature: "22–27 °C",
+      phHardness: "pH 7.0–8.0 · Moderate to hard",
+      temperament: "Peaceful · Ideal community tankmates",
+      diet: "Omnivore · Spirulina flakes, blanched veggies & Moina",
+      tip: "Platies graze lightly on soft algae and stay brightest in planted setups.",
+    },
   },
   {
     id: "polar-blue-cichlids",
@@ -310,9 +337,17 @@ export const FISH_COLLECTION: FishItem[] = [
     hoverImageSrc: "/images/generated/alt-cichlids.jpg",
     hasDedicatedStudioAlt: true,
     imageAlt:
-      "Representative visual of Polar Blue Parrot cichlids and colorful dwarf cichlids",
+      "Representative visual of Polar Blue Parrot cichlids and colourful dwarf cichlids",
     visualCaption: "Representative visual · Enquire for current batch photos",
     isRepresentativeVisual: true,
+    careSheet: {
+      tankSize: "75–120 L+ (20–30 gal)",
+      temperature: "24–28 °C",
+      phHardness: "pH 6.8–7.6 · Moderate",
+      temperament: "Semi-aggressive · Territorial when breeding",
+      diet: "Sinking pellets, Artemia, flakes & occasional live feed",
+      tip: "Add smooth caves or volcanic rocks to give pairs secure resting territory.",
+    },
   },
   {
     id: "swordtails",
@@ -320,7 +355,7 @@ export const FISH_COLLECTION: FishItem[] = [
     name: "Swordtails",
     category: "Swordtails",
     shortDescription:
-      "Graceful livebearers recognized by their vivid coloration and elongated lower tail sword fin.",
+      "Graceful livebearers recognised by their vivid colouration and elongated lower tail sword fin.",
     careNote: "Active swimmer · Ideal for spacious planted tanks",
     availabilityLabel: "Confirm current batch on WhatsApp",
     imageSrc: "/images/previews/swordtails.jpg",
@@ -330,6 +365,14 @@ export const FISH_COLLECTION: FishItem[] = [
       "Representative visual of vibrant orange-red swordtail fish beside aquatic plants",
     visualCaption: "Representative visual · Enquire for current batch photos",
     isRepresentativeVisual: true,
+    careSheet: {
+      tankSize: "60–75 L+ (15–20 gal)",
+      temperature: "22–28 °C",
+      phHardness: "pH 7.0–8.0 · Moderate to hard",
+      temperament: "Peaceful to active · Avoid overcrowding males",
+      diet: "Quality flakes, Spirulina, Moina & micro-pellets",
+      tip: "Always use a fitted tank lid — swordtails are confident jumpers.",
+    },
   },
   {
     id: "freshwater-shrimp-crayfish",
@@ -347,6 +390,14 @@ export const FISH_COLLECTION: FishItem[] = [
       "Representative visual of red freshwater shrimp grazing on aquatic moss",
     visualCaption: "Representative visual · Enquire for current batch photos",
     isRepresentativeVisual: true,
+    careSheet: {
+      tankSize: "20 L+ (Shrimp) · 40 L+ (Crayfish)",
+      temperature: "22–27 °C",
+      phHardness: "pH 6.5–7.6 · Stable parameters",
+      temperament: "Peaceful (Shrimp) · Solo/species tank (Crayfish)",
+      diet: "Biofilm, decaying moss, Spirulina & sinking wafers",
+      tip: "Use a sponge pre-filter so tiny baby shrimp are never pulled into the intake.",
+    },
   },
   {
     id: "moina-live-culture",
@@ -365,6 +416,14 @@ export const FISH_COLLECTION: FishItem[] = [
     visualCaption:
       "Representative visual · Enquire for live culture availability",
     isRepresentativeVisual: true,
+    careSheet: {
+      tankSize: "Wide bucket / tub (10–25 L)",
+      temperature: "24–30 °C (Thrissur ambient ideal)",
+      phHardness: "Dechlorinated aged water · Soft–moderate",
+      temperament: "Live starter culture · Non-parasitic",
+      diet: "Green water, yeast suspension or dried papaya leaf tea",
+      tip: "Harvest lightly every day and split cultures across two tubs as backup.",
+    },
   },
   {
     id: "artemia-spirulina-feeds",
@@ -372,7 +431,7 @@ export const FISH_COLLECTION: FishItem[] = [
     name: "Artemia Capsules & Spirulina Flakes",
     category: "Live Food & Feeds",
     shortDescription:
-      "Peqon Artemia (brine shrimp) hatching capsules alongside Artemia and Spirulina flakes for vibrant color and healthy growth.",
+      "Peqon Artemia (brine shrimp) hatching capsules alongside Artemia and Spirulina flakes for vibrant colour and healthy growth.",
     careNote: "Easy fry hatching & daily conditioning diet",
     availabilityLabel: "Enquire anytime on WhatsApp",
     imageSrc: "/images/previews/artemia-feeds.jpg",
@@ -383,6 +442,14 @@ export const FISH_COLLECTION: FishItem[] = [
     visualCaption:
       "Representative visual · Confirm pack options on WhatsApp",
     isRepresentativeVisual: true,
+    careSheet: {
+      tankSize: "1 L bottle hatchery (for Artemia cysts)",
+      temperature: "26–28 °C hatching water",
+      phHardness: "pH 8.0 · Rock/marine salt mix",
+      temperament: "All small & juvenile ornamental species",
+      diet: "High-protein fry starter & daily colour-enhancing flakes",
+      tip: "Keep flake tins sealed away from humidity; feed what fish finish in 2 minutes.",
+    },
   },
   {
     id: "green-zebra-fish",
@@ -401,6 +468,14 @@ export const FISH_COLLECTION: FishItem[] = [
     visualCaption: "Representative visual · Enquire for current batch photos",
     isRepresentativeVisual: true,
     featured: true,
+    careSheet: {
+      tankSize: "40–60 L+ (horizontal swim room)",
+      temperature: "20–27 °C",
+      phHardness: "pH 6.5–7.5 · Soft to moderate",
+      temperament: "Peaceful & energetic · Keep 5+ together",
+      diet: "Micro-pellets, crushed flakes, live Moina & baby Artemia",
+      tip: "Watch our Malayalam breeding guide below for egg-tray setup tips.",
+    },
   },
   {
     id: "betta-fish",
@@ -408,16 +483,24 @@ export const FISH_COLLECTION: FishItem[] = [
     name: "Ornamental Betta Fish",
     category: "Bettas & Zebras",
     shortDescription:
-      "Showy, flowing-fin Betta varieties showcased across our farm updates — calm centerpiece fish for dedicated planted setups.",
+      "Showy, flowing-fin Betta varieties showcased across our farm updates — calm centrepiece fish for dedicated planted setups.",
     careNote: "Keep male Bettas solo · Gentle filtration preferred",
     availabilityLabel: "Confirm current batch on WhatsApp",
-    imageSrc: "/images/previews/betta-zebra.jpg",
+    imageSrc: "/images/generated/hero-betta-16x9.jpg",
     hoverImageSrc: "/images/generated/alt-betta.jpg",
     hasDedicatedStudioAlt: true,
     imageAlt:
-      "Representative visual of ornamental crimson-and-teal betta fish",
+      "Representative solo portrait of an ornamental Halfmoon Betta fish with sweeping ruby-crimson and cobalt fins",
     visualCaption: "Representative visual · Enquire for current batch photos",
     isRepresentativeVisual: true,
+    careSheet: {
+      tankSize: "15–25 L+ per male (covered tank)",
+      temperature: "25–29 °C",
+      phHardness: "pH 6.5–7.5 · Soft to neutral",
+      temperament: "Keep males solo · Calm, low-flow water",
+      diet: "Betta pellets, live Moina, Artemia & occasional bloodworms",
+      tip: "Indian almond (badam) leaves tint water lightly and help soothe delicate fins.",
+    },
   },
 ];
 
@@ -480,7 +563,7 @@ export const ATLAS_CATEGORIES: AtlasCategoryRow[] = [
     index: "07",
     category: "Bettas & Zebras",
     headline: "Bettas & Glow Zebras",
-    subtitle: "Show-fin centerpieces & glowing schoolers",
+    subtitle: "Show-fin centrepieces & glowing schoolers",
     count: 2,
     previewImage: "/images/generated/alt-betta.jpg",
     studioImage: "/images/generated/alt-green-zebra.jpg",
@@ -498,7 +581,7 @@ export const DELIVERY_STEPS: DeliveryStep[] = [
     stepNumber: "02",
     title: "Contact the Farm Directly",
     description:
-      "Message Midhula Farm Hut on WhatsApp (+91 81291 20437) with your selection and delivery city or pin code in Kerala or across India.",
+      "Message Midhula Farm Hut on WhatsApp (+91 81291 20437) with your selection and delivery city or PIN code in Kerala or across India.",
   },
   {
     stepNumber: "03",
@@ -515,7 +598,8 @@ export const YOUTUBE_GUIDES: YouTubeGuide[] = [
     topic: "Fish Breeding",
     title: "Green Zebra Breeding Guide (Malayalam)",
     originalTitle:
-      "#Green Zebra breeding malayalam #green zebra #glow fish #fish farm in Kerala #guppy #zebra fish",
+      "Green Zebra breeding Malayalam — Kerala fish farm guide",
+    tags: ["#GreenZebra", "#BreedingGuide", "#Malayalam"],
     viewsLabel: "235K+ views",
     url: "https://www.youtube.com/watch?v=QX29cm7MyLs",
     summary:
@@ -526,8 +610,8 @@ export const YOUTUBE_GUIDES: YouTubeGuide[] = [
     videoId: "NDsRFq-HTw4",
     topic: "Moina Culture",
     title: "Moina Live Culture Using Papaya Leaf",
-    originalTitle:
-      "#moina culture using pappaya leaf #guppy #guppy breeding malayalam #Midhula Farm Hut #zebra fish",
+    originalTitle: "Moina live culture using papaya leaf — Midhula Farm Hut",
+    tags: ["#MoinaCulture", "#PapayaLeaf", "#LiveFood"],
     viewsLabel: "185K+ views",
     url: "https://www.youtube.com/watch?v=NDsRFq-HTw4",
     summary:
@@ -538,8 +622,8 @@ export const YOUTUBE_GUIDES: YouTubeGuide[] = [
     videoId: "gBHRU-Lm16I",
     topic: "Artemia Hatching",
     title: "Peqon Artemia Capsule & Correct Hatching Method",
-    originalTitle:
-      "# Peqon Artemia capsule #Artemia hatching correct method #Artemia cyst #Artemia #guppy food #guppy",
+    originalTitle: "Peqon Artemia capsule hatching method",
+    tags: ["#ArtemiaHatching", "#FryFood", "#GuppyCare"],
     viewsLabel: "136K+ views",
     url: "https://www.youtube.com/watch?v=gBHRU-Lm16I",
     summary:
@@ -550,8 +634,8 @@ export const YOUTUBE_GUIDES: YouTubeGuide[] = [
     videoId: "Kv2Ib_ttIMc",
     topic: "Guppy Care",
     title: "Guppy Buying & Tank Selection Guide",
-    originalTitle:
-      "ഗപ്പിയെ ഇങ്ങനെ വാങ്ങല്ലെ😮#guppy #guppy tank #fish #Midhula Farm Hut",
+    originalTitle: "ഗപ്പിയെ ഇങ്ങനെ വാങ്ങല്ലേ · Midhula Farm Hut",
+    tags: ["#GuppyCare", "#TankSetup", "#Malayalam"],
     viewsLabel: "Malayalam Guide",
     url: "https://www.youtube.com/watch?v=Kv2Ib_ttIMc",
     summary:
@@ -562,8 +646,8 @@ export const YOUTUBE_GUIDES: YouTubeGuide[] = [
     videoId: "fe6TWzJuCHg",
     topic: "Fish Feeds",
     title: "Artemia & Spirulina Flakes Fish Food Guide",
-    originalTitle:
-      "#Artemia, #Spirulina #Flakes #Price #ഗപ്പി ഫുഡ് # ഫിഷ് ഫുഡ്",
+    originalTitle: "Artemia & Spirulina Flakes · ഗപ്പി ഫുഡ് / ഫിഷ് ഫുഡ്",
+    tags: ["#SpirulinaFlakes", "#Artemia", "#FishFood"],
     viewsLabel: "14.8K+ views",
     url: "https://www.youtube.com/watch?v=fe6TWzJuCHg",
     summary:
@@ -574,8 +658,8 @@ export const YOUTUBE_GUIDES: YouTubeGuide[] = [
     videoId: "6mtpcGiUBJE",
     topic: "Farm Varieties",
     title: "Platy, Betta, Zebra, Swordtail & Polar Blue Showcase",
-    originalTitle:
-      "| ഇങ്ങനെ വേണം ചെയ്യാൻ | guppy | Platy | betta | zebra | Swordtail | Polar blue |#guppy",
+    originalTitle: "ഇങ്ങനെ വേണം ചെയ്യാൻ · Multi-species showcase",
+    tags: ["#Platy", "#Betta", "#PolarBlue"],
     viewsLabel: "18.3K+ views",
     url: "https://www.youtube.com/watch?v=6mtpcGiUBJE",
     summary:
@@ -587,12 +671,14 @@ export const COMMUNITY_HIGHLIGHTS: SocialPostItem[] = [
   {
     id: "post-origin-story",
     platform: "YouTube Community",
-    title: "Named with love in honor of Midhula",
+    title: "Named with love in honour of Midhula",
     excerpt:
       '"What started as a passion has now grown into my home, my dream, and my identity..."',
     url: "https://www.youtube.com/post/Ugkxcpnm6u7WU8VyqiUPWY3wn8XP0TBix8P1",
     ctaLabel: "Read original post",
     fallbackImage: "/images/generated/hero-studio-farm.jpg",
+    fallbackImageAlt:
+      "Shade-netted freshwater fish breeding ponds at Midhula Farm Hut in Thrissur at dawn",
     isRepresentativeVisual: true,
   },
   {
@@ -605,17 +691,19 @@ export const COMMUNITY_HIGHLIGHTS: SocialPostItem[] = [
     ctaLabel: "Watch farm update",
     videoId: "okVYBoPCxpM",
     fallbackImage: "/images/previews/shrimp.jpg",
+    fallbackImageAlt: "Freshwater red ornamental shrimp grazing on moss",
   },
   {
     id: "post-new-farm",
     platform: "YouTube",
-    title: "New Farm Setup with Lots of Fishes",
+    title: "New Farm Setup with Lots of Fish",
     excerpt:
       "Walkthrough of expanded breeding setups for guppies, platies, and live Moina culture.",
     url: "https://www.youtube.com/watch?v=mbYrTBN6lGs",
     ctaLabel: "Watch walkthrough",
     videoId: "mbYrTBN6lGs",
     fallbackImage: "/images/generated/alt-guppies.jpg",
+    fallbackImageAlt: "Pair of Dumbo Ear Mosaic guppies above lime-green moss",
   },
   {
     id: "post-all-india-courier",
@@ -626,6 +714,8 @@ export const COMMUNITY_HIGHLIGHTS: SocialPostItem[] = [
     url: "https://www.youtube.com/post/UgkxSqtsuYdqYSjSiaY-O4sERXnPWJdiUuoP",
     ctaLabel: "View community post",
     fallbackImage: "/images/previews/oxygen-packing.jpg",
+    fallbackImageAlt:
+      "Oxygen-sealed live fish transport bags cushioned inside an insulated shipping box",
     isRepresentativeVisual: true,
   },
   {
@@ -638,6 +728,7 @@ export const COMMUNITY_HIGHLIGHTS: SocialPostItem[] = [
     ctaLabel: "Watch Short",
     videoId: "M_rtnUbnCVU",
     fallbackImage: "/images/generated/alt-cichlids.jpg",
+    fallbackImageAlt: "Polar Blue Parrot cichlid hovering over volcanic stone",
   },
   {
     id: "post-facebook-reel",
@@ -647,8 +738,12 @@ export const COMMUNITY_HIGHLIGHTS: SocialPostItem[] = [
       "Short reel directly from Midhula Farm Hut's official Facebook page (28K+ followers).",
     url: "https://www.facebook.com/reel/1502279191833245/",
     ctaLabel: "View on Facebook",
-    fallbackImage: "/images/generated/alt-betta.jpg",
+    // TODO: Replace with authentic farm crab reel screenshot at /public/images/supplied/freshwater-crab-reel.jpg once supplied.
+    fallbackImage: "/images/previews/farm-sanctuary.jpg",
+    fallbackImageAlt:
+      "Midhula Farm Hut outdoor Kerala breeding ponds — tap to view the freshwater crab reel on Facebook",
     isRepresentativeVisual: true,
+    todoNote: "TODO: /public/images/supplied/freshwater-crab-reel.jpg",
   },
 ];
 
@@ -659,7 +754,7 @@ export const MARQUEE_ITEMS = [
   "28.7K+ Instagram Community",
   "Moina Live Cultures",
   "729 Malayalam Farm Guides",
-  "Galaxy Ornamental Bettas",
+  "Halfmoon Ornamental Bettas",
   "Thrissur, Kerala — 680684",
   "Green Zebra Danios",
   "Oxygen-Packed All-India Courier",

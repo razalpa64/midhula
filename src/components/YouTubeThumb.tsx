@@ -10,17 +10,24 @@ interface YouTubeThumbProps {
   className?: string;
 }
 
+/**
+ * Loads true 16:9 YouTube thumbnails (maxresdefault → mqdefault → local fallback)
+ * without forced upscaling or black letterbox cropping so baked-in edge text stays legible.
+ */
 export function YouTubeThumb({
   videoId,
   alt,
   fallbackImage,
   className = "",
 }: YouTubeThumbProps) {
-  const [failed, setFailed] = useState(false);
+  const [stage, setStage] = useState<0 | 1 | 2>(0);
 
-  const src = failed
-    ? fallbackImage
-    : `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+  const src =
+    stage === 0
+      ? `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`
+      : stage === 1
+      ? `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`
+      : fallbackImage;
 
   return (
     <Image
@@ -31,11 +38,9 @@ export function YouTubeThumb({
       loading="lazy"
       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
       onError={() => {
-        if (!failed) setFailed(true);
+        setStage((prev) => (prev < 2 ? ((prev + 1) as 1 | 2) : 2));
       }}
-      className={`object-cover ${
-        failed ? "" : "scale-[1.04]"
-      } transition-transform duration-700 ease-shape group-hover:scale-[1.1] ${className}`}
+      className={`object-cover object-center transition-transform duration-500 ease-shape group-hover:scale-[1.03] ${className}`}
     />
   );
 }

@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
+import { Noto_Sans_Malayalam } from "next/font/google";
 import "./globals.css";
+
+const notoSansMalayalam = Noto_Sans_Malayalam({
+  subsets: ["malayalam"],
+  weight: ["400", "500", "600"],
+  variable: "--font-malayalam",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -53,7 +61,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${notoSansMalayalam.variable} h-full`}
+      suppressHydrationWarning
+    >
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -66,7 +78,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[var(--surface-bg)] text-[var(--text-main)] selection:bg-[#d0ff71] selection:text-[#0b0d0c]">
+      <body className="min-h-full flex flex-col bg-[var(--page-bg)] text-[var(--text-main)] selection:bg-[#d0ff71] selection:text-[#0b0d0c]">
         <script
           dangerouslySetInnerHTML={{
             __html: `try{if(localStorage.getItem('mfh-theme')==='dark'){document.documentElement.classList.add('dark');}}catch(e){}`,

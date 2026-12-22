@@ -103,12 +103,12 @@ export function Navbar({ selectedCount, onOpenEnquiryList }: NavbarProps) {
         </nav>
 
         {/* Streamlined Right Actions */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle light and dark theme"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--text-main)] transition-colors duration-250 hover:border-[#d0ff71] hover:bg-[#d0ff71] hover:text-[#0b0d0c]"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--text-main)] transition-colors duration-250 hover:border-[#d0ff71] hover:bg-[#d0ff71] hover:text-[#0b0d0c]"
           >
             <SunIcon className="hidden h-4 w-4 dark:block" />
             <MoonIcon className="block h-4 w-4 dark:hidden" />
@@ -118,11 +118,11 @@ export function Navbar({ selectedCount, onOpenEnquiryList }: NavbarProps) {
             <button
               type="button"
               onClick={onOpenEnquiryList}
-              aria-label={`Open enquiry list with ${selectedCount} selected varieties`}
-              className="inline-flex h-10 items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-card)] px-3.5 text-xs font-semibold text-[var(--text-main)] transition-colors hover:border-[#d0ff71]"
+              aria-label={`Open enquiry list with ${selectedCount} selected items`}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-card)] px-3.5 text-xs font-semibold text-[var(--text-main)] transition-colors hover:border-[#d0ff71]"
             >
               <ListBucketIcon className="h-4 w-4" />
-              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#d0ff71] px-1.5 font-mono text-[11px] font-bold text-[#0b0d0c]">
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#d0ff71] px-1.5 font-mono text-xs font-bold text-[#0b0d0c]">
                 {selectedCount}
               </span>
             </button>
@@ -133,10 +133,10 @@ export function Navbar({ selectedCount, onOpenEnquiryList }: NavbarProps) {
             target="_blank"
             rel="noopener noreferrer"
             data-cursor="CHAT"
-            className="group/navcta hidden h-10 items-center gap-2.5 rounded-full bg-[#0b0d0c] pl-5 pr-1 text-[13px] font-semibold text-[#f4f5f2] transition-colors duration-300 ease-shape hover:bg-[#d0ff71] hover:text-[#0b0d0c] dark:bg-[#d0ff71] dark:text-[#0b0d0c] dark:hover:bg-[#befa45] sm:inline-flex"
+            className="group/navcta hidden min-h-[44px] items-center gap-2.5 rounded-full bg-[#0b0d0c] pl-5 pr-1 text-[13px] font-semibold text-[#f4f5f2] transition-colors duration-300 ease-shape hover:bg-[#d0ff71] hover:text-[#0b0d0c] dark:bg-[#d0ff71] dark:text-[#0b0d0c] dark:hover:bg-[#befa45] sm:inline-flex"
           >
             <span>WhatsApp</span>
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#d0ff71] text-[#0b0d0c] transition-transform duration-400 ease-shape group-hover/navcta:rotate-45 group-hover/navcta:bg-[#0b0d0c] group-hover/navcta:text-[#d0ff71] dark:bg-[#0b0d0c] dark:text-[#d0ff71]">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#d0ff71] text-[#0b0d0c] transition-transform duration-400 ease-shape group-hover/navcta:rotate-45 group-hover/navcta:bg-[#0b0d0c] group-hover/navcta:text-[#d0ff71] dark:bg-[#0b0d0c] dark:text-[#d0ff71]">
               <ArrowUpRightIcon className="h-3.5 w-3.5" />
             </span>
           </a>
@@ -147,7 +147,7 @@ export function Navbar({ selectedCount, onOpenEnquiryList }: NavbarProps) {
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--text-main)] transition-colors hover:bg-[#d0ff71] hover:text-[#0b0d0c] lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--text-main)] transition-colors hover:bg-[#d0ff71] hover:text-[#0b0d0c] lg:hidden"
           >
             {menuOpen ? (
               <CloseIcon className="h-4 w-4" />

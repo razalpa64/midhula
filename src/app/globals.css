@@ -3,15 +3,17 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --surface-bg: #f4f5f2;
+  --page-bg: #f4f5f2;
+  --surface-bg: var(--page-bg);
   --surface-card: #ffffff;
   --surface-muted: #e8ebe4;
+  --guide-panel: #eceee8;
   --surface-contrast: #0b0d0c;
   --text-main: #0b0d0c;
-  --text-muted: #555c57;
+  --text-muted: #525252;
   --text-contrast: #f4f5f2;
   --border-subtle: rgba(11, 13, 12, 0.11);
-  --border-strong: rgba(11, 13, 12, 0.22);
+  --border-strong: rgba(11, 13, 12, 0.24);
   --accent-lime: #d0ff71;
   --accent-lime-hover: #befa45;
   --accent-ink: #0b0d0c;
@@ -24,15 +26,17 @@
 }
 
 .dark {
-  --surface-bg: #0a0c0b;
+  --page-bg: #0a0c0b;
+  --surface-bg: var(--page-bg);
   --surface-card: #121513;
   --surface-muted: #191e1b;
+  --guide-panel: #111412;
   --surface-contrast: #f4f5f2;
   --text-main: #f3f5f1;
-  --text-muted: #9aa39d;
+  --text-muted: #b5beb8;
   --text-contrast: #0b0d0c;
   --border-subtle: rgba(243, 245, 241, 0.12);
-  --border-strong: rgba(243, 245, 241, 0.24);
+  --border-strong: rgba(243, 245, 241, 0.26);
   --accent-lime: #d0ff71;
   --accent-lime-hover: #befa45;
   --accent-ink: #0b0d0c;
@@ -44,7 +48,7 @@
   --color-obsidian: #0b0d0c;
   --color-obsidian-soft: #131614;
   --color-obsidian-elevated: #1a1e1b;
-  --color-canvas: var(--surface-bg);
+  --color-canvas: var(--page-bg);
   --color-card: var(--surface-card);
   --color-muted-surface: var(--surface-muted);
   --color-ink: var(--text-main);
@@ -53,26 +57,29 @@
   --color-whatsapp: var(--whatsapp);
   --color-whatsapp-hover: var(--whatsapp-hover);
 
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, Cambria, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "DM Sans", var(--font-malayalam), "Noto Sans Malayalam",
+    ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", var(--font-malayalam), Georgia, Cambria,
+    serif;
+  --font-mono: "JetBrains Mono", var(--font-malayalam), "Noto Sans Malayalam",
+    ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--surface-bg);
+  background-color: var(--page-bg);
   color: var(--text-main);
 }
 
 body {
-  background-color: var(--surface-bg);
+  background-color: var(--page-bg);
   color: var(--text-main);
   font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Signature MadeByShape ease */
@@ -99,7 +106,7 @@ body {
   animation-play-state: paused;
 }
 
-/* Subtle slow orbital rotation for hero crest */
+/* Subtle slow orbital rotation */
 @keyframes spinSlow {
   from {
     transform: rotate(0deg);
@@ -127,7 +134,7 @@ body {
   animation: heroKenBurns 8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
 
-/* Hero linear progress bar inside active scene dot */
+/* Hero linear progress bar inside active scene pill */
 @keyframes heroProgressFill {
   from {
     transform: scaleX(0);
@@ -146,18 +153,16 @@ body {
 @keyframes cardCurtainIn {
   0% {
     opacity: 0;
-    transform: translate3d(0, 22px, 0) scale(0.975);
-    clip-path: inset(8% 0% 0% 0% round 28px);
+    transform: translate3d(0, 14px, 0) scale(0.985);
   }
   100% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
-    clip-path: inset(0% 0% 0% 0% round 28px);
   }
 }
 
 .animate-card-in {
-  animation: cardCurtainIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: cardCurtainIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* Slide drawer enter */
@@ -171,66 +176,111 @@ body {
 }
 
 .animate-drawer-in {
-  animation: drawerSlideIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: drawerSlideIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Modal scale-in */
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modalPopIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* Dual-layer image reveal on hover (MadeByShape curtain wipe) */
 .dual-wipe-overlay {
   clip-path: inset(100% 0% 0% 0%);
-  transform: scale(1.1);
-  transition: clip-path 0.78s cubic-bezier(0.76, 0, 0.24, 1),
-    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale(1.08);
+  transition: clip-path 0.65s cubic-bezier(0.76, 0, 0.24, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: clip-path, transform;
 }
 
 .group:hover .dual-wipe-overlay,
-.group:focus-visible .dual-wipe-overlay {
+.group:focus-visible .dual-wipe-overlay,
+[data-active="true"] .dual-wipe-overlay {
   clip-path: inset(0% 0% 0% 0%);
-  transform: scale(1.01);
+  transform: scale(1.0);
 }
 
 .dual-wipe-base {
-  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
 .group:hover .dual-wipe-base,
-.group:focus-visible .dual-wipe-base {
-  transform: scale(1.07);
-  filter: brightness(0.84);
+.group:focus-visible .dual-wipe-base,
+[data-active="true"] .dual-wipe-base {
+  transform: scale(1.05);
+  filter: brightness(0.86);
 }
 
 /* Electric lime sweep line tracking the exact leading edge of the curtain wipe */
 .dual-wipe-line {
   bottom: 0%;
   opacity: 0;
-  transition: bottom 0.78s cubic-bezier(0.76, 0, 0.24, 1),
-    opacity 0.2s ease;
+  transition: bottom 0.65s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.2s ease;
 }
 
 .group:hover .dual-wipe-line,
-.group:focus-visible .dual-wipe-line {
+.group:focus-visible .dual-wipe-line,
+[data-active="true"] .dual-wipe-line {
   bottom: calc(100% - 3px);
   opacity: 0.92;
 }
 
 /* Hide scrollbars cleanly where used */
-.no-scrollbar::-webkit-scrollbar {
+.no-scrollbar::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
   display: none;
 }
-.no-scrollbar {
+.no-scrollbar,
+.scrollbar-none {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
-/* Scroll Reveal utility */
+/* Subtle horizontal fade mask for mobile category pill strip */
+.filter-scroll-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 14px,
+    #000 calc(100% - 28px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 14px,
+    #000 calc(100% - 28px),
+    transparent 100%
+  );
+}
+
+@media (min-width: 640px) {
+  .filter-scroll-mask {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* Sharpened Scroll Reveal utility (0.35s ease-out so headings never wash out) */
 .reveal-base {
   opacity: 0;
-  transform: translate3d(0, 28px, 0);
-  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.35s ease-out,
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal-base.is-visible {
@@ -249,7 +299,8 @@ body {
   .animate-ken-burns,
   .animate-hero-progress,
   .animate-card-in,
-  .animate-drawer-in {
+  .animate-drawer-in,
+  .animate-modal-in {
     animation: none !important;
   }
 

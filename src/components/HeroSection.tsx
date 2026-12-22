@@ -58,18 +58,18 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative px-3 pb-6 pt-4 sm:px-6 sm:pb-10 sm:pt-7 lg:px-8"
+      className="relative px-3 pb-6 pt-2 sm:px-6 sm:pb-8 sm:pt-4 lg:px-8"
     >
       <div className="mx-auto max-w-[1380px]">
         {/* Crisp Editorial Headline */}
-        <div className="grid items-end gap-5 pb-6 sm:gap-8 sm:pb-8 lg:grid-cols-12 lg:pb-10">
+        <div className="grid items-end gap-4 pb-4 sm:gap-6 sm:pb-5 lg:grid-cols-12 lg:pb-6">
           <div className="lg:col-span-8">
-            <p className="mb-3 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-muted)] sm:mb-4 sm:text-[11px]">
+            <p className="mb-2 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-[var(--text-muted)] sm:mb-3">
               <MapPinIcon className="h-3.5 w-3.5 text-[var(--text-main)]" />
               <span>{BRAND_INFO.shortLocation}</span>
             </p>
 
-            <h1 className="text-[clamp(2.15rem,6vw,5.6rem)] font-medium leading-[0.98] tracking-[-0.04em] text-[var(--text-main)]">
+            <h1 className="text-[clamp(2.1rem,5.4vw,4.9rem)] font-medium leading-[0.97] tracking-[-0.04em] text-[var(--text-main)]">
               The colourful world of{" "}
               <span className="font-serif italic font-normal tracking-[-0.015em]">
                 Midhula Farm Hut
@@ -77,13 +77,13 @@ export function HeroSection() {
             </h1>
           </div>
 
-          <div className="flex flex-col gap-4 sm:gap-5 lg:col-span-4 lg:pb-1">
-            <p className="max-w-md text-[14px] leading-relaxed text-[var(--text-muted)] sm:text-base">
+          <div className="flex flex-col gap-3.5 sm:gap-4 lg:col-span-4 lg:pb-1">
+            <p className="max-w-md text-sm leading-relaxed text-[var(--text-muted)] sm:text-[15px]">
               Discover vibrant ornamental fish from our farm in Thrissur,
               Kerala. Explore varieties and enquire about current availability.
             </p>
 
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
               <ShapePillLink
                 href="#collection"
                 label="Explore Fish"
@@ -101,7 +101,7 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Clean Minimal Native 16:9 Showreel Stage (just-before layout + 6 crisp scenes) */}
+        {/* Above-the-fold calibrated native 16:9 Showreel Stage */}
         <div
           data-cursor="NEXT SCENE"
           role="button"
@@ -116,7 +116,7 @@ export function HeroSection() {
               handleSelectScene((sceneState.active + 1) % HERO_SCENES.length);
             }
           }}
-          className="relative aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-[22px] bg-[#0b0d0c] sm:aspect-[16/9] sm:max-h-[700px] sm:rounded-[32px] lg:rounded-[36px]"
+          className="relative aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-[22px] bg-[#0b0d0c] sm:aspect-[16/9] sm:max-h-[60vh] sm:rounded-[32px] lg:max-h-[540px] lg:rounded-[36px]"
         >
           <div
             ref={parallaxRef}
@@ -183,13 +183,15 @@ export function HeroSection() {
             onClick={(e) => e.stopPropagation()}
             className="absolute bottom-0 right-0 z-10 hidden sm:block"
           >
-            <div className="relative flex items-center gap-1.5 rounded-tl-[24px] bg-[var(--surface-bg)] pb-2 pl-4 pr-2 pt-3 transition-colors duration-450">
+            <div className="relative flex items-center gap-1.5 rounded-tl-[24px] bg-[var(--page-bg)] pb-2 pl-4 pr-2 pt-3 transition-colors duration-400">
               <CornerFillet
                 size={22}
+                fill="var(--page-bg)"
                 className="absolute -top-[22px] right-0 rotate-180"
               />
               <CornerFillet
                 size={22}
+                fill="var(--page-bg)"
                 className="absolute -left-[22px] bottom-0 rotate-180"
               />
 
@@ -201,7 +203,7 @@ export function HeroSection() {
                     type="button"
                     aria-label={`View scene ${scene.index}: ${scene.label}`}
                     onClick={() => handleSelectScene(idx)}
-                    className={`relative overflow-hidden rounded-full px-3.5 py-2 font-mono text-[11px] font-semibold tracking-wider transition-colors duration-300 ${
+                    className={`relative min-h-[44px] min-w-[44px] overflow-hidden rounded-full px-3 py-2 font-mono text-xs font-semibold tracking-wider transition-colors duration-300 ${
                       isActive
                         ? "bg-[#0b0d0c] text-white dark:bg-[#d0ff71] dark:text-[#0b0d0c]"
                         : "bg-[var(--surface-muted)] text-[var(--text-muted)] hover:text-[var(--text-main)]"

@@ -7,7 +7,7 @@ import {
   InstagramIcon,
   YouTubeIcon,
 } from "./Icons";
-import { CornerFillet, Reveal } from "./ShapeUI";
+import { Reveal } from "./ShapeUI";
 import { YouTubeThumb } from "./YouTubeThumb";
 
 export function SocialSection() {
@@ -19,7 +19,7 @@ export function SocialSection() {
       <div className="mx-auto max-w-[1380px]">
         <Reveal>
           <div className="max-w-2xl">
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--text-muted)] sm:text-[11px]">
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--text-muted)]">
               Social Community
             </p>
             <h2 className="mt-2 text-[clamp(1.95rem,4.3vw,3.75rem)] font-medium leading-[1.0] tracking-[-0.04em] text-[var(--text-main)]">
@@ -41,20 +41,19 @@ export function SocialSection() {
             href={BRAND_INFO.social.instagram.url}
             target="_blank"
             rel="noopener noreferrer"
-            data-cursor="FOLLOW ↗"
-            className="group flex items-center justify-between gap-4 rounded-[24px] border border-[var(--border-subtle)] bg-[var(--surface-card)] p-5 transition-all duration-400 ease-shape hover:-translate-y-0.5 hover:border-[#d0ff71]"
+            data-cursor="FOLLOW"
+            className="group flex min-h-[44px] items-center justify-between gap-3 rounded-[24px] border border-[var(--border-subtle)] bg-[var(--surface-card)] p-5 transition-all duration-350 ease-shape hover:-translate-y-0.5 hover:border-[#d0ff71]"
           >
-            <div className="flex items-center gap-4">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[var(--surface-muted)] text-[var(--text-main)] transition-colors duration-300 group-hover:bg-[#d0ff71] group-hover:text-[#0b0d0c]">
+            <div className="flex min-w-0 items-center gap-3.5">
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--surface-muted)] text-[var(--text-main)] transition-colors duration-300 group-hover:bg-[#d0ff71] group-hover:text-[#0b0d0c]">
                 <InstagramIcon className="h-5 w-5" />
               </span>
-              <div>
-                <p className="text-lg font-medium tracking-[-0.02em] text-[var(--text-main)]">
+              <div className="min-w-0">
+                <p className="text-base font-medium tracking-[-0.02em] text-[var(--text-main)] sm:text-lg">
                   Instagram
                 </p>
-                <p className="font-mono text-[11px] text-[var(--text-muted)]">
-                  {BRAND_INFO.social.instagram.handle} ·{" "}
-                  {BRAND_INFO.social.instagram.followers} ·{" "}
+                <p className="truncate font-mono text-xs text-[var(--text-muted)]">
+                  {BRAND_INFO.social.instagram.followers} followers ·{" "}
                   {BRAND_INFO.social.instagram.posts} posts
                 </p>
               </div>
@@ -66,20 +65,20 @@ export function SocialSection() {
             href={BRAND_INFO.social.youtube.url}
             target="_blank"
             rel="noopener noreferrer"
-            data-cursor="SUBSCRIBE ↗"
-            className="group flex items-center justify-between gap-4 rounded-[24px] border border-[var(--border-subtle)] bg-[var(--surface-card)] p-5 transition-all duration-400 ease-shape hover:-translate-y-0.5 hover:border-[#d0ff71]"
+            data-cursor="SUBSCRIBE"
+            className="group flex min-h-[44px] items-center justify-between gap-3 rounded-[24px] border border-[var(--border-subtle)] bg-[var(--surface-card)] p-5 transition-all duration-350 ease-shape hover:-translate-y-0.5 hover:border-[#d0ff71]"
           >
-            <div className="flex items-center gap-4">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[var(--surface-muted)] text-[var(--text-main)] transition-colors duration-300 group-hover:bg-[#d0ff71] group-hover:text-[#0b0d0c]">
+            <div className="flex min-w-0 items-center gap-3.5">
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--surface-muted)] text-[var(--text-main)] transition-colors duration-300 group-hover:bg-[#d0ff71] group-hover:text-[#0b0d0c]">
                 <YouTubeIcon className="h-5 w-5" />
               </span>
-              <div>
-                <p className="text-lg font-medium tracking-[-0.02em] text-[var(--text-main)]">
+              <div className="min-w-0">
+                <p className="text-base font-medium tracking-[-0.02em] text-[var(--text-main)] sm:text-lg">
                   YouTube
                 </p>
-                <p className="font-mono text-[11px] text-[var(--text-muted)]">
-                  {BRAND_INFO.social.youtube.handle} ·{" "}
-                  {BRAND_INFO.social.youtube.subscribers} subscribers
+                <p className="truncate font-mono text-xs text-[var(--text-muted)]">
+                  {BRAND_INFO.social.youtube.subscribers} subscribers ·{" "}
+                  {BRAND_INFO.social.youtube.videos} videos
                 </p>
               </div>
             </div>
@@ -90,20 +89,19 @@ export function SocialSection() {
             href={BRAND_INFO.social.facebook.url}
             target="_blank"
             rel="noopener noreferrer"
-            data-cursor="FOLLOW ↗"
-            className="group flex items-center justify-between gap-4 rounded-[24px] border border-[var(--border-subtle)] bg-[var(--surface-card)] p-5 transition-all duration-400 ease-shape hover:-translate-y-0.5 hover:border-[#d0ff71]"
+            data-cursor="FOLLOW"
+            className="group flex min-h-[44px] items-center justify-between gap-3 rounded-[24px] border border-[var(--border-subtle)] bg-[var(--surface-card)] p-5 transition-all duration-350 ease-shape hover:-translate-y-0.5 hover:border-[#d0ff71]"
           >
-            <div className="flex items-center gap-4">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[var(--surface-muted)] text-[var(--text-main)] transition-colors duration-300 group-hover:bg-[#d0ff71] group-hover:text-[#0b0d0c]">
+            <div className="flex min-w-0 items-center gap-3.5">
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--surface-muted)] text-[var(--text-main)] transition-colors duration-300 group-hover:bg-[#d0ff71] group-hover:text-[#0b0d0c]">
                 <FacebookIcon className="h-5 w-5" />
               </span>
-              <div>
-                <p className="text-lg font-medium tracking-[-0.02em] text-[var(--text-main)]">
+              <div className="min-w-0">
+                <p className="text-base font-medium tracking-[-0.02em] text-[var(--text-main)] sm:text-lg">
                   Facebook
                 </p>
-                <p className="font-mono text-[11px] text-[var(--text-muted)]">
-                  Midhula Farm Hut · {BRAND_INFO.social.facebook.followers}{" "}
-                  followers
+                <p className="truncate font-mono text-xs text-[var(--text-muted)]">
+                  {BRAND_INFO.social.facebook.followers} followers · Farm reels
                 </p>
               </div>
             </div>
@@ -111,7 +109,7 @@ export function SocialSection() {
           </a>
         </div>
 
-        {/* Curated Community Highlights Grid */}
+        {/* Curated Community Highlights Grid — Platform badges moved below thumbnails */}
         <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {COMMUNITY_HIGHLIGHTS.map((item) => (
             <a
@@ -122,7 +120,11 @@ export function SocialSection() {
               data-cursor="OPEN"
               className="group flex flex-col"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[24px] bg-[#0b0d0c]">
+              <div
+                className={`relative w-full overflow-hidden rounded-[24px] bg-[#0b0d0c] ${
+                  item.videoId ? "aspect-video" : "aspect-[16/10]"
+                }`}
+              >
                 {item.videoId ? (
                   <YouTubeThumb
                     videoId={item.videoId}
@@ -132,39 +134,28 @@ export function SocialSection() {
                 ) : (
                   <Image
                     src={item.fallbackImage}
-                    alt={item.title}
+                    alt={item.fallbackImageAlt}
                     fill
-                    quality={90}
+                    quality={80}
                     loading="lazy"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="dual-wipe-base object-cover"
                   />
                 )}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"
-                />
-
-                {/* Top-Left Cutout Platform Tag */}
-                <div className="absolute left-0 top-0 z-10">
-                  <div className="relative rounded-br-[18px] bg-[var(--surface-bg)] pb-2 pl-3.5 pr-3 pt-2 transition-colors duration-450">
-                    <span className="text-[11px] font-semibold text-[var(--text-main)]">
-                      {item.platform}
-                    </span>
-                    <CornerFillet
-                      size={16}
-                      className="absolute -right-[16px] top-0"
-                    />
-                    <CornerFillet
-                      size={16}
-                      className="absolute -bottom-[16px] left-0"
-                    />
-                  </div>
-                </div>
               </div>
 
-              <div className="flex flex-1 flex-col pt-5">
-                <h3 className="text-lg font-medium leading-snug tracking-[-0.02em] text-[var(--text-main)] sm:text-xl">
+              <div className="flex flex-1 flex-col pt-4">
+                {/* Platform metadata row safely below the thumbnail (never occludes text) */}
+                <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--text-muted)]">
+                  <span className="rounded-full bg-[var(--surface-muted)] px-2.5 py-0.5 font-medium text-[var(--text-main)]">
+                    {item.platform}
+                  </span>
+                  {item.isRepresentativeVisual && (
+                    <span>Representative visual</span>
+                  )}
+                </div>
+
+                <h3 className="mt-2.5 text-lg font-medium leading-snug tracking-[-0.02em] text-[var(--text-main)] sm:text-xl">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">

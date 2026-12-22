@@ -10,8 +10,8 @@ interface SpeciesAtlasProps {
   onSelectCategory: (category: FishCategory) => void;
 }
 
-const PREVIEW_W = 290;
-const PREVIEW_H = 218;
+const PREVIEW_W = 288;
+const PREVIEW_H = 216;
 const CURSOR_GAP = 26;
 
 /**
@@ -247,12 +247,12 @@ export function SpeciesAtlas({ onSelectCategory }: SpeciesAtlasProps) {
                     src={row.studioImage}
                     alt={row.headline}
                     fill
-                    quality={90}
-                    sizes="290px"
+                    quality={75}
+                    sizes="288px"
                     className="object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  <span className="absolute bottom-3 left-3.5 font-mono text-[10px] uppercase tracking-widest text-[#d0ff71]">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
+                  <span className="absolute bottom-3 left-3.5 font-mono text-xs uppercase tracking-wider text-[#d0ff71]">
                     {row.index} · {row.category}
                   </span>
                 </div>
@@ -288,6 +288,7 @@ export function SpeciesAtlas({ onSelectCategory }: SpeciesAtlasProps) {
                         src={row.previewImage}
                         alt={row.headline}
                         fill
+                        quality={75}
                         sizes="56px"
                         className="object-cover"
                       />

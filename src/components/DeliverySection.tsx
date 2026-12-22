@@ -10,7 +10,7 @@ export function DeliverySection() {
       className="scroll-mt-20 px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
     >
       <div className="mx-auto max-w-[1380px]">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left: Process Steps */}
           <Reveal className="lg:col-span-7">
             <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--text-muted)] sm:text-[11px]">
@@ -70,8 +70,8 @@ export function DeliverySection() {
             </div>
           </Reveal>
 
-          {/* Right: Oxygen Packing Visual Card with Inverted Cutout */}
-          <Reveal delay={120} className="lg:col-span-5">
+          {/* Right: Sticky Oxygen Packing Visual Card */}
+          <Reveal delay={90} className="self-start lg:sticky lg:top-28 lg:col-span-5">
             <div className="group overflow-hidden rounded-[30px] border border-[var(--border-subtle)] bg-[var(--surface-card)] p-3">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[22px] bg-[#0b0d0c]">
                 <Image
@@ -84,7 +84,7 @@ export function DeliverySection() {
                 />
                 {/* Top-Right Concave Inverted Corner Cutout */}
                 <div className="absolute right-0 top-0 z-10">
-                  <div className="relative flex items-center gap-2 rounded-bl-[20px] bg-[var(--surface-card)] pb-2.5 pl-4 pr-3 pt-2 transition-colors duration-450">
+                  <div className="relative flex items-center gap-2 rounded-bl-[20px] bg-[var(--surface-card)] pb-2.5 pl-4 pr-3 pt-2 transition-colors duration-400">
                     <CornerFillet
                       size={18}
                       fill="var(--surface-card)"
@@ -96,13 +96,13 @@ export function DeliverySection() {
                       className="absolute -bottom-[18px] right-0 rotate-90"
                     />
                     <span className="h-2 w-2 rounded-full bg-[#d0ff71] ring-1 ring-black/20" />
-                    <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--text-main)]">
+                    <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-main)]">
                       Oxygen-Packed
                     </span>
                   </div>
                 </div>
-                <span className="absolute bottom-3 left-3 rounded-full border border-white/20 bg-black/60 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-white/90 backdrop-blur-md">
-                  Representative Oxygen-Packing Visual
+                <span className="absolute bottom-3 left-3 rounded-full border border-white/20 bg-black/65 px-3 py-1 font-mono text-xs text-white/95 backdrop-blur-md">
+                  Representative Packing Visual
                 </span>
               </div>
 

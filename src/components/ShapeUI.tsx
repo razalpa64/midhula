@@ -16,7 +16,7 @@ interface CornerFilletProps {
 export function CornerFillet({
   className = "",
   size = 24,
-  fill = "var(--surface-bg)",
+  fill = "var(--page-bg)",
 }: CornerFilletProps) {
   return (
     <svg
@@ -190,7 +190,7 @@ export function Reveal({
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.1, rootMargin: "0px" }
     );
 
     observer.observe(el);
