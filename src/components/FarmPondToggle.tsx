@@ -42,10 +42,6 @@ export function FarmPondToggle() {
       </div>
       <div
         aria-hidden="true"
-        className="dual-wipe-line pointer-events-none absolute inset-x-0 h-[3px] bg-[#d0ff71] shadow-[0_0_12px_rgba(208,255,113,0.85)]"
-      />
-      <div
-        aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/72 via-transparent to-transparent"
       />
 

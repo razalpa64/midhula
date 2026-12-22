@@ -113,12 +113,12 @@ export function CollectionSection({
               <article
                 key={fish.id}
                 style={{ animationDelay: `${idx * 45}ms` }}
-                className="animate-card-in group relative flex h-full flex-col rounded-[26px] border border-[var(--border-subtle)] bg-[var(--surface-card)]/70 transition-all duration-350 ease-shape hover:border-[#d0ff71] hover:bg-[var(--surface-card)] hover:shadow-[0_22px_52px_-26px_rgba(0,0,0,0.22)] dark:hover:shadow-[0_24px_56px_-22px_rgba(0,0,0,0.65)]"
+                className="animate-card-in group relative flex h-full flex-col rounded-[26px] border border-[var(--border-subtle)] bg-[var(--surface-card)]/70 transition-all duration-350 ease-shape hover:border-[var(--border-strong)] hover:bg-[var(--surface-card)] hover:shadow-[0_22px_52px_-26px_rgba(0,0,0,0.22)] dark:hover:shadow-[0_24px_56px_-22px_rgba(0,0,0,0.65)]"
               >
-                {/* Sculpted Top-Left Border Corner Cutout (traces border continuously, no fish name clutter) */}
+                {/* Clean Top-Left Corner Cutout (2px bleed hides outer border corner seamlessly) */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -left-[1px] -top-[1px] z-20 flex h-10 min-w-[52px] items-center justify-center rounded-br-[22px] border-b border-r border-[var(--border-subtle)] bg-[var(--page-bg)] px-3.5 transition-colors duration-350 ease-shape group-hover:border-[#d0ff71]"
+                  className="pointer-events-none absolute -left-[2px] -top-[2px] z-20 flex h-10 min-w-[52px] items-center justify-center rounded-br-[22px] bg-[var(--page-bg)] pl-4 pr-3.5 pt-0.5 transition-colors duration-350"
                 >
                   <span className="font-mono text-xs font-semibold text-[var(--text-muted)] transition-colors duration-300 group-hover:text-[var(--text-main)]">
                     {fish.index}
@@ -126,14 +126,12 @@ export function CollectionSection({
                   <CornerFillet
                     size={18}
                     fill="var(--page-bg)"
-                    stroke="var(--border-subtle)"
-                    className="absolute -right-[17px] top-0"
+                    className="absolute -right-[17px] top-[1px]"
                   />
                   <CornerFillet
                     size={18}
                     fill="var(--page-bg)"
-                    stroke="var(--border-subtle)"
-                    className="absolute -bottom-[17px] left-0"
+                    className="absolute -bottom-[17px] left-[1px]"
                   />
                 </div>
 
@@ -182,12 +180,6 @@ export function CollectionSection({
                       }`}
                     />
                   </div>
-
-                  {/* Leading Acid-Lime Edge Line */}
-                  <div
-                    aria-hidden="true"
-                    className="dual-wipe-line pointer-events-none absolute inset-x-0 h-[3px] bg-[#d0ff71] shadow-[0_0_12px_rgba(208,255,113,0.85)]"
-                  />
 
                   {/* Clean Floating Arrow Trigger (zero cutout seams in light or dark mode) */}
                   <a
