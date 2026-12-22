@@ -15,7 +15,7 @@ import {
   PlusIcon,
   WhatsAppIcon,
 } from "./Icons";
-import { CornerFillet, Reveal } from "./ShapeUI";
+import { Reveal } from "./ShapeUI";
 
 interface CollectionSectionProps {
   quantities: Record<string, number>;
@@ -113,9 +113,9 @@ export function CollectionSection({
               <article
                 key={fish.id}
                 style={{ animationDelay: `${idx * 45}ms` }}
-                className="animate-card-in group flex flex-col"
+                className="animate-card-in group flex h-full flex-col overflow-hidden rounded-[26px] border border-[var(--border-subtle)] bg-[var(--surface-card)]/70 transition-all duration-350 ease-shape hover:border-[#d0ff71] hover:bg-[var(--surface-card)] hover:shadow-[0_22px_52px_-26px_rgba(0,0,0,0.22)] dark:hover:shadow-[0_24px_56px_-22px_rgba(0,0,0,0.65)]"
               >
-                {/* Clickable Image Frame — Reveals fish name on cursor hover & opens Quick-View Care Sheet */}
+                {/* Flush Top Image Frame — Reveals fish name on cursor hover & opens Quick-View Care Sheet */}
                 <div
                   data-cursor={fish.name}
                   role="button"
@@ -128,7 +128,7 @@ export function CollectionSection({
                       onQuickView(fish);
                     }
                   }}
-                  className="relative aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-[26px] bg-[#0b0d0c]"
+                  className="relative aspect-[4/3] w-full cursor-pointer overflow-hidden border-b border-[var(--border-subtle)] bg-[#0b0d0c]"
                 >
                   {/* Base Layer */}
                   <Image
@@ -167,41 +167,27 @@ export function CollectionSection({
                     className="dual-wipe-line pointer-events-none absolute inset-x-0 h-[3px] bg-[#d0ff71] shadow-[0_0_12px_rgba(208,255,113,0.85)]"
                   />
 
-                  {/* Seamless Bottom-Right Quick Arrow Cutout bound to --page-bg */}
+                  {/* Clean Floating Arrow Trigger (zero cutout seams in light or dark mode) */}
                   <a
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
                     aria-label={`Quick WhatsApp enquiry for ${fish.name}`}
-                    className="absolute bottom-0 right-0 z-10"
+                    className="absolute bottom-3 right-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/55 text-white backdrop-blur-md transition-all duration-350 ease-shape group-hover:rotate-45 group-hover:border-[#d0ff71] group-hover:bg-[#d0ff71] group-hover:text-[#0b0d0c]"
                   >
-                    <div className="relative rounded-tl-[22px] bg-[var(--page-bg)] pb-1.5 pl-2.5 pr-1.5 pt-2.5 transition-colors duration-400">
-                      <CornerFillet
-                        size={18}
-                        fill="var(--page-bg)"
-                        className="absolute -top-[18px] right-0 rotate-180"
-                      />
-                      <CornerFillet
-                        size={18}
-                        fill="var(--page-bg)"
-                        className="absolute -left-[18px] bottom-0 rotate-180"
-                      />
-                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--surface-muted)] text-[var(--text-main)] transition-all duration-400 ease-shape group-hover:rotate-45 group-hover:bg-[#d0ff71] group-hover:text-[#0b0d0c]">
-                        <ArrowUpRightIcon className="h-4 w-4" />
-                      </span>
-                    </div>
+                    <ArrowUpRightIcon className="h-4 w-4" />
                   </a>
                 </div>
 
-                {/* Open, Unboxed Editorial Card Copy */}
-                <div className="flex flex-1 flex-col pt-5">
+                {/* Structured Architectural Card Body */}
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
                   <button
                     type="button"
                     onClick={() => onQuickView(fish)}
                     className="flex items-baseline justify-between gap-4 text-left transition-opacity hover:opacity-80"
                   >
-                    <h3 className="text-xl font-medium tracking-[-0.025em] text-[var(--text-main)] sm:text-2xl">
+                    <h3 className="text-lg font-semibold leading-snug tracking-[-0.025em] text-[var(--text-main)] sm:text-xl">
                       {fish.name}
                     </h3>
                     <span className="shrink-0 font-mono text-xs text-[var(--text-muted)]">
@@ -209,52 +195,55 @@ export function CollectionSection({
                     </span>
                   </button>
 
-                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
+                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[var(--text-muted)]">
                     {fish.shortDescription}
                   </p>
 
                   <p className="mt-3 text-xs text-[var(--text-muted)]">
-                    {fish.careNote} · {fish.availabilityLabel}
+                    {fish.careNote}
                   </p>
 
-                  <div className="mt-auto flex items-center gap-2.5 pt-5">
-                    <a
-                      href={whatsappHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[#0b0d0c] px-4 py-2 text-sm font-medium text-white transition-colors duration-250 hover:bg-[#d0ff71] hover:text-[#0b0d0c] dark:bg-[#d0ff71] dark:text-[#0b0d0c] dark:hover:bg-[#befa45]"
-                    >
-                      <WhatsAppIcon className="h-4 w-4 shrink-0" />
-                      <span>Enquire</span>
-                    </a>
+                  {/* Hairline-Aligned Action Footer */}
+                  <div className="mt-auto pt-5">
+                    <div className="flex items-center gap-2 border-t border-[var(--border-subtle)] pt-4">
+                      <a
+                        href={whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[#0b0d0c] px-4 py-2 text-sm font-medium text-white transition-colors duration-250 hover:bg-[#d0ff71] hover:text-[#0b0d0c] dark:bg-[#d0ff71] dark:text-[#0b0d0c] dark:hover:bg-[#befa45]"
+                      >
+                        <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                        <span>Enquire</span>
+                      </a>
 
-                    <button
-                      type="button"
-                      onClick={() => onToggleSelect(fish)}
-                      aria-pressed={isSelected}
-                      aria-label={
-                        isSelected
-                          ? `Remove ${fish.name} from enquiry list`
-                          : `Add ${fish.name} to enquiry list`
-                      }
-                      className={`inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-colors duration-250 ${
-                        isSelected
-                          ? "border-[#d0ff71] bg-[#d0ff71] text-[#0b0d0c]"
-                          : "border-[var(--border-subtle)] bg-transparent text-[var(--text-main)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-muted)]"
-                      }`}
-                    >
-                      {isSelected ? (
-                        <>
-                          <CheckIcon className="h-3.5 w-3.5" />
-                          <span>{qty > 1 ? `Added ×${qty}` : "Added"}</span>
-                        </>
-                      ) : (
-                        <>
-                          <PlusIcon className="h-3.5 w-3.5" />
-                          <span>List</span>
-                        </>
-                      )}
-                    </button>
+                      <button
+                        type="button"
+                        onClick={() => onToggleSelect(fish)}
+                        aria-pressed={isSelected}
+                        aria-label={
+                          isSelected
+                            ? `Remove ${fish.name} from enquiry list`
+                            : `Add ${fish.name} to enquiry list`
+                        }
+                        className={`inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-colors duration-250 ${
+                          isSelected
+                            ? "border-[#d0ff71] bg-[#d0ff71] text-[#0b0d0c]"
+                            : "border-[var(--border-subtle)] bg-transparent text-[var(--text-main)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-muted)]"
+                        }`}
+                      >
+                        {isSelected ? (
+                          <>
+                            <CheckIcon className="h-3.5 w-3.5" />
+                            <span>{qty > 1 ? `Added ×${qty}` : "Added"}</span>
+                          </>
+                        ) : (
+                          <>
+                            <PlusIcon className="h-3.5 w-3.5" />
+                            <span>List</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
                 </div>
               </article>
