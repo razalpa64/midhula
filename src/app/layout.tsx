@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     siteName: "Midhula Farm Hut",
     images: [
       {
-        url: "/images/previews/hero-aquatic.jpg",
+        url: "/images/generated/hero-v2-guppies.jpg",
         width: 1200,
         height: 675,
         alt: "Midhula Farm Hut ornamental fish showcase",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     title: "Midhula Farm Hut | Thrissur, Kerala",
     description:
       "Discover ornamental fish varieties, live feeds, and Malayalam breeding guides from Midhula Farm Hut in Thrissur, Kerala.",
-    images: ["/images/previews/hero-aquatic.jpg"],
+    images: ["/images/generated/hero-v2-guppies.jpg"],
   },
 };
 
@@ -56,7 +56,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#0b0d0c" />
+        <meta name="theme-color" content="#06080d" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"

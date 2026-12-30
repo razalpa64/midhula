@@ -243,7 +243,7 @@ function SiteInner() {
             className="fixed bottom-6 right-6 z-[65]"
           >
             <span className="absolute inset-0 rounded-full bg-lime animate-pulse-ring" aria-hidden="true" />
-            <span className="relative grid size-14 place-items-center rounded-full bg-lime text-abyss shadow-[0_16px_50px_-10px_rgba(214,255,75,0.55)]">
+            <span className="relative grid size-14 place-items-center rounded-full bg-lime text-abyss shadow-[0_16px_50px_-10px_rgba(232,197,106,0.55)]">
               <IconWhatsApp className="size-6" />
             </span>
           </motion.a>

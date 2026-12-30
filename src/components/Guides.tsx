@@ -51,7 +51,7 @@ export function Guides() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-abyss/80 via-transparent to-transparent" />
                     <div className="absolute inset-0 grid place-items-center">
-                      <span className="grid size-14 place-items-center rounded-full bg-lime text-abyss shadow-[0_10px_40px_-8px_rgba(208,255,113,0.6)] transition-transform duration-500 group-hover:scale-110">
+                      <span className="grid size-14 place-items-center rounded-full bg-lime text-abyss shadow-[0_10px_40px_-8px_rgba(232,197,106,0.6)] transition-transform duration-500 group-hover:scale-110">
                         <IconPlay className="size-5" />
                       </span>
                     </div>
