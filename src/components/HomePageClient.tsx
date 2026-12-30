@@ -27,7 +27,7 @@ import { Process } from "./Process";
 import { QuickView } from "./QuickView";
 import { StatBand } from "./StatBand";
 import { Story } from "./Story";
-import { IconWhatsApp, ScrollProgress } from "./ui";
+import { IconBag, IconWhatsApp, ScrollProgress } from "./ui";
 import { Audience } from "./Audience";
 import { WhyMidhula } from "./WhyMidhula";
 
@@ -146,6 +146,10 @@ function SiteInner() {
     window.setTimeout(() => setStarted(true), 500);
   };
 
+  const shop = (category?: FishCategory) => {
+    setActiveCategory(category ?? "All");
+  };
+
   return (
     <div className="flex min-h-screen flex-col">
       <ScrollProgress />
@@ -157,20 +161,27 @@ function SiteInner() {
       />
 
       <main id="main-content" className="flex-1">
-        <Hero started={started} />
+        <Hero
+          started={started}
+          quantities={quantities}
+          onShop={shop}
+          onToggleSelect={handleToggleSelect}
+          onQuickView={setQuickViewFish}
+        />
         <Marquee />
-        <Manifesto />
-        <WhyMidhula />
-        <StatBand />
         <Collection
           quantities={quantities}
           activeCategory={activeCategory}
+          ready={hydrated}
           onChangeCategory={setActiveCategory}
           onToggleSelect={handleToggleSelect}
           onQuickView={setQuickViewFish}
         />
-        <FarmGallery />
         <Process />
+        <Manifesto />
+        <WhyMidhula />
+        <StatBand />
+        <FarmGallery />
         <Audience />
         <Compare />
         <Guides />
@@ -183,7 +194,42 @@ function SiteInner() {
       <Footer />
 
       <AnimatePresence>
-        {showWhatsApp && !loading && (
+        {!loading && totalCount > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 40 }}
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed bottom-5 left-1/2 z-[65] flex w-[min(92vw,440px)] -translate-x-1/2 overflow-hidden rounded-full border border-lime/30 bg-pond/90 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.7)] backdrop-blur-xl"
+          >
+            <button
+              onClick={() => setDrawerOpen(true)}
+              className="flex flex-1 items-center gap-3 px-5 py-3.5 text-left"
+            >
+              <span className="grid size-9 place-items-center rounded-full bg-lime text-abyss">
+                <IconBag className="size-4" />
+              </span>
+              <span>
+                <span className="block font-display text-sm font-bold uppercase tracking-tight">
+                  {totalCount} in bag
+                </span>
+                <span className="block font-mono text-[9px] uppercase tracking-[0.16em] text-fog">
+                  Confirm live price on WhatsApp
+                </span>
+              </span>
+            </button>
+            <a
+              href={BRAND_INFO.defaultWhatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="m-1.5 flex items-center gap-2 rounded-full bg-lime px-4 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-abyss"
+            >
+              <IconWhatsApp className="size-3.5" />
+              Checkout
+            </a>
+          </motion.div>
+        )}
+        {showWhatsApp && !loading && totalCount === 0 && (
           <motion.a
             initial={{ opacity: 0, y: 30, scale: 0.6 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -197,7 +243,7 @@ function SiteInner() {
             className="fixed bottom-6 right-6 z-[65]"
           >
             <span className="absolute inset-0 rounded-full bg-lime animate-pulse-ring" aria-hidden="true" />
-            <span className="relative grid size-14 place-items-center rounded-full bg-lime text-abyss shadow-[0_16px_50px_-10px_rgba(208,255,113,0.55)]">
+            <span className="relative grid size-14 place-items-center rounded-full bg-lime text-abyss shadow-[0_16px_50px_-10px_rgba(214,255,75,0.55)]">
               <IconWhatsApp className="size-6" />
             </span>
           </motion.a>

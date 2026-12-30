@@ -30,7 +30,7 @@ export function FarmGallery() {
 
         <div className="relative mx-auto w-full max-w-[1440px] px-5 md:px-10">
           <SectionHeader
-            index="04"
+            index="05"
             label="Inside the farm"
             title={
               <>

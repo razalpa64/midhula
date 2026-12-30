@@ -46,7 +46,7 @@ export function Process() {
     <section id="process" className="relative px-5 py-28 md:px-10 md:py-36">
       <div className="mx-auto max-w-[1440px]">
         <SectionHeader
-          index="05"
+          index="02"
           label="How it works"
           title={
             <>
