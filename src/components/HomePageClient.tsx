@@ -1,36 +1,53 @@
 "use client";
 
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useEffect, useState } from "react";
 import {
   FISH_COLLECTION,
+  BRAND_INFO,
   type FishCategory,
   type FishItem,
 } from "@/data/farmData";
-import { CollectionSection } from "./CollectionSection";
-import { ContactFooter } from "./ContactFooter";
-import { DeliverySection } from "./DeliverySection";
+import { SmoothScrollProvider, useSmoothScroll } from "./SmoothScroll";
+import { Collection } from "./Collection";
+import { Community } from "./Community";
+import { Compare } from "./Compare";
+import { CtaBand } from "./CtaBand";
+import { Cursor } from "./Cursor";
 import { EnquiryDrawer } from "./EnquiryDrawer";
-import { FarmStorySection } from "./FarmStorySection";
-import { GuidesSection } from "./GuidesSection";
-import { HeroSection } from "./HeroSection";
+import { FarmGallery } from "./FarmGallery";
+import { Footer } from "./Footer";
+import { Guides } from "./Guides";
+import { Hero } from "./Hero";
+import { Manifesto } from "./Manifesto";
+import { Marquee } from "./Marquee";
 import { Navbar } from "./Navbar";
-import { QuickViewModal } from "./QuickViewModal";
-import { CustomCursor, ScrollProgressRail } from "./ShapeUI";
-import { SocialSection } from "./SocialSection";
-import { SpeciesAtlas } from "./SpeciesAtlas";
-import { TrustStrip } from "./TrustStrip";
+import { Preloader } from "./Preloader";
+import { Process } from "./Process";
+import { QuickView } from "./QuickView";
+import { StatBand } from "./StatBand";
+import { Story } from "./Story";
+import { IconWhatsApp, ScrollProgress } from "./ui";
+import { Audience } from "./Audience";
+import { WhyMidhula } from "./WhyMidhula";
 
 const STORAGE_KEY = "mfh-enquiry-quantities";
 
-export function HomePageClient() {
+function SiteInner() {
+  const lenis = useSmoothScroll();
   const [quantities, setQuantities] = useState<Record<string, number>>({});
   const [hydrated, setHydrated] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [toastDismissed, setToastDismissed] = useState(false);
   const [activeCategory, setActiveCategory] = useState<FishCategory>("All");
   const [quickViewFish, setQuickViewFish] = useState<FishItem | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [started, setStarted] = useState(false);
+  const [showWhatsApp, setShowWhatsApp] = useState(false);
 
-  // Hydrate enquiry quantities from localStorage safely after mount
+  const { scrollY } = useScroll();
+  useMotionValueEvent(scrollY, "change", (v) => setShowWhatsApp(v > 700));
+
   useEffect(() => {
     let saved: Record<string, number> = {};
     try {
@@ -55,7 +72,6 @@ export function HomePageClient() {
     return () => window.cancelAnimationFrame(raf);
   }, []);
 
-  // Persist enquiry quantities to localStorage whenever changed after hydration
   useEffect(() => {
     if (!hydrated) return;
     try {
@@ -65,13 +81,18 @@ export function HomePageClient() {
     }
   }, [quantities, hydrated]);
 
+  useEffect(() => {
+    if (!lenis) return;
+    if (loading) {
+      lenis.stop();
+    } else {
+      lenis.start();
+    }
+  }, [loading, lenis]);
+
   const selectedItems = FISH_COLLECTION.filter(
     (item) => (quantities[item.id] ?? 0) > 0
-  ).map((fish) => ({
-    fish,
-    qty: quantities[fish.id],
-  }));
-
+  ).map((fish) => ({ fish, qty: quantities[fish.id] }));
   const totalCount = selectedItems.reduce((sum, entry) => sum + entry.qty, 0);
 
   const handleToggleSelect = (fish: FishItem) => {
@@ -120,18 +141,15 @@ export function HomePageClient() {
     setDrawerOpen(false);
   };
 
-  const handleAtlasSelectCategory = (category: FishCategory) => {
-    setActiveCategory(category);
-    const section = document.getElementById("collection");
-    if (section) {
-      section.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+  const handlePreloaderDone = () => {
+    setLoading(false);
+    window.setTimeout(() => setStarted(true), 500);
   };
 
   return (
     <div className="flex min-h-screen flex-col">
-      <ScrollProgressRail />
-      <CustomCursor />
+      <ScrollProgress />
+      <Cursor />
 
       <Navbar
         selectedCount={totalCount}
@@ -139,23 +157,52 @@ export function HomePageClient() {
       />
 
       <main id="main-content" className="flex-1">
-        <HeroSection />
-        <TrustStrip />
-        <SpeciesAtlas onSelectCategory={handleAtlasSelectCategory} />
-        <CollectionSection
+        <Hero started={started} />
+        <Marquee />
+        <Manifesto />
+        <WhyMidhula />
+        <StatBand />
+        <Collection
           quantities={quantities}
           activeCategory={activeCategory}
           onChangeCategory={setActiveCategory}
           onToggleSelect={handleToggleSelect}
           onQuickView={setQuickViewFish}
         />
-        <FarmStorySection />
-        <DeliverySection />
-        <GuidesSection />
-        <SocialSection />
+        <FarmGallery />
+        <Process />
+        <Audience />
+        <Compare />
+        <Guides />
+        <Story />
+        <Community />
+        <Marquee inverse />
+        <CtaBand />
       </main>
 
-      <ContactFooter />
+      <Footer />
+
+      <AnimatePresence>
+        {showWhatsApp && !loading && (
+          <motion.a
+            initial={{ opacity: 0, y: 30, scale: 0.6 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 30, scale: 0.6 }}
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            href={BRAND_INFO.defaultWhatsappUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Chat on WhatsApp"
+            data-cursor="Chat"
+            className="fixed bottom-6 right-6 z-[65]"
+          >
+            <span className="absolute inset-0 rounded-full bg-lime animate-pulse-ring" aria-hidden="true" />
+            <span className="relative grid size-14 place-items-center rounded-full bg-lime text-abyss shadow-[0_16px_50px_-10px_rgba(208,255,113,0.55)]">
+              <IconWhatsApp className="size-6" />
+            </span>
+          </motion.a>
+        )}
+      </AnimatePresence>
 
       <EnquiryDrawer
         selectedItems={selectedItems}
@@ -163,20 +210,30 @@ export function HomePageClient() {
         isOpen={drawerOpen}
         toastDismissed={toastDismissed}
         onDismissToast={() => setToastDismissed(true)}
-        onOpen={() => setDrawerOpen(true)}
         onClose={() => setDrawerOpen(false)}
         onUpdateQty={handleUpdateQty}
         onRemoveItem={handleRemoveItem}
         onClearAll={handleClearAll}
       />
 
-      <QuickViewModal
-        key={quickViewFish?.id ?? "closed"}
+      <QuickView
         fish={quickViewFish}
         currentQty={quickViewFish ? (quantities[quickViewFish.id] ?? 0) : 0}
         onClose={() => setQuickViewFish(null)}
         onAddOrUpdate={handleAddOrUpdate}
       />
+
+      <AnimatePresence>
+        {loading && <Preloader onDone={handlePreloaderDone} />}
+      </AnimatePresence>
     </div>
+  );
+}
+
+export function HomePageClient() {
+  return (
+    <SmoothScrollProvider>
+      <SiteInner />
+    </SmoothScrollProvider>
   );
 }

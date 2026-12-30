@@ -1,31 +1,27 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { buildWhatsAppUrl, type FishItem } from "@/data/farmData";
+import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useMemo } from "react";
+import { buildWhatsAppUrl } from "@/data/farmData";
+import { useSmoothScroll } from "./SmoothScroll";
 import {
-  CloseIcon,
-  ListBucketIcon,
-  MinusIcon,
-  PlusIcon,
-  WhatsAppIcon,
-} from "./Icons";
+  EASE,
+  IconClose,
+  IconFish,
+  IconMinus,
+  IconPlus,
+  IconWhatsApp,
+} from "./ui";
 
-export interface SelectedEnquiryItem {
-  fish: FishItem;
+interface SelectedItem {
+  fish: {
+    id: string;
+    name: string;
+    imageSrc: string;
+    imageAlt: string;
+    availabilityLabel: string;
+  };
   qty: number;
-}
-
-interface EnquiryDrawerProps {
-  selectedItems: SelectedEnquiryItem[];
-  totalCount: number;
-  isOpen: boolean;
-  toastDismissed: boolean;
-  onDismissToast: () => void;
-  onOpen: () => void;
-  onClose: () => void;
-  onUpdateQty: (id: string, delta: number) => void;
-  onRemoveItem: (id: string) => void;
-  onClearAll: () => void;
 }
 
 export function EnquiryDrawer({
@@ -34,244 +30,214 @@ export function EnquiryDrawer({
   isOpen,
   toastDismissed,
   onDismissToast,
-  onOpen,
   onClose,
   onUpdateQty,
   onRemoveItem,
   onClearAll,
-}: EnquiryDrawerProps) {
-  const [city, setCity] = useState("");
+}: {
+  selectedItems: SelectedItem[];
+  totalCount: number;
+  isOpen: boolean;
+  toastDismissed: boolean;
+  onDismissToast: () => void;
+  onClose: () => void;
+  onUpdateQty: (id: string, delta: number) => void;
+  onRemoveItem: (id: string) => void;
+  onClearAll: () => void;
+}) {
+  const lenis = useSmoothScroll();
 
   useEffect(() => {
     if (!isOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+    if (lenis) lenis.stop();
+    document.body.style.overflow = "hidden";
+    return () => {
+      if (lenis) lenis.start();
+      document.body.style.overflow = "";
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen, lenis]);
 
-  if (selectedItems.length === 0 && !isOpen) {
-    return null;
-  }
-
-  const fishNamesList = selectedItems
-    .map((entry) => `• ${entry.fish.name} × ${entry.qty}`)
-    .join("\n");
-  const locationLine = city.trim()
-    ? `\n\nDelivery City / PIN: ${city.trim()}`
-    : "";
-
-  const combinedMessage = `Hello Midhula Farm Hut, I am interested in checking current availability, price and delivery details for:\n${fishNamesList}${locationLine}`;
-  const whatsappUrl = buildWhatsAppUrl(combinedMessage);
-
-  const summaryLabel =
-    selectedItems.length === 1
-      ? selectedItems[0].qty > 1
-        ? `${selectedItems[0].fish.name} × ${selectedItems[0].qty}`
-        : selectedItems[0].fish.name
-      : `${selectedItems.length} varieties (${totalCount} total)`;
+  const whatsappHref = useMemo(() => {
+    const lines = selectedItems.map(
+      ({ fish, qty }) => `• ${fish.name}${qty > 1 ? ` × ${qty}` : ""}`
+    );
+    const message =
+      lines.length > 0
+        ? `Hello Midhula Farm Hut, I would like to enquire about:\n${lines.join("\n")}\n\nPlease share current availability, price and delivery details.`
+        : "Hello Midhula Farm Hut, I would like to enquire about current ornamental fish availability, prices and delivery details.";
+    return buildWhatsAppUrl(message);
+  }, [selectedItems]);
 
   return (
-    <>
-      {/* Corner-Docked High-Contrast Floating Enquiry Toast */}
-      {selectedItems.length > 0 && !isOpen && !toastDismissed && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 sm:inset-x-auto sm:bottom-5 sm:right-5 sm:w-auto sm:min-w-[320px] sm:max-w-[400px]"
-        >
-          <div className="flex items-center justify-between gap-2 rounded-full bg-neutral-900/95 p-1.5 pl-2 text-white shadow-2xl ring-1 ring-white/15 backdrop-blur-md">
-            <button
-              type="button"
-              onClick={onOpen}
-              className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2.5 text-left text-sm font-medium"
-            >
-              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#d0ff71] font-mono text-xs font-bold text-[#0b0d0c]">
-                {totalCount}
-              </span>
-              <span className="truncate">{summaryLabel}</span>
-            </button>
-
-            <div className="flex shrink-0 items-center gap-1">
-              <button
-                type="button"
-                onClick={onOpen}
-                className="min-h-[44px] rounded-full bg-[#d0ff71] px-4 py-2 text-xs font-semibold text-[#0b0d0c] transition-colors hover:bg-[#befa45]"
-              >
-                Open List
-              </button>
-              <button
-                type="button"
-                onClick={onDismissToast}
-                aria-label="Dismiss enquiry toast"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white/75 transition-colors hover:bg-white/10 hover:text-white"
-              >
-                <CloseIcon className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Slide-over Order Builder Drawer */}
+    <AnimatePresence>
       {isOpen && (
-        <div
-          className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="enquiry-drawer-title"
-        >
-          <button
-            type="button"
-            aria-label="Close enquiry drawer overlay"
+        <>
+          <motion.div
+            className="fixed inset-0 z-[90] bg-abyss/70 backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             onClick={onClose}
-            className="flex-1 cursor-default"
+            aria-hidden="true"
           />
-
-          <div className="animate-drawer-in flex h-full w-full max-w-md flex-col bg-[var(--page-bg)] text-[var(--text-main)] shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-6 py-5">
-              <div className="flex items-center gap-3">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#d0ff71] text-[#0b0d0c]">
-                  <ListBucketIcon className="h-4 w-4" />
-                </span>
-                <div>
-                  <h2
-                    id="enquiry-drawer-title"
-                    className="text-lg font-semibold tracking-[-0.025em]"
-                  >
-                    WhatsApp Order Builder
-                  </h2>
-                  <p className="font-mono text-xs text-[var(--text-muted)]">
-                    {selectedItems.length}{" "}
-                    {selectedItems.length === 1 ? "variety" : "varieties"} ·{" "}
-                    {totalCount} total
-                  </p>
-                </div>
+          <motion.aside
+            className="fixed right-0 top-0 z-[95] flex h-full w-full max-w-md flex-col border-l border-line bg-pond"
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "100%" }}
+            transition={{ duration: 0.55, ease: EASE }}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Enquiry list"
+          >
+            <div className="flex items-center justify-between border-b border-line px-6 py-5">
+              <div>
+                <h2 className="font-display text-xl font-extrabold uppercase tracking-tight">
+                  Enquiry list
+                </h2>
+                <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-fog">
+                  {totalCount} {totalCount === 1 ? "item" : "items"} · saved on this device
+                </p>
               </div>
-
               <button
-                type="button"
                 onClick={onClose}
-                aria-label="Close enquiry drawer"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-subtle)] text-[var(--text-main)] transition-colors hover:bg-[#d0ff71] hover:text-[#0b0d0c]"
+                className="grid size-10 place-items-center rounded-full border border-line transition-colors hover:border-lime/60 hover:text-lime"
+                aria-label="Close enquiry list"
               >
-                <CloseIcon className="h-4 w-4" />
+                <IconClose className="size-4" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-6 py-5">
+            <AnimatePresence>
+              {!toastDismissed && totalCount > 0 && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  className="overflow-hidden border-b border-line bg-lime/10"
+                >
+                  <div className="flex items-center justify-between gap-3 px-6 py-3">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-lime">
+                      Your list is saved — come back anytime
+                    </p>
+                    <button
+                      onClick={onDismissToast}
+                      className="text-lime/70 transition-colors hover:text-lime"
+                      aria-label="Dismiss"
+                    >
+                      <IconClose className="size-3.5" />
+                    </button>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            <div className="flex-1 overflow-y-auto">
               {selectedItems.length === 0 ? (
-                <p className="text-sm text-[var(--text-muted)]">
-                  No varieties added yet. Tap &ldquo;List&rdquo; on any fish or
-                  live feed card to build a combined WhatsApp enquiry.
-                </p>
-              ) : (
-                <>
-                  <p className="text-sm text-[var(--text-muted)]">
-                    Adjust quantities or pairs below and send one combined
-                    enquiry message to confirm live stock &amp; courier rates.
+                <div className="flex h-full flex-col items-center justify-center gap-4 px-8 text-center">
+                  <span className="grid size-16 place-items-center rounded-full border border-line text-fog">
+                    <IconFish className="size-7" />
+                  </span>
+                  <p className="text-sm text-fog">
+                    Your list is empty. Browse the collection and tap the plus on
+                    any fish to add it here.
                   </p>
-
-                  <ul className="mt-4 space-y-3">
+                  <button
+                    onClick={onClose}
+                    className="rounded-full border border-lime/50 px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-lime transition-colors hover:bg-lime hover:text-abyss"
+                  >
+                    Browse collection
+                  </button>
+                </div>
+              ) : (
+                <ul className="divide-y divide-line">
+                  <AnimatePresence initial={false}>
                     {selectedItems.map(({ fish, qty }) => (
-                      <li
+                      <motion.li
                         key={fish.id}
-                        className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4"
+                        layout
+                        initial={{ opacity: 0, x: 40 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: 40 }}
+                        transition={{ duration: 0.35, ease: EASE }}
+                        className="flex gap-4 px-6 py-5"
                       >
-                        <div className="flex items-start justify-between gap-3">
-                          <div className="min-w-0">
-                            <p className="font-semibold tracking-[-0.015em] text-[var(--text-main)]">
+                        <img
+                          src={fish.imageSrc}
+                          alt={fish.imageAlt}
+                          className="size-16 shrink-0 rounded-2xl border border-line object-cover"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-start justify-between gap-2">
+                            <h3 className="font-display text-sm font-bold uppercase leading-tight tracking-tight">
                               {fish.name}
-                            </p>
-                            <p className="font-mono text-xs text-[var(--text-muted)]">
-                              {fish.category}
-                            </p>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => onRemoveItem(fish.id)}
-                            aria-label={`Remove ${fish.name}`}
-                            className="inline-flex min-h-[44px] items-center rounded-full px-3 text-xs font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-muted)] hover:text-[var(--text-main)]"
-                          >
-                            Remove
-                          </button>
-                        </div>
-
-                        <div className="mt-3 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3">
-                          <span className="font-mono text-xs text-[var(--text-muted)]">
-                            Quantity / Pairs
-                          </span>
-                          <div className="flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--page-bg)] p-0.5">
+                            </h3>
                             <button
-                              type="button"
-                              aria-label={`Decrease quantity for ${fish.name}`}
-                              onClick={() => onUpdateQty(fish.id, -1)}
-                              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--text-main)] transition-colors hover:bg-[var(--surface-muted)]"
+                              onClick={() => onRemoveItem(fish.id)}
+                              className="text-fog transition-colors hover:text-lime"
+                              aria-label={`Remove ${fish.name}`}
                             >
-                              <MinusIcon className="h-3.5 w-3.5" />
+                              <IconClose className="size-3.5" />
                             </button>
-                            <span className="min-w-8 text-center font-mono text-sm font-semibold">
+                          </div>
+                          <p className="mt-1 truncate font-mono text-[9px] uppercase tracking-[0.14em] text-fog">
+                            {fish.availabilityLabel}
+                          </p>
+                          <div className="mt-3 flex items-center gap-3">
+                            <button
+                              onClick={() => onUpdateQty(fish.id, -1)}
+                              className="grid size-7 place-items-center rounded-full border border-line transition-colors hover:border-lime hover:text-lime"
+                              aria-label="Decrease quantity"
+                            >
+                              <IconMinus className="size-3" />
+                            </button>
+                            <span className="w-6 text-center font-display text-sm font-bold tabular-nums">
                               {qty}
                             </span>
                             <button
-                              type="button"
-                              aria-label={`Increase quantity for ${fish.name}`}
                               onClick={() => onUpdateQty(fish.id, 1)}
-                              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--text-main)] transition-colors hover:bg-[var(--surface-muted)]"
+                              className="grid size-7 place-items-center rounded-full border border-line transition-colors hover:border-lime hover:text-lime"
+                              aria-label="Increase quantity"
                             >
-                              <PlusIcon className="h-3.5 w-3.5" />
+                              <IconPlus className="size-3" />
                             </button>
                           </div>
                         </div>
-                      </li>
+                      </motion.li>
                     ))}
-                  </ul>
-
-                  <div className="mt-6">
-                    <label
-                      htmlFor="enquiry-city-input"
-                      className="block font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[var(--text-muted)]"
-                    >
-                      Your City / PIN Code (Optional)
-                    </label>
-                    <input
-                      id="enquiry-city-input"
-                      type="text"
-                      value={city}
-                      onChange={(e) => setCity(e.target.value)}
-                      placeholder="e.g. Kochi, Kerala or Bengaluru 560001"
-                      className="mt-2 min-h-[48px] w-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] px-4 py-3 text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)]/70 focus:border-[#d0ff71] focus:outline-none"
-                    />
-                  </div>
-                </>
+                  </AnimatePresence>
+                </ul>
               )}
             </div>
 
-            {selectedItems.length > 0 && (
-              <div className="space-y-2.5 border-t border-[var(--border-subtle)] bg-[var(--surface-muted)]/60 p-5 sm:p-6">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#d0ff71] px-5 py-3 text-sm font-semibold text-[#0b0d0c] transition-colors hover:bg-[#befa45]"
-                >
-                  <WhatsAppIcon className="h-4 w-4" />
-                  <span>Send Enquiry on WhatsApp</span>
-                </a>
-
+            <div className="border-t border-line px-6 py-5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-fog">
+                {BRAND_NOTE}
+              </p>
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 flex items-center justify-center gap-2.5 rounded-full bg-lime py-4 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-abyss transition-transform duration-300 hover:scale-[1.02]"
+              >
+                <IconWhatsApp className="size-4" />
+                Send list on WhatsApp
+              </a>
+              {selectedItems.length > 0 && (
                 <button
-                  type="button"
                   onClick={onClearAll}
-                  className="min-h-[44px] w-full rounded-full text-center text-xs font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text-main)]"
+                  className="mt-3 w-full text-center font-mono text-[10px] uppercase tracking-[0.2em] text-fog underline underline-offset-4 transition-colors hover:text-lime"
                 >
                   Clear list
                 </button>
-              </div>
-            )}
-          </div>
-        </div>
+              )}
+            </div>
+          </motion.aside>
+        </>
       )}
-    </>
+    </AnimatePresence>
   );
 }
+
+const BRAND_NOTE =
+  "Stock, pricing & dispatch days are confirmed on WhatsApp before payment.";
