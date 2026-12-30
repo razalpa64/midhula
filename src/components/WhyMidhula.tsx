@@ -117,7 +117,7 @@ export function WhyMidhula() {
     <section className="relative px-5 py-28 md:px-10 md:py-36">
       <div className="mx-auto max-w-[1440px]">
         <SectionHeader
-          index="02"
+          index="04"
           label="Why Midhula"
           title={
             <>

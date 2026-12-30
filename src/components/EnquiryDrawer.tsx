@@ -93,7 +93,7 @@ export function EnquiryDrawer({
             <div className="flex items-center justify-between border-b border-line px-6 py-5">
               <div>
                 <h2 className="font-display text-xl font-extrabold uppercase tracking-tight">
-                  Enquiry list
+                  Your bag
                 </h2>
                 <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-fog">
                   {totalCount} {totalCount === 1 ? "item" : "items"} · saved on this device
@@ -139,14 +139,14 @@ export function EnquiryDrawer({
                     <IconFish className="size-7" />
                   </span>
                   <p className="text-sm text-fog">
-                    Your list is empty. Browse the collection and tap the plus on
-                    any fish to add it here.
+                    Your bag is empty. Add a variety from the shop — we’ll confirm
+                    live price and dispatch on WhatsApp.
                   </p>
                   <button
                     onClick={onClose}
                     className="rounded-full border border-lime/50 px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-lime transition-colors hover:bg-lime hover:text-abyss"
                   >
-                    Browse collection
+                    Browse the shop
                   </button>
                 </div>
               ) : (
@@ -221,7 +221,7 @@ export function EnquiryDrawer({
                 className="mt-4 flex items-center justify-center gap-2.5 rounded-full bg-lime py-4 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-abyss transition-transform duration-300 hover:scale-[1.02]"
               >
                 <IconWhatsApp className="size-4" />
-                Send list on WhatsApp
+                Checkout on WhatsApp
               </a>
               {selectedItems.length > 0 && (
                 <button

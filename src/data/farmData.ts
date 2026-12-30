@@ -340,6 +340,7 @@ export const FISH_COLLECTION: FishItem[] = [
       "Representative visual of Polar Blue Parrot cichlids and colourful dwarf cichlids",
     visualCaption: "Representative visual · Enquire for current batch photos",
     isRepresentativeVisual: true,
+    featured: true,
     careSheet: {
       tankSize: "75–120 L+ (20–30 gal)",
       temperature: "24–28 °C",
@@ -493,6 +494,7 @@ export const FISH_COLLECTION: FishItem[] = [
       "Representative solo portrait of an ornamental Halfmoon Betta fish with sweeping ruby-crimson and cobalt fins",
     visualCaption: "Representative visual · Enquire for current batch photos",
     isRepresentativeVisual: true,
+    featured: true,
     careSheet: {
       tankSize: "15–25 L+ per male (covered tank)",
       temperature: "25–29 °C",

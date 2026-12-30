@@ -298,7 +298,7 @@ export function IconFish({ className }: IconProps) {
     <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
       <ellipse cx="16" cy="20" rx="13" ry="8.5" fill="currentColor" />
       <path d="M27.5 20l9.5-6.5v13l-9.5-6.5Z" fill="currentColor" />
-      <circle cx="10.5" cy="17.5" r="2" fill="#060907" />
+      <circle cx="10.5" cy="17.5" r="2" fill="#0b0d0c" />
     </svg>
   );
 }
@@ -390,6 +390,24 @@ export function IconPhone({ className }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
       <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" />
+    </svg>
+  );
+}
+
+export function IconSearch({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <circle cx="11" cy="11" r="7" />
+      <path d="M20 20l-3.2-3.2" />
+    </svg>
+  );
+}
+
+export function IconBag({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M6 8h12l-.7 11.2a2 2 0 0 1-2 1.8H8.7a2 2 0 0 1-2-1.8L6 8Z" />
+      <path d="M9 8V7a3 3 0 0 1 6 0v1" />
     </svg>
   );
 }

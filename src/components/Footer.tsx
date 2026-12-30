@@ -6,7 +6,7 @@ import { IconArrowUpRight, IconMail, IconMapPin, IconPhone, IconWhatsApp } from 
 
 const NAV = [
   { label: "Why Midhula", href: "#why" },
-  { label: "Collection", href: "#collection" },
+  { label: "Shop", href: "#collection" },
   { label: "Inside the farm", href: "#farm" },
   { label: "How it works", href: "#process" },
   { label: "Guides", href: "#guides" },

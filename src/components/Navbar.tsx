@@ -4,11 +4,11 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/
 import { useState } from "react";
 import { BRAND_INFO } from "@/data/farmData";
 import { useSmoothScroll } from "./SmoothScroll";
-import { EASE, IconClose, IconMenu, IconWhatsApp } from "./ui";
+import { EASE, IconBag, IconClose, IconMenu, IconSearch, IconWhatsApp } from "./ui";
 
 const LINKS = [
+  { label: "Shop", href: "#collection" },
   { label: "Why", href: "#why" },
-  { label: "Collection", href: "#collection" },
   { label: "Farm", href: "#farm" },
   { label: "Guides", href: "#guides" },
   { label: "Story", href: "#story" },
@@ -88,11 +88,22 @@ export function Navbar({
 
         <div className="flex items-center gap-2.5">
           <button
+            onClick={() => {
+              go("#collection");
+              window.setTimeout(() => document.getElementById("shop-search")?.focus(), 400);
+            }}
+            aria-label="Search the shop"
+            className="hidden size-10 place-items-center rounded-full border border-line text-fog transition-colors hover:border-lime/60 hover:text-lime md:grid"
+          >
+            <IconSearch className="size-4" />
+          </button>
+          <button
             onClick={onOpenEnquiryList}
-            data-cursor="List"
+            data-cursor="Bag"
             className="relative flex items-center gap-2 rounded-full border border-line px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors duration-300 hover:border-lime/60 hover:text-lime"
           >
-            Enquiry
+            <IconBag className="size-3.5" />
+            Bag
             <span className="grid size-5 place-items-center rounded-full bg-lime font-display text-[10px] font-bold text-abyss">
               {selectedCount}
             </span>

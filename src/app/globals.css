@@ -6,16 +6,17 @@
   --font-serif: "Instrument Serif", "Noto Sans Malayalam", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-abyss: #060907;
-  --color-pond: #0a0d0b;
-  --color-moss: #10140f;
-  --color-fern: #18211a;
-  --color-lime: #d0ff71;
-  --color-lime-deep: #a9e010;
-  --color-lagoon: #6ee7c8;
-  --color-cream: #f2f5ee;
-  --color-fog: #97a39a;
-  --color-line: rgba(242, 245, 238, 0.09);
+  --color-abyss: #0b0d0c;
+  --color-pond: #111411;
+  --color-moss: #171c17;
+  --color-fern: #222a21;
+  --color-lime: #d6ff4b;
+  --color-lime-deep: #b8e61a;
+  --color-lagoon: #7dffc8;
+  --color-cream: #f3f6ec;
+  --color-fog: #8f9b90;
+  --color-line: rgba(214, 255, 75, 0.14);
+  --color-paper: #e8eedc;
 
   --animate-marquee: marquee 42s linear infinite;
   --animate-marquee-fast: marquee 26s linear infinite;
@@ -24,6 +25,7 @@
   --animate-float-late: float 8.5s ease-in-out -3s infinite;
   --animate-pulse-ring: pulseRing 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   --animate-bounce-soft: bounceSoft 2.2s ease-in-out infinite;
+  --animate-shimmer: shimmer 1.4s linear infinite;
 
   @keyframes marquee {
     to {
@@ -62,6 +64,11 @@
     }
     50% {
       transform: translateY(8px);
+    }
+  }
+  @keyframes shimmer {
+    to {
+      background-position: -200% 0;
     }
   }
 }
@@ -115,18 +122,29 @@ body {
 }
 
 .text-outline {
-  -webkit-text-stroke: 1.5px rgba(242, 245, 238, 0.32);
+  -webkit-text-stroke: 1.5px rgba(243, 246, 236, 0.38);
   color: transparent;
 }
 
 .text-outline-lime {
-  -webkit-text-stroke: 1.5px rgba(208, 255, 113, 0.6);
+  -webkit-text-stroke: 1.6px rgba(214, 255, 75, 0.72);
   color: transparent;
 }
 
 .text-outline-dark {
-  -webkit-text-stroke: 1.5px rgba(6, 9, 7, 0.35);
+  -webkit-text-stroke: 1.5px rgba(11, 13, 12, 0.35);
   color: transparent;
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #171c17 0%,
+    #222a21 42%,
+    #171c17 84%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
 }
 
 .dots-grid {

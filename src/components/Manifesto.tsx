@@ -24,7 +24,7 @@ export function Manifesto() {
       <div ref={ref} className="mx-auto max-w-[1440px]">
         <Reveal>
           <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.24em]">
-            <span className="text-lime">01</span>
+            <span className="text-lime">03</span>
             <span className="h-px w-10 bg-lime/50" />
             <span className="text-fog">Why it matters</span>
           </div>

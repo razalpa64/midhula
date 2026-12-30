@@ -157,7 +157,7 @@ export function QuickView({
                     className="flex flex-1 items-center justify-center gap-2 rounded-full bg-lime py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-abyss transition-transform duration-300 hover:scale-[1.02]"
                   >
                     <IconCheck className="size-4" />
-                    {currentQty > 0 ? "Update enquiry list" : "Add to enquiry list"}
+                    {currentQty > 0 ? "Update bag" : "Add to bag"}
                   </button>
                 </div>
 
