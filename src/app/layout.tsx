@@ -1,21 +1,13 @@
 import type { Metadata } from "next";
-import { Noto_Sans_Malayalam } from "next/font/google";
 import "./globals.css";
-
-const notoSansMalayalam = Noto_Sans_Malayalam({
-  subsets: ["malayalam"],
-  weight: ["400", "500", "600"],
-  variable: "--font-malayalam",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
   ),
-  title: "Midhula Farm Hut — Ornamental Fish Farm in Thrissur, Kerala",
+  title: "Midhula Farm Hut — The Colourful World of Ornamental Fish · Thrissur, Kerala",
   description:
-    "Explore vibrant farm-bred guppies, platies, cichlids, swordtails, freshwater shrimp, and live fish feeds from Midhula Farm Hut in Nooluvally, Chembuchira, Thrissur, Kerala. Enquire directly on WhatsApp.",
+    "Farm-bred fancy guppies, platies, cichlids, swordtails, bettas, freshwater shrimp, and live Moina & Artemia cultures from Midhula Farm Hut in Nooluvally, Chembuchira, Thrissur, Kerala. Oxygen-packed all-India delivery. Enquire on WhatsApp.",
   icons: {
     icon: "/images/brand/logo-transparent.png",
     apple: "/images/brand/logo.png",
@@ -29,6 +21,7 @@ export const metadata: Metadata = {
     "Chembuchira aquarium fish",
     "Moina culture",
     "Artemia hatching",
+    "Polar Blue Parrot cichlid",
   ],
   openGraph: {
     title: "Midhula Farm Hut — The Colourful World of Ornamental Fish",
@@ -61,11 +54,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${notoSansMalayalam.variable} h-full`}
-      suppressHydrationWarning
-    >
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -74,20 +63,16 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[var(--page-bg)] text-[var(--text-main)] selection:bg-[#d0ff71] selection:text-[#0b0d0c]">
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem('mfh-theme')==='dark'){document.documentElement.classList.add('dark');}}catch(e){}`,
-          }}
-        />
+      <body className="min-h-full bg-abyss text-cream antialiased">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
         {children}
+        <div className="noise-layer" aria-hidden="true" />
       </body>
     </html>
   );
