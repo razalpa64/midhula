@@ -6,17 +6,17 @@
   --font-serif: "Instrument Serif", "Noto Sans Malayalam", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-abyss: #0b0d0c;
-  --color-pond: #111411;
-  --color-moss: #171c17;
-  --color-fern: #222a21;
-  --color-lime: #d6ff4b;
-  --color-lime-deep: #b8e61a;
-  --color-lagoon: #7dffc8;
-  --color-cream: #f3f6ec;
-  --color-fog: #8f9b90;
-  --color-line: rgba(214, 255, 75, 0.14);
-  --color-paper: #e8eedc;
+  --color-abyss: #06080d;
+  --color-pond: #0c111a;
+  --color-moss: #121826;
+  --color-fern: #1a2436;
+  --color-lime: #e8c56a;
+  --color-lime-deep: #d4a84a;
+  --color-lagoon: #5eead4;
+  --color-cream: #f4efe4;
+  --color-fog: #9aa3b2;
+  --color-line: rgba(232, 197, 106, 0.16);
+  --color-paper: #efe6d2;
 
   --animate-marquee: marquee 42s linear infinite;
   --animate-marquee-fast: marquee 26s linear infinite;
@@ -107,12 +107,12 @@ body {
   background: var(--color-abyss);
 }
 ::-webkit-scrollbar-thumb {
-  background: #26302a;
+  background: #243044;
   border-radius: 999px;
   border: 2px solid var(--color-abyss);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3a473e;
+  background: #35465c;
 }
 
 /* ---------- signature utilities ---------- */
@@ -122,26 +122,26 @@ body {
 }
 
 .text-outline {
-  -webkit-text-stroke: 1.5px rgba(243, 246, 236, 0.38);
+  -webkit-text-stroke: 1.5px rgba(244, 239, 228, 0.38);
   color: transparent;
 }
 
 .text-outline-lime {
-  -webkit-text-stroke: 1.6px rgba(214, 255, 75, 0.72);
+  -webkit-text-stroke: 1.6px rgba(232, 197, 106, 0.75);
   color: transparent;
 }
 
 .text-outline-dark {
-  -webkit-text-stroke: 1.5px rgba(11, 13, 12, 0.35);
+  -webkit-text-stroke: 1.5px rgba(6, 8, 13, 0.35);
   color: transparent;
 }
 
 .skeleton {
   background: linear-gradient(
     90deg,
-    #171c17 0%,
-    #222a21 42%,
-    #171c17 84%
+    #121826 0%,
+    #1a2436 42%,
+    #121826 84%
   );
   background-size: 200% 100%;
   animation: shimmer 1.4s linear infinite;
@@ -153,12 +153,12 @@ body {
 }
 
 .dots-lime {
-  background-image: radial-gradient(rgba(208, 255, 113, 0.16) 1.2px, transparent 1.7px);
+  background-image: radial-gradient(rgba(232, 197, 106, 0.18) 1.2px, transparent 1.7px);
   background-size: 22px 22px;
 }
 
 .glass {
-  background: rgba(16, 20, 15, 0.55);
+  background: rgba(12, 17, 26, 0.55);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }

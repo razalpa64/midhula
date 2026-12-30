@@ -162,7 +162,7 @@ export const HERO_SCENES: HeroScene[] = [
     index: "01",
     label: "Fancy Guppies",
     caption: "Locally-bred ornamental strains in sunlit planted tanks",
-    imageSrc: "/images/previews/hero-aquatic.jpg",
+    imageSrc: "/images/generated/hero-v2-guppies.jpg",
     imageAlt:
       "Vibrant ornamental fancy guppies swimming among lush aquatic Vallisneria plants in clear deep-teal water",
     objectPosition: "68% center",
@@ -172,7 +172,7 @@ export const HERO_SCENES: HeroScene[] = [
     index: "02",
     label: "Halfmoon Betta",
     caption: "Ruby-crimson & cobalt iridescent show-fin centrepiece",
-    imageSrc: "/images/generated/hero-betta-16x9.jpg",
+    imageSrc: "/images/generated/hero-v2-betta.jpg",
     imageAlt:
       "Widescreen studio portrait of a Halfmoon Betta fish with sweeping ruby-crimson and cobalt iridescent fins against pure obsidian black water",
     objectPosition: "65% center",
@@ -182,7 +182,7 @@ export const HERO_SCENES: HeroScene[] = [
     index: "03",
     label: "Green Zebra",
     caption: "Glowing acid-lime danios — our 235K+ view breeding guide star",
-    imageSrc: "/images/generated/hero-zebra-16x9.jpg",
+    imageSrc: "/images/generated/hero-v2-zebra.jpg",
     imageAlt:
       "School of glowing chartreuse-lime Green Zebra danios gliding across deep matte obsidian water",
     objectPosition: "center center",
@@ -192,7 +192,7 @@ export const HERO_SCENES: HeroScene[] = [
     index: "04",
     label: "Polar Blue",
     caption: "Icy-blue Polar Blue Parrot cichlids over volcanic rock",
-    imageSrc: "/images/generated/hero-cichlids-16x9.jpg",
+    imageSrc: "/images/generated/hero-v2-cichlids.jpg",
     imageAlt:
       "Two icy-blue Polar Blue Parrot cichlids hovering above dark volcanic stone and emerald Java fern",
     objectPosition: "center center",
@@ -202,7 +202,7 @@ export const HERO_SCENES: HeroScene[] = [
     index: "05",
     label: "Red Sakura",
     caption: "Freshwater ornamental shrimp grazing on pearling moss",
-    imageSrc: "/images/generated/hero-shrimp-16x9.jpg",
+    imageSrc: "/images/generated/hero-v2-shrimp.jpg",
     imageAlt:
       "Macro portrait of a vivid crimson Red Sakura freshwater shrimp grazing atop pearling lime-green moss on driftwood",
     objectPosition: "center center",
@@ -212,7 +212,7 @@ export const HERO_SCENES: HeroScene[] = [
     index: "06",
     label: "Thrissur Farm",
     caption: "Morning light over our shade-netted breeding ponds in Nooluvally",
-    imageSrc: "/images/generated/hero-studio-farm.jpg",
+    imageSrc: "/images/generated/hero-v2-farm.jpg",
     imageAlt:
       "Architectural dawn view of shade-netted freshwater ornamental fish breeding ponds framed by Kerala coconut palms",
     objectPosition: "center center",

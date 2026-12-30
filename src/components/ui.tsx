@@ -298,7 +298,7 @@ export function IconFish({ className }: IconProps) {
     <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
       <ellipse cx="16" cy="20" rx="13" ry="8.5" fill="currentColor" />
       <path d="M27.5 20l9.5-6.5v13l-9.5-6.5Z" fill="currentColor" />
-      <circle cx="10.5" cy="17.5" r="2" fill="#0b0d0c" />
+      <circle cx="10.5" cy="17.5" r="2" fill="#06080d" />
     </svg>
   );
 }
