@@ -60,7 +60,7 @@ export function QuickView({
       {fish && (
         <>
           <motion.div
-            className="fixed inset-0 z-[96] bg-abyss/80 backdrop-blur-md"
+            className="fixed inset-0 z-[96] bg-navy/40 backdrop-blur-md"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -81,7 +81,7 @@ export function QuickView({
             >
               <button
                 onClick={onClose}
-                className="absolute right-4 top-4 z-10 grid size-10 place-items-center rounded-full border border-line bg-abyss/60 backdrop-blur transition-colors hover:border-lime/60 hover:text-lime"
+                className="absolute right-4 top-4 z-10 grid size-10 place-items-center rounded-full border border-white/40 bg-white/90 text-ink backdrop-blur"
                 aria-label="Close quick view"
               >
                 <IconClose className="size-4" />
@@ -94,7 +94,7 @@ export function QuickView({
                   className="absolute inset-0 h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-abyss/60 to-transparent md:bg-gradient-to-r" />
-                <div className="absolute left-5 top-5 font-mono text-[10px] uppercase tracking-[0.22em] text-cream/80">
+                <div className="absolute left-5 top-5 font-mono text-[10px] uppercase tracking-[0.22em] text-white/80">
                   {fish.index} — Collection
                 </div>
               </div>
@@ -122,7 +122,7 @@ export function QuickView({
                       <span className="font-mono text-[9px] uppercase leading-relaxed tracking-[0.16em] text-fog">
                         {row.label}
                       </span>
-                      <span className="text-xs leading-relaxed text-cream/90">
+                      <span className="text-xs leading-relaxed text-ink">
                         {fish.careSheet[row.key]}
                       </span>
                     </div>
@@ -154,7 +154,7 @@ export function QuickView({
                       onAddOrUpdate(fish, qty);
                       onClose();
                     }}
-                    className="flex flex-1 items-center justify-center gap-2 rounded-full bg-lime py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-abyss transition-transform duration-300 hover:scale-[1.02]"
+                    className="flex flex-1 items-center justify-center gap-2 rounded-full bg-navy py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white"
                   >
                     <IconCheck className="size-4" />
                     {currentQty > 0 ? "Update bag" : "Add to bag"}
@@ -165,7 +165,7 @@ export function QuickView({
                   href={whatsappHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-3 flex items-center justify-center gap-2 rounded-full border border-line py-3.5 font-mono text-[11px] uppercase tracking-[0.16em] text-cream transition-colors hover:border-lime/60 hover:text-lime"
+                  className="mt-3 flex items-center justify-center gap-2 rounded-full border border-line py-3.5 text-[11px] uppercase tracking-[0.16em] text-ink hover:border-navy"
                 >
                   <IconWhatsApp className="size-4" />
                   Ask about {fish.name}

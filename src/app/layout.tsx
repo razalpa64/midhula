@@ -5,46 +5,28 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
   ),
-  title: "Midhula Farm Hut — The Colourful World of Ornamental Fish · Thrissur, Kerala",
+  title: "Midhula Farm Hut — Farm-bred ornamental fish · Thrissur, Kerala",
   description:
     "Farm-bred fancy guppies, platies, cichlids, swordtails, bettas, freshwater shrimp, and live Moina & Artemia cultures from Midhula Farm Hut in Nooluvally, Chembuchira, Thrissur, Kerala. Oxygen-packed all-India delivery. Enquire on WhatsApp.",
   icons: {
     icon: "/images/brand/logo-transparent.png",
     apple: "/images/brand/logo.png",
   },
-  keywords: [
-    "Midhula Farm Hut",
-    "ornamental fish farm Thrissur",
-    "Kerala fish farm",
-    "live ornamental fish India",
-    "fancy guppies Thrissur",
-    "Chembuchira aquarium fish",
-    "Moina culture",
-    "Artemia hatching",
-    "Polar Blue Parrot cichlid",
-  ],
   openGraph: {
-    title: "Midhula Farm Hut — The Colourful World of Ornamental Fish",
+    title: "Midhula Farm Hut — Farm-bred ornamental fish",
     description:
-      "Farm-bred ornamental fish, freshwater shrimp, and live fish feeds from Nooluvally, Chembuchira, Thrissur, Kerala. Enquire on WhatsApp for current availability.",
+      "Farm-bred ornamental fish, freshwater shrimp, and live fish feeds from Nooluvally, Chembuchira, Thrissur, Kerala.",
     type: "website",
     locale: "en_IN",
     siteName: "Midhula Farm Hut",
     images: [
       {
-        url: "/images/generated/hero-v2-guppies.jpg",
+        url: "/images/generated/hero-wander.jpg",
         width: 1200,
         height: 675,
-        alt: "Midhula Farm Hut ornamental fish showcase",
+        alt: "Midhula Farm Hut ponds in Kerala",
       },
     ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Midhula Farm Hut | Thrissur, Kerala",
-    description:
-      "Discover ornamental fish varieties, live feeds, and Malayalam breeding guides from Midhula Farm Hut in Thrissur, Kerala.",
-    images: ["/images/generated/hero-v2-guppies.jpg"],
   },
 };
 
@@ -56,7 +38,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#06080d" />
+        <meta name="theme-color" content="#dce6ea" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
@@ -68,12 +50,11 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full bg-abyss text-cream antialiased">
+      <body className="min-h-full bg-canvas text-ink antialiased">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
         {children}
-        <div className="noise-layer" aria-hidden="true" />
       </body>
     </html>
   );
