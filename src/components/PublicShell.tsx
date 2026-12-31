@@ -6,6 +6,7 @@ import { BRAND_INFO } from "@/data/farmData";
 import { useCart } from "./CartProvider";
 import { EnquiryDrawer } from "./EnquiryDrawer";
 import { Footer } from "./Footer";
+import { AnnouncementBar } from "./AnnouncementBar";
 import { Navbar } from "./Navbar";
 import { SmoothScrollProvider, useSmoothScroll } from "./SmoothScroll";
 import { IconBag, IconWhatsApp } from "./ui";
@@ -51,6 +52,7 @@ function ShellInner({
 
   return (
     <div className="mx-auto min-h-screen max-w-[1280px] bg-page shadow-xl shadow-navy/5">
+      <AnnouncementBar />
       <Navbar
         selectedCount={cart.totalCount}
         onOpenEnquiryList={() => cart.setDrawerOpen(true)}

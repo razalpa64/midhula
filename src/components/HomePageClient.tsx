@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { CatalogueProduct } from "@/lib/catalogue";
 import { useCart } from "./CartProvider";
+import { CategoryTiles } from "./CategoryTiles";
 import { Collection } from "./Collection";
 import { Faq } from "./Faq";
 import { Guides } from "./Guides";
@@ -11,6 +12,7 @@ import { HowItWorks } from "./HowItWorks";
 import { PublicShell } from "./PublicShell";
 import { QuickView } from "./QuickView";
 import { Reviews } from "./Reviews";
+import { TrustStrip } from "./TrustStrip";
 import { useSmoothScroll } from "./SmoothScroll";
 
 function scrollToId(id: string, lenis: ReturnType<typeof useSmoothScroll>) {
@@ -71,6 +73,15 @@ function HomeBody({
     <>
       <main id="main-content">
         <Hero onShop={() => goShop()} />
+        <TrustStrip />
+        <CategoryTiles
+          active={activeCategory}
+          onPick={(slug) => {
+            setSearchQuery("");
+            setActiveCategory(slug);
+            window.setTimeout(() => scrollToId("#shop", lenis), 40);
+          }}
+        />
         <Collection
           quantities={cart.quantities}
           activeCategory={activeCategory}

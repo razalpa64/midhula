@@ -24,7 +24,7 @@ export function Hero({ onShop }: { onShop?: () => void }) {
     <section id="top">
       {/* Mobile — full-bleed viewport, not a rounded card */}
       <div className="md:hidden">
-        <div className="relative h-[calc(100svh-4rem-env(safe-area-inset-top))] min-h-[28rem] w-full overflow-hidden">
+        <div className="relative h-[calc(100svh-6.25rem-env(safe-area-inset-top))] min-h-[26rem] w-full overflow-hidden">
           <img
             src="/images/generated/hero-wander.jpg"
             alt="Shade-netted ornamental fish ponds on a green Kerala hillside"
