@@ -46,7 +46,7 @@ export function CtaBand({ onBrowseFeeds }: { onBrowseFeeds?: () => void }) {
         </a>
 
         <a
-          href="#story"
+          href="#contact"
           className="group relative min-h-[200px] w-[85%] shrink-0 snap-start overflow-hidden rounded-[22px] md:min-h-[280px] md:w-auto md:rounded-[28px] md:transition-transform md:duration-500 md:hover:-translate-y-1"
         >
           <img

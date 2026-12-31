@@ -88,7 +88,7 @@ export function WhyMidhula() {
               {[
                 { n: "91.6K", l: "YouTube family" },
                 { n: "729", l: "Malayalam guides" },
-                { n: "9", l: "Signature varieties" },
+                { n: "120", l: "Listed products" },
               ].map((s) => (
                 <div key={s.l} className="rounded-2xl bg-card px-1 py-3 md:bg-transparent md:px-0 md:py-0">
                   <div className="font-display text-xl font-extrabold md:text-3xl">{s.n}</div>
