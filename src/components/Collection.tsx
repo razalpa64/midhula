@@ -59,13 +59,12 @@ export function Collection({
       <div className="mx-auto max-w-[1180px] rounded-[24px] bg-soft px-3 py-7 md:rounded-[32px] md:px-10 md:py-12">
         <div>
           <h2 className="font-display text-[1.65rem] font-extrabold tracking-tight md:text-3xl">
-            Shop the collection
+            Popular picks
           </h2>
           <p className="mt-1.5 max-w-md text-[13px] leading-relaxed text-muted md:mt-2 md:text-sm">
-            Add what you want, set the quantity, then send the bag on WhatsApp.
-            Price is confirmed with live batch photos before you pay.{" "}
+            A few farm favourites. Prices and the full 120-item list are in the catalogue.{" "}
             <a href="/shop" className="font-semibold text-navy underline">
-              Open the full catalogue (120 items)
+              See all products
             </a>
           </p>
           <ul className="mt-3 flex flex-wrap gap-2 text-[11px] font-semibold text-navy">
@@ -75,7 +74,7 @@ export function Collection({
           </ul>
         </div>
 
-        <div className="sticky top-[calc(6.5rem+env(safe-area-inset-top))] z-20 -mx-1 mt-5 bg-soft/95 py-2 backdrop-blur-md md:static md:mx-0 md:bg-transparent md:py-0 md:backdrop-blur-none">
+        <div className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-20 -mx-1 mt-5 bg-soft/95 py-2 backdrop-blur-md md:static md:mx-0 md:bg-transparent md:py-0 md:backdrop-blur-none">
           <div className="no-scrollbar flex gap-2 overflow-x-auto px-1 pb-1 md:flex-wrap md:overflow-visible md:px-0">
             {FISH_CATEGORIES.map((cat) => (
               <button
