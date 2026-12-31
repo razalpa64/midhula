@@ -134,7 +134,7 @@ function SiteInner() {
   };
 
   return (
-    <div className="mx-auto min-h-screen max-w-[1280px] bg-page shadow-xl shadow-navy/5">
+    <div className="min-h-screen bg-page">
       <Navbar
         selectedCount={totalCount}
         onOpenEnquiryList={() => setDrawerOpen(true)}
@@ -169,7 +169,7 @@ function SiteInner() {
       <Footer />
 
       {totalCount > 0 && !drawerOpen && !quickViewFish ? (
-        <div className="fixed bottom-5 left-1/2 z-[65] hidden w-[min(92vw,420px)] -translate-x-1/2 overflow-hidden rounded-full bg-navy text-white shadow-xl md:flex">
+        <div className="fixed bottom-5 left-1/2 z-[65] hidden w-[min(92vw,420px)] -translate-x-1/2 overflow-hidden rounded-full bg-navy text-page shadow-xl md:flex">
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
@@ -182,7 +182,7 @@ function SiteInner() {
             href={checkoutHref}
             target="_blank"
             rel="noreferrer"
-            className="m-1.5 flex items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-navy"
+            className="m-1.5 flex items-center gap-2 rounded-full bg-page px-4 text-sm font-semibold text-navy"
           >
             <IconWhatsApp className="size-4" />
             Checkout
