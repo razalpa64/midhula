@@ -12,14 +12,13 @@ const TICKER = [
 ];
 
 const PHOTOS = [
-  { src: "/images/generated/hero-v2-guppies.jpg", alt: "Fancy guppies" },
-  { src: "/images/generated/hero-v2-betta.jpg", alt: "Halfmoon betta" },
-  { src: "/images/generated/hero-v2-zebra.jpg", alt: "Green zebra danios" },
   { src: "/images/generated/hero-v2-cichlids.jpg", alt: "Blue cichlids" },
   { src: "/images/generated/hero-v2-shrimp.jpg", alt: "Red shrimp" },
   { src: "/images/generated/hero-v2-farm.jpg", alt: "Nooluvally farm" },
   { src: "/images/generated/hero-wander.jpg", alt: "Kerala ponds" },
-  { src: "/images/previews/guppies.jpg", alt: "Guppy tank" },
+  { src: "/images/generated/hero-v2-guppies.jpg", alt: "Fancy guppies" },
+  { src: "/images/generated/hero-v2-betta.jpg", alt: "Halfmoon betta" },
+  { src: "/images/generated/hero-v2-zebra.jpg", alt: "Green zebra danios" },
 ];
 
 function Loop({
@@ -67,15 +66,15 @@ export function Marquee({ inverse = false }: { inverse?: boolean }) {
 
 export function PhotoStrip() {
   return (
-    <section aria-hidden="true" className="overflow-hidden py-4 md:py-6">
+    <section aria-hidden="true" className="overflow-hidden bg-page py-5 md:py-8">
       <Loop fast>
-        <div className="flex gap-2 pr-2 md:gap-3 md:pr-3">
+        <div className="flex gap-3 pr-3 md:gap-4 md:pr-4">
           {PHOTOS.map((photo) => (
             <img
               key={photo.src}
               src={photo.src}
               alt=""
-              className="h-20 w-32 rounded-xl object-cover md:h-36 md:w-56 md:rounded-2xl"
+              className="h-[8.5rem] w-[11.5rem] rounded-[1.15rem] object-cover shadow-sm md:h-44 md:w-72 md:rounded-[1.4rem]"
             />
           ))}
         </div>

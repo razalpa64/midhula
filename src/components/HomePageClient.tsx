@@ -146,9 +146,11 @@ function SiteInner() {
 
       <main id="main-content">
         <Hero onShop={() => goShop("All")} />
+        <div className="hidden md:block">
+          <PhotoStrip />
+        </div>
         <Marquee />
         <WhyMidhula />
-        <PhotoStrip />
         <Collection
           quantities={quantities}
           activeCategory={activeCategory}
