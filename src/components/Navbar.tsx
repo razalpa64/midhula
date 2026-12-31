@@ -10,6 +10,7 @@ const LINKS = [
   { label: "Home", href: "/#top" },
   { label: "Shop", href: "/#shop" },
   { label: "About", href: "/about" },
+  { label: "Guides", href: "/guides" },
   { label: "Wishlist", href: "/shop/wishlist" },
   { label: "Reviews", href: "/reviews" },
   { label: "FAQ", href: "/faq" },

@@ -66,6 +66,9 @@ export function Footer() {
           <a href="/about" className="hover:text-ink">
             About
           </a>
+          <a href="/guides" className="hover:text-ink">
+            Guides
+          </a>
           <a href="/contact" className="hover:text-ink">
             Contact
           </a>
