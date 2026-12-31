@@ -69,7 +69,7 @@ export function Hero({
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
-              onClick={() => go("#collection", onShop)}
+              onClick={() => onShop()}
               className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-navy shadow-lg shadow-navy/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Shop the collection
