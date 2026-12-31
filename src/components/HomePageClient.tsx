@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   FISH_COLLECTION,
+  buildBagEnquiryMessage,
   buildWhatsAppUrl,
   type FishCategory,
   type FishItem,
 } from "@/data/farmData";
-import { SmoothScrollProvider } from "./SmoothScroll";
+import { SmoothScrollProvider, useSmoothScroll } from "./SmoothScroll";
 import { Collection } from "./Collection";
 import { CtaBand } from "./CtaBand";
 import { EnquiryDrawer } from "./EnquiryDrawer";
@@ -23,7 +24,15 @@ import { IconBag, IconWhatsApp } from "./ui";
 
 const STORAGE_KEY = "mfh-enquiry-quantities";
 
+function scrollToId(id: string, lenis: ReturnType<typeof useSmoothScroll>) {
+  const el = document.querySelector(id);
+  if (!el) return;
+  if (lenis) lenis.scrollTo(el as HTMLElement, { offset: -80, duration: 1.1 });
+  else (el as HTMLElement).scrollIntoView({ behavior: "smooth" });
+}
+
 function SiteInner() {
+  const lenis = useSmoothScroll();
   const [quantities, setQuantities] = useState<Record<string, number>>({});
   const [hydrated, setHydrated] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -63,19 +72,37 @@ function SiteInner() {
     }
   }, [quantities, hydrated]);
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (quickViewFish) setQuickViewFish(null);
+      else if (drawerOpen) setDrawerOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [quickViewFish, drawerOpen]);
+
   const selectedItems = FISH_COLLECTION.filter(
     (item) => (quantities[item.id] ?? 0) > 0
   ).map((fish) => ({ fish, qty: quantities[fish.id] }));
   const totalCount = selectedItems.reduce((sum, entry) => sum + entry.qty, 0);
 
-  const handleToggleSelect = (fish: FishItem) => {
+  const checkoutHref = useMemo(
+    () =>
+      buildWhatsAppUrl(
+        buildBagEnquiryMessage(
+          selectedItems.map(({ fish, qty }) => ({ name: fish.name, qty }))
+        )
+      ),
+    [selectedItems]
+  );
+
+  const handleAddToBag = (fish: FishItem, extra = 1) => {
     setToastDismissed(false);
-    setQuantities((prev) => {
-      const next = { ...prev };
-      if ((next[fish.id] ?? 0) > 0) delete next[fish.id];
-      else next[fish.id] = 1;
-      return next;
-    });
+    setQuantities((prev) => ({
+      ...prev,
+      [fish.id]: Math.min(99, (prev[fish.id] ?? 0) + extra),
+    }));
   };
 
   const handleAddOrUpdate = (fish: FishItem, qty: number) => {
@@ -98,6 +125,12 @@ function SiteInner() {
     });
   };
 
+  const goShop = (category: FishCategory = "All") => {
+    setSearchQuery("");
+    setActiveCategory(category);
+    window.setTimeout(() => scrollToId("#collection", lenis), 40);
+  };
+
   return (
     <div className="mx-auto min-h-screen max-w-[1280px] bg-page shadow-xl shadow-navy/5">
       <Navbar
@@ -110,19 +143,19 @@ function SiteInner() {
       />
 
       <main id="main-content" className={totalCount > 0 ? "pb-24" : undefined}>
-        <Hero onShop={() => setActiveCategory("All")} />
+        <Hero onShop={() => goShop("All")} />
         <WhyMidhula />
         <Collection
           quantities={quantities}
           activeCategory={activeCategory}
           searchQuery={searchQuery}
           onChangeCategory={setActiveCategory}
-          onToggleSelect={handleToggleSelect}
+          onAddToBag={(fish) => handleAddToBag(fish, 1)}
+          onUpdateQty={handleUpdateQty}
           onQuickView={setQuickViewFish}
+          onClearSearch={() => setSearchQuery("")}
         />
-        <CtaBand
-          onBrowseFeeds={() => setActiveCategory("Live Food & Feeds")}
-        />
+        <CtaBand onBrowseFeeds={() => goShop("Live Food & Feeds")} />
         <Process />
         <Guides />
         <Story />
@@ -141,11 +174,7 @@ function SiteInner() {
             <span className="text-sm font-semibold">{totalCount} in bag</span>
           </button>
           <a
-            href={buildWhatsAppUrl(
-              `Hello Midhula Farm Hut, I would like to enquire about:\n${selectedItems
-                .map(({ fish, qty }) => `• ${fish.name}${qty > 1 ? ` × ${qty}` : ""}`)
-                .join("\n")}\n\nPlease share current availability, price and delivery details.`
-            )}
+            href={checkoutHref}
             target="_blank"
             rel="noreferrer"
             className="m-1.5 flex items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-navy"
@@ -174,6 +203,11 @@ function SiteInner() {
         onClearAll={() => {
           setQuantities({});
           setDrawerOpen(false);
+        }}
+        checkoutHref={checkoutHref}
+        onBrowseShop={() => {
+          setDrawerOpen(false);
+          goShop("All");
         }}
       />
 

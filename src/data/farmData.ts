@@ -97,8 +97,20 @@ export interface SocialPostItem {
 export const WHATSAPP_NUMBER = "918129120437";
 
 export function buildFishEnquiryMessage(fishName: string, qty = 1): string {
-  const qtySuffix = qty > 1 ? ` × ${qty}` : "";
-  return `Hello Midhula Farm Hut, I am interested in ${fishName}${qtySuffix}. Could you please share current availability, price and delivery details?`;
+  const safeQty = Math.max(1, Math.min(99, Math.floor(qty) || 1));
+  return `Hello Midhula Farm Hut, I am interested in ${fishName} × ${safeQty}. Could you please share current availability, price and delivery details?`;
+}
+
+export function buildBagEnquiryMessage(
+  items: { name: string; qty: number }[]
+): string {
+  const lines = items
+    .filter((item) => item.qty > 0)
+    .map((item) => `• ${item.name} × ${item.qty}`);
+  if (lines.length === 0) {
+    return "Hello Midhula Farm Hut, I would like to enquire about current ornamental fish availability, prices and delivery details.";
+  }
+  return `Hello Midhula Farm Hut, I would like to enquire about:\n${lines.join("\n")}\n\nPlease share current availability, price and delivery details.`;
 }
 
 export function buildWhatsAppUrl(message: string): string {

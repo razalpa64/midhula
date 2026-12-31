@@ -1,8 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useMemo } from "react";
-import { buildWhatsAppUrl } from "@/data/farmData";
+import { useEffect } from "react";
 import { useSmoothScroll } from "./SmoothScroll";
 import {
   EASE,
@@ -34,6 +33,8 @@ export function EnquiryDrawer({
   onUpdateQty,
   onRemoveItem,
   onClearAll,
+  checkoutHref,
+  onBrowseShop,
 }: {
   selectedItems: SelectedItem[];
   totalCount: number;
@@ -44,6 +45,8 @@ export function EnquiryDrawer({
   onUpdateQty: (id: string, delta: number) => void;
   onRemoveItem: (id: string) => void;
   onClearAll: () => void;
+  checkoutHref: string;
+  onBrowseShop: () => void;
 }) {
   const lenis = useSmoothScroll();
 
@@ -57,16 +60,7 @@ export function EnquiryDrawer({
     };
   }, [isOpen, lenis]);
 
-  const whatsappHref = useMemo(() => {
-    const lines = selectedItems.map(
-      ({ fish, qty }) => `• ${fish.name}${qty > 1 ? ` × ${qty}` : ""}`
-    );
-    const message =
-      lines.length > 0
-        ? `Hello Midhula Farm Hut, I would like to enquire about:\n${lines.join("\n")}\n\nPlease share current availability, price and delivery details.`
-        : "Hello Midhula Farm Hut, I would like to enquire about current ornamental fish availability, prices and delivery details.";
-    return buildWhatsAppUrl(message);
-  }, [selectedItems]);
+
 
   return (
     <AnimatePresence>
@@ -144,10 +138,7 @@ export function EnquiryDrawer({
                   </p>
                   <button
                     type="button"
-                    onClick={() => {
-                      onClose();
-                      document.querySelector("#collection")?.scrollIntoView({ behavior: "smooth" });
-                    }}
+                    onClick={onBrowseShop}
                     className="rounded-full border border-navy px-5 py-2.5 text-xs font-semibold text-navy hover:bg-navy hover:text-white"
                   >
                     Browse the shop
@@ -218,22 +209,29 @@ export function EnquiryDrawer({
               <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-fog">
                 {BRAND_NOTE}
               </p>
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-4 flex items-center justify-center gap-2.5 rounded-full bg-navy py-4 text-xs font-semibold uppercase tracking-[0.16em] text-white"
-              >
-                <IconWhatsApp className="size-4" />
-                Checkout on WhatsApp
-              </a>
-              {selectedItems.length > 0 && (
-                <button
-                  onClick={onClearAll}
-                  className="mt-3 w-full text-center font-mono text-[10px] uppercase tracking-[0.2em] text-fog underline underline-offset-4 transition-colors hover:text-lime"
-                >
-                  Clear list
-                </button>
+              {selectedItems.length > 0 ? (
+                <>
+                  <a
+                    href={checkoutHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-4 flex items-center justify-center gap-2.5 rounded-full bg-navy py-4 text-xs font-semibold uppercase tracking-[0.16em] text-white"
+                  >
+                    <IconWhatsApp className="size-4" />
+                    Checkout on WhatsApp
+                  </a>
+                  <button
+                    type="button"
+                    onClick={onClearAll}
+                    className="mt-3 w-full text-center text-[10px] uppercase tracking-[0.2em] text-fog underline underline-offset-4 hover:text-navy"
+                  >
+                    Clear bag
+                  </button>
+                </>
+              ) : (
+                <p className="mt-3 text-center text-xs text-fog">
+                  Add a variety before checkout.
+                </p>
               )}
             </div>
           </motion.aside>

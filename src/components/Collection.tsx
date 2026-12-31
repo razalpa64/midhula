@@ -7,22 +7,26 @@ import {
   type FishCategory,
   type FishItem,
 } from "@/data/farmData";
-import { IconBag, IconCheck, IconSearch } from "./ui";
+import { IconBag, IconMinus, IconPlus, IconSearch } from "./ui";
 
 export function Collection({
   quantities,
   activeCategory,
   searchQuery,
   onChangeCategory,
-  onToggleSelect,
+  onAddToBag,
+  onUpdateQty,
   onQuickView,
+  onClearSearch,
 }: {
   quantities: Record<string, number>;
   activeCategory: FishCategory;
   searchQuery: string;
   onChangeCategory: (category: FishCategory) => void;
-  onToggleSelect: (fish: FishItem) => void;
+  onAddToBag: (fish: FishItem) => void;
+  onUpdateQty: (id: string, delta: number) => void;
   onQuickView: (fish: FishItem) => void;
+  onClearSearch: () => void;
 }) {
   const [localQ, setLocalQ] = useState(searchQuery);
   useEffect(() => {
@@ -43,6 +47,12 @@ export function Collection({
     });
   }, [activeCategory, q]);
 
+  const reset = () => {
+    setLocalQ("");
+    onClearSearch();
+    onChangeCategory("All");
+  };
+
   return (
     <section id="collection" className="px-4 pb-8 md:px-8">
       <div className="mx-auto max-w-[1180px] rounded-[32px] bg-soft px-5 py-10 md:px-10 md:py-12">
@@ -52,8 +62,8 @@ export function Collection({
               Top varieties
             </h2>
             <p className="mt-2 max-w-md text-sm text-muted">
-              From planted community tanks to show-fin centrepieces — pick a
-              batch, add it to your bag, confirm live price on WhatsApp.
+              Add what you want, set the quantity, then send the bag on WhatsApp.
+              Price and dispatch are confirmed before you pay.
             </p>
           </div>
           <label className="relative w-full max-w-xs">
@@ -72,6 +82,7 @@ export function Collection({
         <div className="mt-6 flex flex-wrap gap-2">
           {FISH_CATEGORIES.map((cat) => (
             <button
+              type="button"
               key={cat}
               onClick={() => onChangeCategory(cat)}
               className={`rounded-full px-4 py-1.5 text-xs font-semibold ${
@@ -85,11 +96,15 @@ export function Collection({
           ))}
         </div>
 
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <p className="mt-5 text-xs text-muted">
+          {filtered.length} {filtered.length === 1 ? "variety" : "varieties"}
+        </p>
+
+        <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {filtered.map((fish) => {
             const qty = quantities[fish.id] ?? 0;
             return (
-              <article key={fish.id} className="group overflow-hidden rounded-3xl bg-white shadow-sm">
+              <article key={fish.id} className="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm">
                 <button
                   type="button"
                   onClick={() => onQuickView(fish)}
@@ -103,22 +118,48 @@ export function Collection({
                   <span className="absolute right-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-navy">
                     Price on WhatsApp
                   </span>
+                  {qty > 0 ? (
+                    <span className="absolute left-3 top-3 rounded-full bg-navy px-2.5 py-1 text-[11px] font-semibold text-white">
+                      In bag · {qty}
+                    </span>
+                  ) : null}
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/80 to-transparent p-4 text-left text-white">
                     <h3 className="font-display text-lg font-bold leading-tight">{fish.name}</h3>
                     <p className="mt-1 text-xs text-white/80">{fish.category} · Thrissur, Kerala</p>
                   </div>
                 </button>
-                <div className="flex items-center justify-between gap-2 px-4 py-3">
-                  <p className="truncate text-xs text-muted">{fish.careNote}</p>
-                  <button
-                    onClick={() => onToggleSelect(fish)}
-                    className={`grid size-9 shrink-0 place-items-center rounded-full ${
-                      qty > 0 ? "bg-navy text-white" : "bg-soft text-navy"
-                    }`}
-                    aria-label={qty > 0 ? "In bag" : "Add to bag"}
-                  >
-                    {qty > 0 ? <IconCheck className="size-4" /> : <IconBag className="size-4" />}
-                  </button>
+                <div className="mt-auto flex items-center justify-between gap-2 px-4 py-3">
+                  <p className="min-w-0 truncate text-xs text-muted">{fish.careNote}</p>
+                  {qty === 0 ? (
+                    <button
+                      type="button"
+                      onClick={() => onAddToBag(fish)}
+                      className="flex shrink-0 items-center gap-1.5 rounded-full bg-navy px-3 py-2 text-[11px] font-semibold text-white"
+                    >
+                      <IconBag className="size-3.5" />
+                      Add
+                    </button>
+                  ) : (
+                    <div className="flex shrink-0 items-center gap-1 rounded-full border border-line bg-soft px-1 py-1">
+                      <button
+                        type="button"
+                        onClick={() => onUpdateQty(fish.id, -1)}
+                        className="grid size-7 place-items-center"
+                        aria-label={`Decrease ${fish.name}`}
+                      >
+                        <IconMinus className="size-3" />
+                      </button>
+                      <span className="w-5 text-center text-sm font-bold tabular-nums">{qty}</span>
+                      <button
+                        type="button"
+                        onClick={() => onUpdateQty(fish.id, 1)}
+                        className="grid size-7 place-items-center"
+                        aria-label={`Increase ${fish.name}`}
+                      >
+                        <IconPlus className="size-3" />
+                      </button>
+                    </div>
+                  )}
                 </div>
               </article>
             );
@@ -130,10 +171,7 @@ export function Collection({
             <p className="text-sm text-muted">No varieties match that search.</p>
             <button
               type="button"
-              onClick={() => {
-                setLocalQ("");
-                onChangeCategory("All");
-              }}
+              onClick={reset}
               className="mt-4 rounded-full bg-navy px-5 py-2 text-sm font-semibold text-white"
             >
               Reset shop

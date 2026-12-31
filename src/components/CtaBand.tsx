@@ -18,7 +18,6 @@ export function CtaBand({ onBrowseFeeds }: { onBrowseFeeds?: () => void }) {
             onClick={(e) => {
               e.preventDefault();
               onBrowseFeeds?.();
-              document.querySelector("#collection")?.scrollIntoView({ behavior: "smooth" });
             }}
           >
             Browse all feeds
