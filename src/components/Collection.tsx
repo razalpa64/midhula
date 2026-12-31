@@ -34,7 +34,9 @@ export function Collection({
   }, [searchQuery]);
   const q = localQ.trim().toLowerCase();
 
+  const PAGE = 8;
   const [sort, setSort] = useState("listed");
+  const [visible, setVisible] = useState(PAGE);
 
   const filtered = useMemo(() => {
     let list = CATALOGUE_PRODUCTS.filter((p) => {
@@ -46,6 +48,13 @@ export function Collection({
     else if (sort === "price-desc") list = [...list].sort((a, b) => b.minPrice - a.minPrice);
     return list;
   }, [activeCategory, q, sort]);
+
+  useEffect(() => {
+    setVisible(PAGE);
+  }, [activeCategory, q, sort]);
+
+  const shown = filtered.slice(0, visible);
+  const remaining = Math.max(0, filtered.length - shown.length);
 
   const reset = () => {
     setLocalQ("");
@@ -118,7 +127,7 @@ export function Collection({
         </div>
 
         <div className="mt-3 grid grid-cols-2 gap-2.5 sm:gap-5 lg:grid-cols-4">
-          {filtered.map((product) => {
+          {shown.map((product) => {
             const qty = quantities[product.id] ?? 0;
             const img = product.images[0];
             return (
@@ -196,6 +205,21 @@ export function Collection({
             );
           })}
         </div>
+
+        {remaining > 0 ? (
+          <div className="mt-6 flex flex-col items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setVisible((n) => n + PAGE)}
+              className="min-h-11 rounded-full bg-navy px-6 py-2.5 text-sm font-semibold text-white"
+            >
+              View more
+            </button>
+            <p className="text-xs text-muted">
+              Showing {shown.length} of {filtered.length}
+            </p>
+          </div>
+        ) : null}
 
         {filtered.length === 0 ? (
           <div className="mt-10 text-center">
