@@ -12,12 +12,8 @@ export function CtaBand({ onBrowseFeeds }: { onBrowseFeeds?: () => void }) {
             </p>
           </div>
           <a
-            href="#collection"
+            href="/shop?cat=fish-food"
             className="mt-5 inline-flex min-h-11 w-fit items-center rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-white"
-            onClick={(e) => {
-              e.preventDefault();
-              onBrowseFeeds?.();
-            }}
           >
             Browse all feeds
           </a>

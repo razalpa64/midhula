@@ -140,15 +140,10 @@ function SiteInner() {
       <Navbar
         selectedCount={totalCount}
         onOpenEnquiryList={() => setDrawerOpen(true)}
-        searchQuery={searchQuery}
-        onSearch={(q) => {
-          setSearchQuery(q);
-          setActiveCategory("All");
-        }}
       />
 
       <main id="main-content">
-        <Hero onShop={() => goShop("All")} />
+        <Hero />
         <div className="hidden md:block">
           <PhotoStrip />
         </div>

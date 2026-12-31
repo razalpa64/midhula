@@ -6,11 +6,7 @@ import { useSmoothScroll } from "./SmoothScroll";
 import { EASE, Magnetic } from "./ui";
 import { PhotoStrip } from "./Marquee";
 
-export function Hero({
-  onShop,
-}: {
-  onShop: () => void;
-}) {
+export function Hero() {
   const lenis = useSmoothScroll();
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -39,13 +35,12 @@ export function Hero({
           <p className="mx-auto mt-3 max-w-[17.5rem] text-[14px] leading-relaxed text-muted">
             Farm-bred ornamental fish from Nooluvally, Thrissur.
           </p>
-          <button
-            type="button"
-            onClick={() => onShop()}
-            className="mt-5 min-h-12 rounded-full bg-navy px-7 py-3 text-sm font-semibold text-white"
+          <a
+            href="/shop"
+            className="mt-5 inline-flex min-h-12 items-center rounded-full bg-navy px-7 py-3 text-sm font-semibold text-white"
           >
-            Shop the collection
-          </button>
+            Browse catalogue
+          </a>
         </div>
         <PhotoStrip />
       </div>
@@ -106,13 +101,12 @@ export function Hero({
               className="mt-7 flex flex-wrap items-center justify-center gap-3"
             >
               <Magnetic>
-                <button
-                  type="button"
-                  onClick={() => onShop()}
-                  className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-navy shadow-lg shadow-navy/20 transition-transform duration-300 hover:scale-[1.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                <a
+                  href="/shop"
+                  className="inline-flex rounded-full bg-white px-6 py-3 text-sm font-semibold text-navy shadow-lg shadow-navy/20 transition-transform duration-300 hover:scale-[1.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
-                  Shop the collection
-                </button>
+                  Browse catalogue
+                </a>
               </Magnetic>
               <Magnetic>
                 <button
