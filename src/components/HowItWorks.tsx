@@ -20,7 +20,7 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section id="how" className="px-3 py-8 md:px-8 md:py-12">
+    <section id="how" className="px-3 py-5 md:px-8 md:py-12">
       <div className="mx-auto max-w-[1180px] rounded-[24px] bg-soft px-4 py-7 md:rounded-[32px] md:px-10 md:py-10">
         <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted">
           How it works

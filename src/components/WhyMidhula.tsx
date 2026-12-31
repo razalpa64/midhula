@@ -37,14 +37,15 @@ const FEATURES = [
 
 export function WhyMidhula() {
   return (
-    <section id="why" className="mx-auto max-w-[1180px] px-4 py-10 md:px-8 md:py-20">
+    <section id="why" className="mx-auto max-w-[1180px] px-4 py-6 md:px-8 md:py-20">
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-10 lg:gap-y-12">
         <div className="lg:col-span-6">
           <Reveal y={24}>
-            <h2 className="font-display text-[1.65rem] font-extrabold tracking-tight text-ink md:text-[2.1rem] md:leading-tight">
-              Why aquarists choose Midhula Farm Hut
+            <h2 className="font-display text-[1.4rem] font-extrabold tracking-tight text-ink md:text-[2.1rem] md:leading-tight">
+              <span className="md:hidden">Why Midhula</span>
+              <span className="hidden md:inline">Why aquarists choose Midhula Farm Hut</span>
             </h2>
-            <p className="mt-3 max-w-lg text-[14px] leading-relaxed text-muted md:mt-4 md:text-[15px]">
+            <p className="mt-2 hidden max-w-lg text-[14px] leading-relaxed text-muted md:mt-4 md:block md:text-[15px]">
               From planted community tanks to Polar Blue show pieces, we make buying live ornamental fish easier — honest batches, Malayalam guides, and WhatsApp support straight from the farm.
             </p>
             <div className="mt-5 flex gap-2 text-muted">

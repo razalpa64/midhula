@@ -7,7 +7,7 @@ export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="px-4 py-12 md:px-8 md:py-16">
+    <section id="faq" className="px-4 py-6 md:px-8 md:py-16">
       <div className="mx-auto max-w-[760px]">
         <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted">FAQ</p>
         <h2 className="mt-2 font-display text-[1.65rem] font-extrabold tracking-tight md:text-3xl">
