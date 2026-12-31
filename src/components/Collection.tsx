@@ -41,6 +41,15 @@ export function Collection({
   const [page, setPage] = useState(0);
   const [expanded, setExpanded] = useState(false);
   const [visible, setVisible] = useState(PAGE);
+  const [per, setPer] = useState(FEATURED);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const sync = () => setPer(mq.matches ? FEATURED : 2);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   const filtered = useMemo(() => {
     let list = CATALOGUE_PRODUCTS.filter((p) => {
@@ -59,9 +68,9 @@ export function Collection({
     if (q || activeCategory) setExpanded(true);
   }, [activeCategory, q, sort]);
 
-  const pages = Math.max(1, Math.ceil(filtered.length / FEATURED));
+  const pages = Math.max(1, Math.ceil(filtered.length / per));
   const safePage = Math.min(page, pages - 1);
-  const featured = filtered.slice(safePage * FEATURED, safePage * FEATURED + FEATURED);
+  const featured = filtered.slice(safePage * per, safePage * per + per);
   const shown = filtered.slice(0, visible);
   const remaining = Math.max(0, filtered.length - shown.length);
 
@@ -76,8 +85,8 @@ export function Collection({
   };
 
   return (
-    <section id="shop" className="px-3 py-4 md:px-8 md:py-6">
-      <div className="mx-auto max-w-[1180px] rounded-[28px] bg-soft px-4 py-7 md:rounded-[32px] md:px-10 md:py-10">
+    <section id="shop" className="px-3 py-3 md:px-8 md:py-6">
+      <div className="mx-auto max-w-[1180px] rounded-[22px] bg-soft px-3 py-5 md:rounded-[32px] md:px-10 md:py-10">
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <h2 className="font-display text-[1.5rem] font-extrabold tracking-tight md:text-3xl">
             {catTitle ?? "In the shop"}
@@ -90,7 +99,7 @@ export function Collection({
 
         {!expanded ? (
           <>
-            <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <div className="mt-4 grid grid-cols-2 gap-2.5 lg:mt-6 lg:grid-cols-4 lg:gap-3">
               {featured.map((product) => {
                 const img = product.images[0];
                 return (
@@ -98,7 +107,7 @@ export function Collection({
                     type="button"
                     key={product.id}
                     onClick={() => onQuickView(product)}
-                    className="group relative aspect-[3/4] overflow-hidden rounded-[22px] bg-navy text-left"
+                    className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-navy text-left lg:aspect-[3/4] lg:rounded-[22px]"
                   >
                     {img ? (
                       <img
@@ -108,14 +117,16 @@ export function Collection({
                       />
                     ) : null}
                     <div className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/15 to-transparent" />
-                    <span className="absolute right-2.5 top-2.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-navy">
+                    <span className="absolute right-2 top-2 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-semibold text-navy md:right-2.5 md:top-2.5 md:px-2.5 md:py-1 md:text-[11px]">
                       {formatPrice(product)}
                     </span>
-                    <span className="absolute inset-x-0 bottom-0 p-3 text-white md:p-4">
-                      <span className="block font-display text-[15px] font-bold leading-tight md:text-lg">
+                    <span className="absolute inset-x-0 bottom-0 p-2.5 text-white md:p-4">
+                      <span className="block line-clamp-2 font-display text-[13px] font-bold leading-tight md:text-lg">
                         {product.name}
                       </span>
-                      <span className="mt-1 block text-[11px] text-white/80">{product.category} · Thrissur</span>
+                      <span className="mt-0.5 block truncate text-[10px] text-white/80 md:text-[11px]">
+                        {product.category}
+                      </span>
                     </span>
                   </button>
                 );

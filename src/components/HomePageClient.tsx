@@ -73,7 +73,6 @@ function HomeBody({
     <>
       <main id="main-content">
         <Hero onShop={() => goShop()} />
-        <WhyMidhula />
         <Collection
           quantities={cart.quantities}
           activeCategory={activeCategory}
@@ -84,10 +83,15 @@ function HomeBody({
           onQuickView={setQuickView}
           onClearSearch={() => setSearchQuery("")}
         />
-        <CtaBand onBrowseFeeds={() => goShop("fish-food")} />
+        <WhyMidhula />
+        <div className="hidden md:block">
+          <CtaBand onBrowseFeeds={() => goShop("fish-food")} />
+        </div>
         <HowItWorks />
         <Reviews />
-        <Guides />
+        <div className="hidden md:block">
+          <Guides />
+        </div>
         <Faq />
       </main>
       <QuickView

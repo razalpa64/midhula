@@ -24,14 +24,14 @@ export function Hero({ onShop }: { onShop?: () => void }) {
     <section id="top">
       {/* Mobile — full-bleed viewport, not a rounded card */}
       <div className="md:hidden">
-        <div className="relative h-[calc(100svh-6.25rem-env(safe-area-inset-top))] min-h-[26rem] w-full overflow-hidden">
+        <div className="relative h-[calc(100svh-3.75rem-env(safe-area-inset-top))] min-h-[22rem] w-full overflow-hidden">
           <img
             src="/images/generated/hero-wander.jpg"
             alt="Shade-netted ornamental fish ponds on a green Kerala hillside"
             className="absolute inset-0 size-full object-cover object-[center_35%]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/35 to-navy/10" />
-          <div className="absolute inset-x-0 bottom-0 px-5 pb-5 text-white">
+          <div className="absolute inset-x-0 bottom-0 px-5 pb-[calc(5.5rem+env(safe-area-inset-bottom))] text-white">
             <h1 className="font-display text-[2.6rem] font-extrabold uppercase leading-[0.86] tracking-[-0.05em]">
               Midhula
               <span className="ml-2 align-top text-[0.65rem] font-semibold tracking-[0.28em] text-white/80">

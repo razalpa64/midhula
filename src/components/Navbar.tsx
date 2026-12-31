@@ -94,7 +94,7 @@ export function Navbar({
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search fish, plants, food…"
+            placeholder="Search fish…"
             aria-label="Search catalogue"
             className="w-full rounded-full border border-line bg-soft py-2.5 pl-10 pr-4 text-sm outline-none placeholder:text-muted/70 focus:border-navy"
           />
@@ -103,7 +103,7 @@ export function Navbar({
         <button
           type="button"
           onClick={onOpenEnquiryList}
-          className="relative grid size-11 shrink-0 place-items-center rounded-full text-navy"
+          className="relative hidden size-11 shrink-0 place-items-center rounded-full text-navy md:grid"
           aria-label={`Open bag, ${selectedCount} items`}
         >
           <IconBag className="size-5" />
@@ -118,7 +118,7 @@ export function Navbar({
           href={BRAND_INFO.defaultWhatsappUrl}
           target="_blank"
           rel="noreferrer"
-          className="hidden shrink-0 rounded-full bg-navy px-4 py-2.5 text-sm font-semibold text-white sm:inline-flex"
+          className="hidden shrink-0 rounded-full bg-navy px-4 py-2.5 text-sm font-semibold text-white lg:inline-flex"
         >
           WhatsApp
         </a>
