@@ -1,16 +1,17 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import { BRAND_INFO } from "@/data/farmData";
 import { useSmoothScroll } from "./SmoothScroll";
 import { IconBag, IconClose, IconMenu, IconSearch } from "./ui";
 
 const LINKS = [
-  { label: "Home", href: "#top" },
-  { label: "Shop", href: "#collection" },
-  { label: "Reviews", href: "#reviews" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/#top" },
+  { label: "Shop", href: "/shop" },
+  { label: "Reviews", href: "/#reviews" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export function Navbar({
@@ -27,6 +28,7 @@ export function Navbar({
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState(searchQuery);
   const lenis = useSmoothScroll();
+  const router = useRouter();
 
   useEffect(() => {
     setQ(searchQuery);
@@ -41,6 +43,21 @@ export function Navbar({
 
   const go = (href: string) => {
     setOpen(false);
+    if (href.startsWith("/shop") || href === "/shop") {
+      router.push(href);
+      return;
+    }
+    if (href.startsWith("/") && href.includes("#")) {
+      const hash = href.slice(href.indexOf("#"));
+      const el = document.querySelector(hash);
+      if (el) {
+        if (lenis) lenis.scrollTo(el as HTMLElement, { offset: -80, duration: 1.1 });
+        else (el as HTMLElement).scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      router.push(href);
+      return;
+    }
     const el = document.querySelector(href);
     if (!el) return;
     if (lenis) lenis.scrollTo(el as HTMLElement, { offset: -80, duration: 1.1 });
@@ -50,7 +67,8 @@ export function Navbar({
   const submitSearch = (e: FormEvent) => {
     e.preventDefault();
     onSearch(q);
-    go("#collection");
+    const params = q.trim() ? `?q=${encodeURIComponent(q.trim())}` : "";
+    router.push(`/shop${params}`);
   };
 
   const typeSearch = (value: string) => {

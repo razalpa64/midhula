@@ -63,7 +63,10 @@ export function Collection({
           </h2>
           <p className="mt-1.5 max-w-md text-[13px] leading-relaxed text-muted md:mt-2 md:text-sm">
             Add what you want, set the quantity, then send the bag on WhatsApp.
-            Price is confirmed with live batch photos before you pay.
+            Price is confirmed with live batch photos before you pay.{" "}
+            <a href="/shop" className="font-semibold text-navy underline">
+              Open the full catalogue (120 items)
+            </a>
           </p>
           <ul className="mt-3 flex flex-wrap gap-2 text-[11px] font-semibold text-navy">
             <li className="rounded-full bg-white px-3 py-1">WhatsApp price</li>
