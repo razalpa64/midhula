@@ -6,7 +6,7 @@ const TICKER = [
   "Farm-bred in Thrissur",
   "Live price on WhatsApp",
   "Oxygen-packed all India",
-  "Honest batches",
+  "Honest batches, no mystery origins",
   "729 Malayalam guides",
   "Good colour, grown at home",
 ];
@@ -45,18 +45,18 @@ export function Marquee({ inverse = false }: { inverse?: boolean }) {
   return (
     <section
       aria-hidden="true"
-      className={`overflow-hidden border-y border-line py-3 md:py-4 ${
-        inverse ? "bg-navy text-page" : "bg-transparent text-ink"
+      className={`overflow-hidden py-2 md:py-3 ${
+        inverse ? "bg-navy text-white" : "bg-soft text-navy"
       }`}
     >
       <Loop>
-        <div className="flex items-center gap-6 pr-6 md:gap-10 md:pr-10">
+        <div className="flex items-center gap-8 pr-8">
           {TICKER.map((item) => (
-            <span key={item} className="flex items-center gap-6 md:gap-10">
-              <span className="whitespace-nowrap font-display text-sm font-bold uppercase tracking-[0.14em] md:text-xl">
+            <span key={item} className="flex items-center gap-8">
+              <span className="whitespace-nowrap font-display text-xs font-extrabold uppercase tracking-[0.12em] md:text-base">
                 {item}
               </span>
-              <span className="text-lagoon">•</span>
+              <span className="text-lagoon">●</span>
             </span>
           ))}
         </div>
@@ -67,15 +67,15 @@ export function Marquee({ inverse = false }: { inverse?: boolean }) {
 
 export function PhotoStrip() {
   return (
-    <section aria-hidden="true" className="overflow-hidden py-6 md:py-10">
+    <section aria-hidden="true" className="overflow-hidden py-4 md:py-6">
       <Loop fast>
-        <div className="flex gap-3 pr-3 md:gap-4 md:pr-4">
+        <div className="flex gap-2 pr-2 md:gap-3 md:pr-3">
           {PHOTOS.map((photo) => (
             <img
               key={photo.src}
               src={photo.src}
               alt=""
-              className="h-36 w-52 rounded-2xl object-cover md:h-56 md:w-80 md:rounded-3xl"
+              className="h-20 w-32 rounded-xl object-cover md:h-36 md:w-56 md:rounded-2xl"
             />
           ))}
         </div>
