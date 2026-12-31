@@ -37,8 +37,8 @@ const FEATURES = [
 
 export function WhyMidhula() {
   return (
-    <section id="why" className="mx-auto max-w-[1180px] px-4 py-6 md:px-8 md:py-20">
-      <div className="grid gap-8 lg:grid-cols-12 lg:gap-10 lg:gap-y-12">
+    <section id="why" className="mx-auto max-w-[1180px] px-3 py-4 md:px-8 md:py-20">
+      <div className="grid gap-4 lg:grid-cols-12 lg:gap-10 lg:gap-y-12">
         <div className="lg:col-span-6">
           <Reveal y={24}>
             <h2 className="font-display text-[1.4rem] font-extrabold tracking-tight text-ink md:text-[2.1rem] md:leading-tight">
@@ -48,7 +48,7 @@ export function WhyMidhula() {
             <p className="mt-2 hidden max-w-lg text-[14px] leading-relaxed text-muted md:mt-4 md:block md:text-[15px]">
               From planted community tanks to Polar Blue show pieces, we make buying live ornamental fish easier — honest batches, Malayalam guides, and WhatsApp support straight from the farm.
             </p>
-            <div className="mt-5 flex gap-2 text-muted">
+            <div className="mt-5 hidden gap-2 text-muted md:flex">
               <a
                 href={BRAND_INFO.social.instagram.url}
                 target="_blank"
@@ -100,18 +100,18 @@ export function WhyMidhula() {
           </Reveal>
         </div>
 
-        <div className="flex flex-col gap-3 lg:col-span-6 md:gap-4">
+        <div className="flex flex-col gap-2 lg:col-span-6 md:gap-4">
           {FEATURES.map((f) => (
             <div
               key={f.title}
-              className="flex gap-3 rounded-2xl bg-card p-4 md:gap-4 md:rounded-3xl md:p-6 md:transition-transform md:duration-500 md:hover:-translate-y-1"
+              className="flex items-center gap-3 rounded-2xl bg-card p-3 md:items-start md:gap-4 md:rounded-3xl md:p-6 md:transition-transform md:duration-500 md:hover:-translate-y-1"
             >
-              <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-white text-navy shadow-sm md:size-14 md:rounded-2xl">
+              <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-white text-navy shadow-sm md:size-14 md:rounded-2xl">
                 {f.icon}
               </div>
               <div className="min-w-0">
-                <h3 className="font-display text-[15px] font-bold md:text-lg">{f.title}</h3>
-                <p className="mt-1 text-[13px] leading-relaxed text-muted md:text-sm">{f.body}</p>
+                <h3 className="font-display text-[13px] font-bold md:text-lg">{f.title}</h3>
+                <p className="mt-1 hidden text-sm leading-relaxed text-muted md:block">{f.body}</p>
               </div>
             </div>
           ))}

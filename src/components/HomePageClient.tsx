@@ -13,7 +13,6 @@ import { HowItWorks } from "./HowItWorks";
 import { PublicShell } from "./PublicShell";
 import { QuickView } from "./QuickView";
 import { Reviews } from "./Reviews";
-import { HomeMore } from "./HomeMore";
 import { WhyMidhula } from "./WhyMidhula";
 import { useSmoothScroll } from "./SmoothScroll";
 
@@ -93,14 +92,13 @@ function HomeBody({
           onQuickView={setQuickView}
           onClearSearch={() => setSearchQuery("")}
         />
-        <HomeMore />
+        <HowItWorks />
+        <WhyMidhula />
+        <Reviews preview />
+        <Faq preview />
         <div className="hidden md:block">
-          <WhyMidhula />
           <CtaBand onBrowseFeeds={() => goShop("fish-food")} />
-          <HowItWorks />
-          <Reviews />
           <Guides />
-          <Faq />
         </div>
       </main>
       <QuickView
