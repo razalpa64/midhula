@@ -48,7 +48,7 @@ export function Navbar({
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#b7c8d2] bg-[#c5d4dc] pt-[env(safe-area-inset-top)] md:border-line/70 md:bg-page/95 md:backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-line/70 bg-page/95 pt-[env(safe-area-inset-top)] backdrop-blur-md">
       <div className="mx-auto flex max-w-[1180px] items-center gap-2 px-3 py-2.5 md:gap-3 md:px-8 md:py-3">
         <button
           type="button"

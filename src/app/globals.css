@@ -133,10 +133,6 @@ textarea {
   .hero-depth-ghost {
     display: none;
   }
-
-  html {
-    scroll-behavior: smooth;
-  }
 }
 
 .skip-link {
