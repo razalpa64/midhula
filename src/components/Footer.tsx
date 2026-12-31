@@ -6,12 +6,12 @@ export function Footer() {
   return (
     <footer id="contact" className="border-t border-line bg-page">
       <div className="mx-auto max-w-[1180px] px-4 py-10 md:px-8 md:py-14">
-        <blockquote className="max-w-2xl font-serif text-[1.15rem] italic leading-snug text-ink md:text-2xl">
+        <blockquote className="hidden max-w-2xl font-serif text-[1.15rem] italic leading-snug text-ink md:block md:text-2xl">
           “{BRAND_INFO.storyQuote}”
         </blockquote>
-        <p className="mt-4 text-sm text-muted">— The founder, Midhula Farm Hut</p>
+        <p className="mt-4 hidden text-sm text-muted md:block">— The founder, Midhula Farm Hut</p>
 
-        <div className="mt-10 grid gap-8 md:grid-cols-4 md:gap-10">
+        <div className="grid gap-8 md:mt-10 md:grid-cols-4 md:gap-10">
           <div className="md:col-span-2">
             <div className="flex items-center gap-2">
               <img src="/images/brand/logo-transparent.png" alt="" className="size-9 rounded-full object-cover" />
