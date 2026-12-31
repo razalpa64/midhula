@@ -3,21 +3,21 @@
 import { useState } from "react";
 import { FAQS } from "@/data/farmData";
 
-export function Faq({ preview = false }: { preview?: boolean }) {
+export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="px-3 py-4 md:px-8 md:py-16">
+    <section id="faq" className="px-4 py-6 md:px-8 md:py-16">
       <div className="mx-auto max-w-[760px]">
         <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted">FAQ</p>
-        <h2 className="mt-2 font-display text-[1.25rem] font-extrabold tracking-tight md:text-3xl">
+        <h2 className="mt-2 font-display text-[1.65rem] font-extrabold tracking-tight md:text-3xl">
           Things you might ask
         </h2>
-        <div className="mt-5 divide-y divide-line border-y border-line md:mt-8">
+        <div className="mt-8 divide-y divide-line border-y border-line">
           {FAQS.map((item, i) => {
             const isOpen = open === i;
             return (
-              <div key={item.q} className={preview && i > 2 ? "hidden md:block" : undefined}>
+              <div key={item.q}>
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? null : i)}
@@ -36,11 +36,6 @@ export function Faq({ preview = false }: { preview?: boolean }) {
             );
           })}
         </div>
-        {preview ? (
-          <a href="/faq" className="mt-4 inline-block text-sm font-semibold text-navy underline md:hidden">
-            All questions
-          </a>
-        ) : null}
       </div>
     </section>
   );
