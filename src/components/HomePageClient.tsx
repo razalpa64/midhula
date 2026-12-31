@@ -8,6 +8,7 @@ import { Collection } from "./Collection";
 import { CtaBand } from "./CtaBand";
 import { Faq } from "./Faq";
 import { Guides } from "./Guides";
+import { AboutStory } from "./AboutStory";
 import { Hero } from "./Hero";
 import { HowItWorks } from "./HowItWorks";
 import { PublicShell } from "./PublicShell";
@@ -94,11 +95,12 @@ function HomeBody({
         />
         <HowItWorks />
         <WhyMidhula />
+        <AboutStory />
+        <Guides />
         <Reviews preview />
         <Faq preview />
         <div className="hidden md:block">
           <CtaBand onBrowseFeeds={() => goShop("fish-food")} />
-          <Guides />
         </div>
       </main>
       <QuickView

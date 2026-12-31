@@ -610,7 +610,7 @@ export const YOUTUBE_GUIDES: YouTubeGuide[] = [
     id: "green-zebra-breeding",
     videoId: "QX29cm7MyLs",
     topic: "Fish Breeding",
-    title: "Green Zebra Breeding Guide (Malayalam)",
+    title: "Green Zebra Breeding Guide",
     originalTitle:
       "Green Zebra breeding Malayalam — Kerala fish farm guide",
     tags: ["#GreenZebra", "#BreedingGuide", "#Malayalam"],
@@ -623,7 +623,7 @@ export const YOUTUBE_GUIDES: YouTubeGuide[] = [
     id: "moina-papaya-leaf",
     videoId: "NDsRFq-HTw4",
     topic: "Moina Culture",
-    title: "Moina Live Culture Using Papaya Leaf",
+    title: "Moina Live Culture — Papaya Leaf",
     originalTitle: "Moina live culture using papaya leaf — Midhula Farm Hut",
     tags: ["#MoinaCulture", "#PapayaLeaf", "#LiveFood"],
     viewsLabel: "185K+ views",
@@ -635,7 +635,7 @@ export const YOUTUBE_GUIDES: YouTubeGuide[] = [
     id: "artemia-hatching",
     videoId: "gBHRU-Lm16I",
     topic: "Artemia Hatching",
-    title: "Peqon Artemia Capsule & Correct Hatching Method",
+    title: "Artemia Hatching Method",
     originalTitle: "Peqon Artemia capsule hatching method",
     tags: ["#ArtemiaHatching", "#FryFood", "#GuppyCare"],
     viewsLabel: "136K+ views",
@@ -792,16 +792,28 @@ export const REVIEW_STATS = {
 
 export const FAQS = [
   {
+    q: "How do I check current stock and exact prices?",
+    a: "Listed prices are on each product. Live batches still move with season. Add what you want to your bag and send the list on WhatsApp (+91 81291 20437). We confirm photos, the current rate and dispatch before you pay. Opening chat is not a confirmed order.",
+  },
+  {
+    q: "Do you ship live ornamental fish across India?",
+    a: "Yes. Fish leave Chembuchira in oxygen-sealed bags via courier across India. Dispatch day, tracking and DOA terms are confirmed on WhatsApp before you pay.",
+  },
+  {
+    q: "Are the photos on the website live batch photos?",
+    a: "Some listings use a matched catalogue photo. Others use a category photo — those are labelled. Live batch photos are sent on WhatsApp before you pay.",
+  },
+  {
+    q: "Can I keep Bettas, Cichlids, Guppies and shrimp together?",
+    a: "Not as a default mix. Temperament and tank setup decide it. Message the farm on WhatsApp with your tank size — we will not pretend every variety is community-safe.",
+  },
+  {
     q: "How do I order?",
     a: "Add varieties to your bag, set the quantity, then send the list on WhatsApp. We confirm live batch photos, price and the next dispatch day before you pay.",
   },
   {
     q: "Are the prices on the site final?",
     a: "Those are listed prices from our catalogue. Live ornamental fish still move with batch size and season. We confirm the current rate and photos on WhatsApp before you pay.",
-  },
-  {
-    q: "Do you deliver outside Kerala?",
-    a: "Yes. Fish leave Chembuchira in oxygen-sealed bags via courier across India. Dispatch day, tracking and DOA terms are confirmed on chat.",
   },
   {
     q: "Can I visit the farm?",
