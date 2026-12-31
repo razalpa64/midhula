@@ -23,7 +23,7 @@ export function Hero({ onShop }: { onShop?: () => void }) {
   const shop = () => (onShop ? onShop() : go("#shop"));
 
   return (
-    <section id="top" className="px-3 pb-3 pt-2 md:px-8 md:pb-6">
+    <section id="top" className="px-3 pb-2 pt-2 md:px-8 md:pb-6">
       <div
         className="relative mx-auto max-w-[1180px] overflow-hidden rounded-[22px] md:rounded-[36px]"
         onPointerMove={(e) => {
@@ -36,27 +36,27 @@ export function Hero({ onShop }: { onShop?: () => void }) {
         <img
           src="/images/generated/hero-wander.jpg"
           alt="Shade-netted ornamental fish ponds on a green Kerala hillside above a reservoir, with a farm cottage and coconut palms"
-          className="aspect-[4/5] w-full object-cover object-center md:aspect-[16/8.6]"
+          className="aspect-[3/4] w-full object-cover object-[center_40%] md:aspect-[16/8.6] md:object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-navy/55 via-navy/30 to-navy/50" />
+        <div className="absolute inset-0 bg-gradient-to-b from-navy/40 via-navy/35 to-navy/70" />
 
         <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center text-white md:px-8">
           <motion.div
             style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
             className="relative max-w-full"
           >
+            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.32em] text-white/85 md:mb-3 md:text-xs">
+              Farm
+            </p>
             <h1 className="relative">
               <span
-                className="hero-depth-ghost font-display text-[clamp(2.6rem,14vw,7.2rem)] font-extrabold uppercase leading-[0.82] tracking-[-0.05em]"
+                className="hero-depth-ghost font-display text-[clamp(2.4rem,12vw,7.2rem)] font-extrabold uppercase leading-[0.82] tracking-[-0.05em]"
                 aria-hidden="true"
               >
                 Midhula
               </span>
-              <span className="hero-depth relative inline-block text-[clamp(2.6rem,14vw,7.2rem)]">
+              <span className="hero-depth relative inline-block text-[clamp(2.4rem,12vw,7.2rem)]">
                 Midhula
-                <span className="absolute -right-7 top-1 font-display text-[0.7rem] font-semibold tracking-[0.22em] text-white/90 sm:-right-12 md:text-[clamp(0.7rem,1.5vw,1.05rem)]">
-                  FARM
-                </span>
               </span>
             </h1>
           </motion.div>
@@ -65,10 +65,13 @@ export function Hero({ onShop }: { onShop?: () => void }) {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.25, ease: EASE }}
-            className="mt-3 max-w-md text-[13px] leading-snug text-white drop-shadow-md md:mt-4 md:max-w-xl md:text-base md:leading-relaxed"
+            className="mt-3 max-w-[16rem] text-[13px] leading-snug text-white/95 drop-shadow-md md:mt-4 md:max-w-xl md:text-base md:leading-relaxed"
           >
-            Farm-bred ornamental fish from Nooluvally, Thrissur — add to your bag,
-            confirm live price on WhatsApp, oxygen-packed to your tank.
+            <span className="md:hidden">Farm-bred ornamental fish · Thrissur</span>
+            <span className="hidden md:inline">
+              Farm-bred ornamental fish from Nooluvally, Thrissur — add to your bag,
+              confirm live price on WhatsApp, oxygen-packed to your tank.
+            </span>
           </motion.p>
 
           <motion.div
@@ -81,7 +84,7 @@ export function Hero({ onShop }: { onShop?: () => void }) {
               <button
                 type="button"
                 onClick={shop}
-                className="inline-flex min-h-11 items-center rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-navy shadow-lg shadow-navy/20 md:py-3"
+                className="inline-flex min-h-11 items-center rounded-full bg-white px-7 py-2.5 text-sm font-semibold text-navy shadow-lg shadow-navy/20 md:px-6 md:py-3"
               >
                 Shop
               </button>
@@ -90,7 +93,7 @@ export function Hero({ onShop }: { onShop?: () => void }) {
               <button
                 type="button"
                 onClick={() => go("#how")}
-                className="inline-flex min-h-11 items-center rounded-full border border-white/90 px-6 py-2.5 text-sm font-semibold text-white backdrop-blur-sm md:py-3"
+                className="hidden min-h-11 items-center rounded-full border border-white/90 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm md:inline-flex"
               >
                 How it works
               </button>
