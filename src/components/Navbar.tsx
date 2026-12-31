@@ -70,7 +70,7 @@ export function Navbar({
 
   return (
     <header className="sticky top-0 z-50 border-b border-line/70 bg-page/95 pt-[env(safe-area-inset-top)] backdrop-blur-md">
-      <div className="mx-auto flex max-w-[1180px] items-center gap-2 px-3 py-2.5 md:gap-3 md:px-8 md:py-3">
+      <div className="mx-auto flex max-w-[1180px] items-center gap-2 px-3 py-2.5 md:gap-4 md:px-8 md:py-3">
         <button
           type="button"
           onClick={() => go("/#top")}
@@ -81,7 +81,15 @@ export function Navbar({
           <span className="hidden font-display text-[15px] font-extrabold tracking-tight sm:block">MIDHULA</span>
         </button>
 
-        <form onSubmit={submitSearch} className="relative min-w-0 flex-1">
+        <nav className="hidden items-center gap-5 text-sm text-muted lg:flex" aria-label="Primary">
+          {LINKS.filter((l) => l.label !== "Home").map((link) => (
+            <button type="button" key={link.href} onClick={() => go(link.href)} className="hover:text-ink">
+              {link.label}
+            </button>
+          ))}
+        </nav>
+
+        <form onSubmit={submitSearch} className="relative min-w-0 flex-1 lg:ml-auto lg:max-w-[260px]">
           <IconSearch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
           <input
             value={q}
@@ -91,14 +99,6 @@ export function Navbar({
             className="w-full rounded-full border border-line bg-soft py-2.5 pl-10 pr-4 text-sm outline-none placeholder:text-muted/70 focus:border-navy"
           />
         </form>
-
-        <nav className="hidden items-center gap-5 text-sm text-muted lg:flex" aria-label="Primary">
-          {LINKS.filter((l) => l.label !== "Home").map((link) => (
-            <button type="button" key={link.href} onClick={() => go(link.href)} className="hover:text-ink">
-              {link.label}
-            </button>
-          ))}
-        </nav>
 
         <button
           type="button"
