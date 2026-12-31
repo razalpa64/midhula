@@ -1,7 +1,8 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { buildBagWhatsApp } from "@/lib/catalogue";
 import { useSmoothScroll } from "./SmoothScroll";
 import {
   EASE,
@@ -19,6 +20,12 @@ interface SelectedItem {
     imageSrc: string;
     imageAlt: string;
     availabilityLabel: string;
+    category: string;
+    unit: string;
+    minPrice: number;
+    maxPrice: number;
+    hasRange: boolean;
+    line: string;
   };
   qty: number;
 }
@@ -33,11 +40,12 @@ export function EnquiryDrawer({
   onUpdateQty,
   onRemoveItem,
   onClearAll,
-  checkoutHref,
+  listedTotal,
   onBrowseShop,
 }: {
   selectedItems: SelectedItem[];
   totalCount: number;
+  listedTotal: string;
   isOpen: boolean;
   toastDismissed: boolean;
   onDismissToast: () => void;
@@ -45,10 +53,32 @@ export function EnquiryDrawer({
   onUpdateQty: (id: string, delta: number) => void;
   onRemoveItem: (id: string) => void;
   onClearAll: () => void;
-  checkoutHref: string;
+  checkoutHref?: string;
   onBrowseShop: () => void;
 }) {
   const lenis = useSmoothScroll();
+  const [name, setName] = useState("");
+  const [place, setPlace] = useState("");
+  const [notes, setNotes] = useState("");
+
+  const orderHref = useMemo(
+    () =>
+      buildBagWhatsApp(
+        selectedItems.map(({ fish, qty }) => ({
+          name: fish.name,
+          category: fish.category,
+          unit: fish.unit,
+          qty,
+          listed: fish.availabilityLabel,
+          line: fish.line,
+          minPrice: fish.minPrice,
+          maxPrice: fish.maxPrice,
+          hasRange: fish.hasRange,
+        })),
+        { name, place, notes }
+      ),
+    [selectedItems, name, place, notes]
+  );
 
   useEffect(() => {
     if (!isOpen) return;
@@ -175,8 +205,8 @@ export function EnquiryDrawer({
                               <IconClose className="size-3.5" />
                             </button>
                           </div>
-                          <p className="mt-1 truncate font-mono text-[9px] uppercase tracking-[0.14em] text-fog">
-                            {fish.availabilityLabel}
+                          <p className="mt-1 text-[11px] text-fog">
+                            {fish.availabilityLabel} · listed {fish.line}
                           </p>
                           <div className="mt-3 flex items-center gap-3">
                             <button
@@ -206,20 +236,45 @@ export function EnquiryDrawer({
             </div>
 
             <div className="border-t border-line px-6 py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-fog">
-                {BRAND_NOTE}
-              </p>
               {selectedItems.length > 0 ? (
                 <>
+                  <div className="grid gap-2">
+                    <input
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Your name (optional)"
+                      className="rounded-full border border-line px-4 py-2.5 text-sm outline-none focus:border-navy"
+                    />
+                    <input
+                      value={place}
+                      onChange={(e) => setPlace(e.target.value)}
+                      placeholder="City / delivery place (optional)"
+                      className="rounded-full border border-line px-4 py-2.5 text-sm outline-none focus:border-navy"
+                    />
+                    <input
+                      value={notes}
+                      onChange={(e) => setNotes(e.target.value)}
+                      placeholder="Notes (optional)"
+                      className="rounded-full border border-line px-4 py-2.5 text-sm outline-none focus:border-navy"
+                    />
+                  </div>
+                  <div className="mt-3 flex items-center justify-between text-sm">
+                    <span className="text-muted">Listed total</span>
+                    <span className="font-semibold text-navy">{listedTotal}</span>
+                  </div>
+                  <p className="mt-1 text-[10px] leading-relaxed text-fog">{BRAND_NOTE}</p>
                   <a
-                    href={checkoutHref}
+                    href={orderHref}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-4 flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-navy py-4 text-xs font-semibold uppercase tracking-[0.16em] text-white"
+                    className="mt-3 flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-navy py-4 text-xs font-semibold uppercase tracking-[0.14em] text-white"
                   >
                     <IconWhatsApp className="size-4" />
-                    Checkout on WhatsApp
+                    Proceed to order on WhatsApp
                   </a>
+                  <p className="mt-2 text-center text-[10px] text-fog">
+                    WhatsApp opens with your list. You send it. That is not a confirmed order.
+                  </p>
                   <button
                     type="button"
                     onClick={onClearAll}

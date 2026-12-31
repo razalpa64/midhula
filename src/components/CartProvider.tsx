@@ -9,10 +9,11 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { buildBagEnquiryMessage, buildWhatsAppUrl } from "@/data/farmData";
 import {
+  buildBagWhatsApp,
   CATALOGUE_PRODUCTS,
   formatPrice,
+  lineListed,
   type CatalogueProduct,
 } from "@/lib/catalogue";
 
@@ -25,6 +26,12 @@ export type BagLine = {
     imageSrc: string;
     imageAlt: string;
     availabilityLabel: string;
+    category: string;
+    unit: string;
+    minPrice: number;
+    maxPrice: number;
+    hasRange: boolean;
+    line: string;
   };
   qty: number;
 };
@@ -33,6 +40,7 @@ type CartContextValue = {
   quantities: Record<string, number>;
   selectedItems: BagLine[];
   totalCount: number;
+  listedTotal: string;
   checkoutHref: string;
   drawerOpen: boolean;
   toastDismissed: boolean;
@@ -136,6 +144,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
           imageSrc: product.images[0] ?? "",
           imageAlt: product.name,
           availabilityLabel: formatPrice(product),
+          category: product.category,
+          unit: product.unit,
+          minPrice: product.minPrice,
+          maxPrice: product.maxPrice,
+          hasRange: product.hasRange,
+          line: lineListed(product.minPrice, product.maxPrice, product.hasRange, quantities[product.id]),
         },
         qty: quantities[product.id],
       })),
@@ -143,16 +157,26 @@ export function CartProvider({ children }: { children: ReactNode }) {
   );
 
   const totalCount = selectedItems.reduce((sum, entry) => sum + entry.qty, 0);
+  const listedMin = selectedItems.reduce((s, i) => s + i.fish.minPrice * i.qty, 0);
+  const listedMax = selectedItems.reduce((s, i) => s + i.fish.maxPrice * i.qty, 0);
+  const listedTotal = selectedItems.some((i) => i.fish.hasRange)
+    ? `₹${listedMin}–₹${listedMax}`
+    : `₹${listedMin}`;
 
   const checkoutHref = useMemo(
     () =>
-      buildWhatsAppUrl(
-        buildBagEnquiryMessage(
-          selectedItems.map(({ fish, qty }) => ({
-            name: `${fish.name} — ${fish.availabilityLabel}`,
-            qty,
-          }))
-        )
+      buildBagWhatsApp(
+        selectedItems.map(({ fish, qty }) => ({
+          name: fish.name,
+          category: fish.category,
+          unit: fish.unit,
+          qty,
+          listed: fish.availabilityLabel,
+          line: fish.line,
+          minPrice: fish.minPrice,
+          maxPrice: fish.maxPrice,
+          hasRange: fish.hasRange,
+        }))
       ),
     [selectedItems]
   );
@@ -162,6 +186,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       quantities,
       selectedItems,
       totalCount,
+      listedTotal,
       checkoutHref,
       drawerOpen,
       toastDismissed,
@@ -177,6 +202,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       quantities,
       selectedItems,
       totalCount,
+      listedTotal,
       checkoutHref,
       drawerOpen,
       toastDismissed,

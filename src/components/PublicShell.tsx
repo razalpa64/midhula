@@ -79,15 +79,14 @@ function ShellInner({
             <IconBag className="size-5" />
             <span className="text-sm font-semibold">{cart.totalCount} in bag</span>
           </button>
-          <a
-            href={cart.checkoutHref}
-            target="_blank"
-            rel="noreferrer"
+          <button
+            type="button"
+            onClick={() => cart.setDrawerOpen(true)}
             className="m-1.5 flex items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-navy"
           >
             <IconWhatsApp className="size-4" />
-            Checkout
-          </a>
+            Order
+          </button>
         </div>
       ) : null}
 
@@ -119,17 +118,30 @@ function ShellInner({
                 </span>
               ) : null}
             </button>
-            <a
-              href={cart.totalCount > 0 ? cart.checkoutHref : BRAND_INFO.defaultWhatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="flex min-h-12 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-navy"
-            >
-              <span className="flex items-center gap-1">
-                <IconWhatsApp className="size-4" />
-                {cart.totalCount > 0 ? "Checkout" : "WhatsApp"}
-              </span>
-            </a>
+            {cart.totalCount > 0 ? (
+              <button
+                type="button"
+                onClick={() => cart.setDrawerOpen(true)}
+                className="flex min-h-12 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-navy"
+              >
+                <span className="flex items-center gap-1">
+                  <IconWhatsApp className="size-4" />
+                  Order
+                </span>
+              </button>
+            ) : (
+              <a
+                href={BRAND_INFO.defaultWhatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="flex min-h-12 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-navy"
+              >
+                <span className="flex items-center gap-1">
+                  <IconWhatsApp className="size-4" />
+                  WhatsApp
+                </span>
+              </a>
+            )}
           </div>
         </nav>
       ) : null}
@@ -137,6 +149,7 @@ function ShellInner({
       <EnquiryDrawer
         selectedItems={cart.selectedItems}
         totalCount={cart.totalCount}
+        listedTotal={cart.listedTotal}
         isOpen={cart.drawerOpen}
         toastDismissed={cart.toastDismissed}
         onDismissToast={cart.dismissToast}
