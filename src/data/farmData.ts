@@ -796,8 +796,8 @@ export const FAQS = [
     a: "Add varieties to your bag, set the quantity, then send the list on WhatsApp. We confirm live batch photos, price and the next dispatch day before you pay.",
   },
   {
-    q: "Why is there no price on the site?",
-    a: "Live ornamental fish prices move with batch size, size grade and season. We quote the current rate on WhatsApp with photos of the actual fish you will receive.",
+    q: "Are the prices on the site final?",
+    a: "Those are listed prices from our catalogue. Live ornamental fish still move with batch size and season. We confirm the current rate and photos on WhatsApp before you pay.",
   },
   {
     q: "Do you deliver outside Kerala?",

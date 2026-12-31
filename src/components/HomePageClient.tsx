@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { CatalogueProduct } from "@/lib/catalogue";
 import { useCart } from "./CartProvider";
+import { CategoryTiles } from "./CategoryTiles";
 import { Collection } from "./Collection";
 import { CtaBand } from "./CtaBand";
 import { Faq } from "./Faq";
@@ -73,6 +74,14 @@ function HomeBody({
     <>
       <main id="main-content">
         <Hero onShop={() => goShop()} />
+        <CategoryTiles
+          active={activeCategory}
+          onPick={(slug) => {
+            setSearchQuery("");
+            setActiveCategory(slug);
+            window.setTimeout(() => scrollToId("#shop", lenis), 40);
+          }}
+        />
         <Collection
           quantities={cart.quantities}
           activeCategory={activeCategory}

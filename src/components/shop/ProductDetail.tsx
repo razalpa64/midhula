@@ -112,7 +112,7 @@ export function ProductDetail({
             className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-full border border-line text-sm font-semibold"
           >
             <IconWhatsApp className="size-4" />
-            Enquire on WhatsApp
+            Order this on WhatsApp
           </a>
           <p className="mt-2 text-[11px] text-muted">Opening WhatsApp sends an enquiry. It does not confirm an order.</p>
           <button type="button" onClick={toggleWish} className="mt-4 text-sm font-semibold underline">

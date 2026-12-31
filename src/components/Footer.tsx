@@ -61,8 +61,22 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <div className="border-t border-line py-5 pb-[calc(5.25rem+env(safe-area-inset-bottom))] text-center text-xs text-muted md:pb-5">
-        © 2026 Midhula Farm Hut · Thrissur, Kerala
+      <div className="border-t border-line px-4 py-5 pb-[calc(5.25rem+env(safe-area-inset-bottom))] text-center text-xs text-muted md:pb-5">
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+          <a href="/about" className="hover:text-ink">
+            About
+          </a>
+          <a href="/shipping" className="hover:text-ink">
+            Dispatch
+          </a>
+          <a href="/privacy" className="hover:text-ink">
+            Privacy
+          </a>
+          <a href="/terms" className="hover:text-ink">
+            Terms
+          </a>
+        </div>
+        <p className="mt-3">© 2026 Midhula Farm Hut · Thrissur, Kerala</p>
       </div>
     </footer>
   );

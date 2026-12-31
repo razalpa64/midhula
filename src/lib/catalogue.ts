@@ -13,6 +13,12 @@ export function formatPrice(p: CatalogueProduct): string {
   return `₹${p.price} / ${p.unit}`;
 }
 
+export function lineListed(minPrice: number, maxPrice: number, hasRange: boolean, qty: number) {
+  const q = Math.max(1, Math.min(99, Math.floor(qty) || 1));
+  if (hasRange) return `₹${minPrice * q}–₹${maxPrice * q}`;
+  return `₹${minPrice * q}`;
+}
+
 export function productById(id: string) {
   return CATALOGUE_PRODUCTS.find((p) => p.id === id);
 }
@@ -31,11 +37,65 @@ export function relatedProducts(p: CatalogueProduct, limit = 6) {
 export function buildProductWhatsApp(p: CatalogueProduct, qty: number, url: string) {
   const q = Math.max(1, Math.min(99, Math.floor(qty) || 1));
   const msg = `Hello Midhula Farm Hut, I would like to enquire about:
-• ${p.name} — ${formatPrice(p)} × ${q}
-Category: ${p.category}
-Product: ${url}
 
-This is an enquiry only — not a confirmed order. Please share current batch photos, availability and dispatch.`;
+1. Product: ${p.name}
+   Category: ${p.category}
+   Quantity: ${q} ${p.unit}
+   Listed price: ${formatPrice(p)}
+   Listed line: ${lineListed(p.minPrice, p.maxPrice, p.hasRange, q)}
+   Product: ${url}
+
+This is an enquiry only — not a confirmed order. Please share current batch photos, availability, delivery charge and dispatch.`;
+  return `https://wa.me/${CATALOGUE_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+}
+
+export type BagOrderLine = {
+  name: string;
+  category: string;
+  unit: string;
+  qty: number;
+  listed: string;
+  line: string;
+  minPrice: number;
+  maxPrice: number;
+  hasRange: boolean;
+};
+
+export function buildBagWhatsApp(
+  items: BagOrderLine[],
+  extra?: { name?: string; place?: string; notes?: string }
+) {
+  const rows = items.filter((i) => i.qty > 0);
+  const lines = rows.map((item, i) => {
+    return `${i + 1}. Product: ${item.name}
+   Category: ${item.category}
+   Quantity: ${item.qty} ${item.unit}
+   Listed price: ${item.listed}
+   Listed line: ${item.line}`;
+  });
+  const minTotal = rows.reduce((s, i) => s + i.minPrice * i.qty, 0);
+  const maxTotal = rows.reduce((s, i) => s + i.maxPrice * i.qty, 0);
+  const hasRange = rows.some((i) => i.hasRange);
+  const total = hasRange ? `₹${minTotal}–₹${maxTotal}` : `₹${minTotal}`;
+
+  const who = [
+    extra?.name?.trim() ? `Name: ${extra.name.trim()}` : "",
+    extra?.place?.trim() ? `Place: ${extra.place.trim()}` : "",
+    extra?.notes?.trim() ? `Notes: ${extra.notes.trim()}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  const msg = `Hello Midhula Farm Hut, I would like to place an enquiry.
+
+ORDER LIST (listed prices — live batch confirmed by you)
+
+${lines.join("\n\n")}
+
+LISTED TOTAL: ${total}
+${who ? `\n${who}\n` : ""}
+This is an enquiry only — not a confirmed order. Please share current batch photos, availability, delivery charge and the next dispatch.`;
+
   return `https://wa.me/${CATALOGUE_WHATSAPP}?text=${encodeURIComponent(msg)}`;
 }
 
