@@ -22,21 +22,23 @@ const STEPS = [
 
 export function Process() {
   return (
-    <section id="process" className="mx-auto max-w-[1180px] px-5 py-16 md:px-8">
-      <Reveal>
-        <h2 className="text-center font-display text-2xl font-extrabold tracking-tight md:text-3xl">
+    <section id="process" className="mx-auto max-w-[1180px] px-4 py-10 md:px-8 md:py-16">
+      <Reveal y={24}>
+        <h2 className="text-center font-display text-[1.65rem] font-extrabold tracking-tight md:text-3xl">
           Ordering is as easy as 1-2-3.
         </h2>
       </Reveal>
-      <div className="mt-10 grid gap-8 md:grid-cols-3">
+      <div className="mt-6 flex flex-col gap-3 md:mt-10 md:grid md:grid-cols-3 md:gap-8">
         {STEPS.map((s, i) => (
-          <Reveal key={s.n} delay={i * 0.08}>
-            <div className="rounded-3xl border border-transparent p-2 text-center transition-transform duration-500 hover:-translate-y-1 md:text-left">
-              <div className="mx-auto mb-4 grid size-12 place-items-center rounded-2xl border border-line font-display text-lg font-bold text-muted transition-colors duration-300 hover:border-navy hover:text-navy md:mx-0">
+          <Reveal key={s.n} delay={i * 0.08} y={20}>
+            <div className="flex gap-4 rounded-2xl bg-soft p-4 md:block md:rounded-none md:bg-transparent md:p-2 md:text-left">
+              <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-white font-display text-sm font-bold text-navy md:mb-4 md:size-12 md:rounded-2xl md:border md:border-line md:bg-transparent md:text-lg md:text-muted">
                 {s.n}
               </div>
-              <h3 className="font-display text-lg font-bold">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{s.body}</p>
+              <div>
+                <h3 className="font-display text-[15px] font-bold md:text-lg">{s.title}</h3>
+                <p className="mt-1 text-[13px] leading-relaxed text-muted md:mt-2 md:text-sm">{s.body}</p>
+              </div>
             </div>
           </Reveal>
         ))}

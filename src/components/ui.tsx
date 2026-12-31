@@ -163,6 +163,7 @@ export function Magnetic({
       className={className}
       style={{ x: sx, y: sy }}
       onPointerMove={(e) => {
+        if (window.matchMedia("(pointer: coarse)").matches) return;
         const r = ref.current?.getBoundingClientRect();
         if (!r) return;
         x.set((e.clientX - (r.left + r.width / 2)) * strength);

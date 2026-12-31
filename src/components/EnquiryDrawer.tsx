@@ -75,7 +75,7 @@ export function EnquiryDrawer({
             aria-hidden="true"
           />
           <motion.aside
-            className="fixed right-0 top-0 z-[95] flex h-full w-full max-w-md flex-col border-l border-line bg-pond"
+            className="fixed right-0 top-0 z-[95] flex h-full w-full max-w-md flex-col border-l border-line bg-pond pt-[env(safe-area-inset-top)]"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
@@ -181,7 +181,7 @@ export function EnquiryDrawer({
                           <div className="mt-3 flex items-center gap-3">
                             <button
                               onClick={() => onUpdateQty(fish.id, -1)}
-                              className="grid size-7 place-items-center rounded-full border border-line transition-colors hover:border-lime hover:text-lime"
+                              className="grid size-9 place-items-center rounded-full border border-line transition-colors hover:border-lime hover:text-lime"
                               aria-label="Decrease quantity"
                             >
                               <IconMinus className="size-3" />
@@ -191,7 +191,7 @@ export function EnquiryDrawer({
                             </span>
                             <button
                               onClick={() => onUpdateQty(fish.id, 1)}
-                              className="grid size-7 place-items-center rounded-full border border-line transition-colors hover:border-lime hover:text-lime"
+                              className="grid size-9 place-items-center rounded-full border border-line transition-colors hover:border-lime hover:text-lime"
                               aria-label="Increase quantity"
                             >
                               <IconPlus className="size-3" />
@@ -205,7 +205,7 @@ export function EnquiryDrawer({
               )}
             </div>
 
-            <div className="border-t border-line px-6 py-5">
+            <div className="border-t border-line px-6 py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
               <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-fog">
                 {BRAND_NOTE}
               </p>
@@ -215,7 +215,7 @@ export function EnquiryDrawer({
                     href={checkoutHref}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-4 flex items-center justify-center gap-2.5 rounded-full bg-navy py-4 text-xs font-semibold uppercase tracking-[0.16em] text-white"
+                    className="mt-4 flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-navy py-4 text-xs font-semibold uppercase tracking-[0.16em] text-white"
                   >
                     <IconWhatsApp className="size-4" />
                     Checkout on WhatsApp

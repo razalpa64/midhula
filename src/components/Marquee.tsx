@@ -45,7 +45,7 @@ export function Marquee({ inverse = false }: { inverse?: boolean }) {
   return (
     <section
       aria-hidden="true"
-      className={`overflow-hidden py-3 ${
+      className={`overflow-hidden py-2 md:py-3 ${
         inverse ? "bg-navy text-white" : "bg-soft text-navy"
       }`}
     >
@@ -53,7 +53,7 @@ export function Marquee({ inverse = false }: { inverse?: boolean }) {
         <div className="flex items-center gap-8 pr-8">
           {TICKER.map((item) => (
             <span key={item} className="flex items-center gap-8">
-              <span className="whitespace-nowrap font-display text-sm font-extrabold uppercase tracking-[0.12em] md:text-base">
+              <span className="whitespace-nowrap font-display text-xs font-extrabold uppercase tracking-[0.12em] md:text-base">
                 {item}
               </span>
               <span className="text-lagoon">●</span>
@@ -67,15 +67,15 @@ export function Marquee({ inverse = false }: { inverse?: boolean }) {
 
 export function PhotoStrip() {
   return (
-    <section aria-hidden="true" className="overflow-hidden py-6">
+    <section aria-hidden="true" className="overflow-hidden py-4 md:py-6">
       <Loop fast>
-        <div className="flex gap-3 pr-3">
+        <div className="flex gap-2 pr-2 md:gap-3 md:pr-3">
           {PHOTOS.map((photo) => (
             <img
               key={photo.src}
               src={photo.src}
               alt=""
-              className="h-28 w-44 rounded-2xl object-cover md:h-36 md:w-56"
+              className="h-20 w-32 rounded-xl object-cover md:h-36 md:w-56 md:rounded-2xl"
             />
           ))}
         </div>

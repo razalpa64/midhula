@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
+  BRAND_INFO,
   FISH_COLLECTION,
   buildBagEnquiryMessage,
   buildWhatsAppUrl,
@@ -143,7 +144,7 @@ function SiteInner() {
         }}
       />
 
-      <main id="main-content" className={totalCount > 0 ? "pb-24" : undefined}>
+      <main id="main-content">
         <Hero onShop={() => goShop("All")} />
         <Marquee />
         <WhyMidhula />
@@ -167,8 +168,8 @@ function SiteInner() {
 
       <Footer />
 
-      {totalCount > 0 ? (
-        <div className="fixed bottom-5 left-1/2 z-[65] flex w-[min(92vw,420px)] -translate-x-1/2 overflow-hidden rounded-full bg-navy text-white shadow-xl">
+      {totalCount > 0 && !drawerOpen && !quickViewFish ? (
+        <div className="fixed bottom-5 left-1/2 z-[65] hidden w-[min(92vw,420px)] -translate-x-1/2 overflow-hidden rounded-full bg-navy text-white shadow-xl md:flex">
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
@@ -187,6 +188,49 @@ function SiteInner() {
             Checkout
           </a>
         </div>
+      ) : null}
+
+      {!drawerOpen && !quickViewFish ? (
+        <nav
+          className="fixed inset-x-0 bottom-0 z-[65] border-t border-line bg-page/95 backdrop-blur-md md:hidden"
+          aria-label="Mobile shortcuts"
+        >
+          <div className="grid grid-cols-3 px-2 pt-1.5 pb-[max(0.4rem,env(safe-area-inset-bottom))]">
+            <button
+              type="button"
+              onClick={() => goShop("All")}
+              className="flex min-h-12 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-navy"
+            >
+              Shop
+            </button>
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              className="relative flex min-h-12 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-navy"
+            >
+              <span className="flex items-center gap-1">
+                <IconBag className="size-4" />
+                Bag
+              </span>
+              {totalCount > 0 ? (
+                <span className="absolute right-[22%] top-1 grid min-w-4 place-items-center rounded-full bg-navy px-1 text-[9px] font-bold leading-4 text-white">
+                  {totalCount}
+                </span>
+              ) : null}
+            </button>
+            <a
+              href={totalCount > 0 ? checkoutHref : BRAND_INFO.defaultWhatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="flex min-h-12 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-navy"
+            >
+              <span className="flex items-center gap-1">
+                <IconWhatsApp className="size-4" />
+                {totalCount > 0 ? "Checkout" : "WhatsApp"}
+              </span>
+            </a>
+          </div>
+        </nav>
       ) : null}
 
       <EnquiryDrawer

@@ -54,19 +54,18 @@ export function Collection({
   };
 
   return (
-    <section id="collection" className="px-4 pb-8 md:px-8">
-      <div className="mx-auto max-w-[1180px] rounded-[32px] bg-soft px-5 py-10 md:px-10 md:py-12">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+    <section id="collection" className="px-3 pb-6 md:px-8 md:pb-8">
+      <div className="mx-auto max-w-[1180px] rounded-[24px] bg-soft px-3 py-7 md:rounded-[32px] md:px-10 md:py-12">
+        <div className="flex flex-col gap-4 md:flex-row md:flex-wrap md:items-end md:justify-between md:gap-6">
           <div>
-            <h2 className="font-display text-2xl font-extrabold tracking-tight md:text-3xl">
+            <h2 className="font-display text-[1.65rem] font-extrabold tracking-tight md:text-3xl">
               Top varieties
             </h2>
-            <p className="mt-2 max-w-md text-sm text-muted">
+            <p className="mt-1.5 max-w-md text-[13px] leading-relaxed text-muted md:mt-2 md:text-sm">
               Add what you want, set the quantity, then send the bag on WhatsApp.
-              Price and dispatch are confirmed before you pay.
             </p>
           </div>
-          <label className="relative w-full max-w-xs">
+          <label className="relative w-full md:max-w-xs">
             <span className="sr-only">Search varieties</span>
             <IconSearch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
             <input
@@ -74,37 +73,40 @@ export function Collection({
               value={localQ}
               onChange={(e) => setLocalQ(e.target.value)}
               placeholder="Search guppies, bettas…"
-              className="w-full rounded-full border border-line bg-white py-2.5 pl-10 pr-4 text-sm outline-none"
+              className="w-full rounded-full border border-line bg-white py-3 pl-10 pr-4 text-base outline-none md:py-2.5 md:text-sm"
             />
           </label>
         </div>
 
-        <div className="mt-6 flex flex-wrap gap-2">
-          {FISH_CATEGORIES.map((cat) => (
-            <button
-              type="button"
-              key={cat}
-              onClick={() => onChangeCategory(cat)}
-              className={`rounded-full px-4 py-1.5 text-xs font-semibold ${
-                activeCategory === cat
-                  ? "bg-navy text-white"
-                  : "bg-white text-muted"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+        <div className="sticky top-[calc(3.25rem+env(safe-area-inset-top))] z-20 -mx-1 mt-4 bg-soft/95 py-2 backdrop-blur-md md:static md:mx-0 md:bg-transparent md:py-0 md:backdrop-blur-none">
+          <div className="no-scrollbar flex gap-2 overflow-x-auto px-1 pb-1 md:flex-wrap md:overflow-visible md:px-0">
+            {FISH_CATEGORIES.map((cat) => (
+              <button
+                type="button"
+                key={cat}
+                onClick={() => onChangeCategory(cat)}
+                className={`shrink-0 rounded-full px-3.5 py-2 text-[12px] font-semibold md:px-4 md:py-1.5 md:text-xs ${
+                  activeCategory === cat ? "bg-navy text-white" : "bg-white text-muted"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <p className="mt-5 text-xs text-muted">
+        <p className="mt-3 text-xs text-muted md:mt-5">
           {filtered.length} {filtered.length === 1 ? "variety" : "varieties"}
         </p>
 
-        <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-3 grid grid-cols-2 gap-2.5 sm:gap-5 lg:grid-cols-4">
           {filtered.map((fish) => {
             const qty = quantities[fish.id] ?? 0;
             return (
-              <article key={fish.id} className="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm transition-transform duration-500 ease-out hover:-translate-y-1.5 hover:shadow-lg">
+              <article
+                key={fish.id}
+                className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm md:rounded-3xl md:transition-transform md:duration-500 md:ease-out md:hover:-translate-y-1.5 md:hover:shadow-lg"
+              >
                 <button
                   type="button"
                   onClick={() => onQuickView(fish)}
@@ -113,43 +115,45 @@ export function Collection({
                   <img
                     src={fish.imageSrc}
                     alt={fish.imageAlt}
-                    className="h-full w-full object-cover transition-all duration-700 group-hover:scale-105 group-hover:opacity-0"
+                    className="h-full w-full object-cover md:transition-all md:duration-700 md:group-hover:scale-105 md:group-hover:opacity-0"
                   />
                   <img
                     src={fish.hoverImageSrc}
                     alt=""
-                    className="absolute inset-0 h-full w-full scale-105 object-cover opacity-0 transition-all duration-700 group-hover:scale-100 group-hover:opacity-100"
+                    className="absolute inset-0 hidden h-full w-full scale-105 object-cover opacity-0 md:block md:transition-all md:duration-700 md:group-hover:scale-100 md:group-hover:opacity-100"
                   />
-                  <span className="absolute right-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-navy">
-                    Price on WhatsApp
-                  </span>
                   {qty > 0 ? (
-                    <span className="absolute left-3 top-3 rounded-full bg-navy px-2.5 py-1 text-[11px] font-semibold text-white">
-                      In bag · {qty}
+                    <span className="absolute left-2 top-2 rounded-full bg-navy px-2 py-0.5 text-[10px] font-semibold text-white md:left-3 md:top-3 md:px-2.5 md:py-1 md:text-[11px]">
+                      {qty}
                     </span>
                   ) : null}
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/80 to-transparent p-4 text-left text-white">
-                    <h3 className="font-display text-lg font-bold leading-tight">{fish.name}</h3>
-                    <p className="mt-1 text-xs text-white/80">{fish.category} · Thrissur, Kerala</p>
-                  </div>
                 </button>
-                <div className="mt-auto flex items-center justify-between gap-2 px-4 py-3">
-                  <p className="min-w-0 truncate text-xs text-muted">{fish.careNote}</p>
+                <div className="flex flex-1 flex-col gap-2 p-2.5 md:px-4 md:py-3">
+                  <button type="button" onClick={() => onQuickView(fish)} className="text-left">
+                    <h3 className="line-clamp-2 font-display text-[13px] font-bold leading-tight md:text-lg">
+                      {fish.name}
+                    </h3>
+                    <p className="mt-0.5 text-[10px] text-muted md:text-xs">
+                      {fish.category}
+                      <span className="hidden md:inline"> · Thrissur, Kerala</span>
+                    </p>
+                    <p className="mt-1 hidden truncate text-xs text-muted md:block">{fish.careNote}</p>
+                  </button>
                   {qty === 0 ? (
                     <button
                       type="button"
                       onClick={() => onAddToBag(fish)}
-                      className="flex shrink-0 items-center gap-1.5 rounded-full bg-navy px-3 py-2 text-[11px] font-semibold text-white"
+                      className="mt-auto flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full bg-navy px-3 py-2 text-[11px] font-semibold text-white"
                     >
                       <IconBag className="size-3.5" />
                       Add
                     </button>
                   ) : (
-                    <div className="flex shrink-0 items-center gap-1 rounded-full border border-line bg-soft px-1 py-1">
+                    <div className="mt-auto flex min-h-10 w-full items-center justify-between rounded-full border border-line bg-soft px-1 py-1">
                       <button
                         type="button"
                         onClick={() => onUpdateQty(fish.id, -1)}
-                        className="grid size-7 place-items-center"
+                        className="grid size-8 place-items-center"
                         aria-label={`Decrease ${fish.name}`}
                       >
                         <IconMinus className="size-3" />
@@ -158,7 +162,7 @@ export function Collection({
                       <button
                         type="button"
                         onClick={() => onUpdateQty(fish.id, 1)}
-                        className="grid size-7 place-items-center"
+                        className="grid size-8 place-items-center"
                         aria-label={`Increase ${fish.name}`}
                       >
                         <IconPlus className="size-3" />
@@ -177,7 +181,7 @@ export function Collection({
             <button
               type="button"
               onClick={reset}
-              className="mt-4 rounded-full bg-navy px-5 py-2 text-sm font-semibold text-white"
+              className="mt-4 min-h-11 rounded-full bg-navy px-5 py-2 text-sm font-semibold text-white"
             >
               Reset shop
             </button>

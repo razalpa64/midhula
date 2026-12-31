@@ -5,7 +5,7 @@ import { BRAND_INFO } from "@/data/farmData";
 export function Footer() {
   return (
     <footer id="contact" className="border-t border-line bg-page">
-      <div className="mx-auto grid max-w-[1180px] gap-10 px-5 py-14 md:grid-cols-4 md:px-8">
+      <div className="mx-auto grid max-w-[1180px] gap-8 px-4 py-10 md:grid-cols-4 md:gap-10 md:px-8 md:py-14">
         <div className="md:col-span-2">
           <div className="flex items-center gap-2">
             <img src="/images/brand/logo-transparent.png" alt="" className="size-9 rounded-full object-cover" />
@@ -32,7 +32,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-line py-5 text-center text-xs text-muted">
+      <div className="border-t border-line py-5 pb-[calc(5.25rem+env(safe-area-inset-bottom))] text-center text-xs text-muted md:pb-5">
         © 2026 Midhula Farm Hut · Thrissur, Kerala
       </div>
     </footer>
