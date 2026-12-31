@@ -1,4 +1,5 @@
 import data from "@/data/catalogue.json";
+import { rankProducts } from "./search";
 
 export type CatalogueProduct = (typeof data.products)[number];
 export type CatalogueCategory = (typeof data.categories)[number];
@@ -100,12 +101,5 @@ This is an enquiry only — not a confirmed order. Please share current batch ph
 }
 
 export function searchProducts(q: string, list: CatalogueProduct[] = CATALOGUE_PRODUCTS) {
-  const n = q.trim().toLowerCase();
-  if (!n) return list;
-  return list.filter(
-    (p) =>
-      p.name.toLowerCase().includes(n) ||
-      p.category.toLowerCase().includes(n) ||
-      p.unit.toLowerCase().includes(n)
-  );
+  return rankProducts(list, q);
 }

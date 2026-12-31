@@ -8,6 +8,7 @@ import {
   type CatalogueProduct,
 } from "@/lib/catalogue";
 import { readIds, toggleWish, WISH_KEY } from "@/lib/clientLists";
+import { rankProducts } from "@/lib/search";
 import { IconBag, IconHeart, IconMinus, IconPlus } from "./ui";
 
 const PAGE = 8;
@@ -51,10 +52,10 @@ export function Collection({
   const filtered = useMemo(() => {
     let list = CATALOGUE_PRODUCTS.filter((p) => {
       if (activeCategory && p.categorySlug !== activeCategory) return false;
-      if (p.minPrice > maxPrice) return false;
-      if (!q) return true;
-      return `${p.name} ${p.category} ${p.unit}`.toLowerCase().includes(q);
+      return p.minPrice <= maxPrice;
     });
+    // Typo-tolerant, ranked by relevance; returns the list unchanged when there is no query.
+    list = rankProducts(list, q);
     if (sort === "price-asc") list = [...list].sort((a, b) => a.minPrice - b.minPrice);
     else if (sort === "price-desc") list = [...list].sort((a, b) => b.minPrice - a.minPrice);
     return list;
