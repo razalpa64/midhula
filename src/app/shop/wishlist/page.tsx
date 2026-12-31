@@ -4,15 +4,13 @@ import { useEffect, useState } from "react";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { PublicShell } from "@/components/PublicShell";
 import { CATALOGUE_PRODUCTS } from "@/lib/catalogue";
-
-const WISH_KEY = "mfh-catalogue-wishlist";
+import { readIds, WISH_KEY } from "@/lib/clientLists";
 
 export default function WishlistPage() {
   const [ids, setIds] = useState<string[]>([]);
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(WISH_KEY);
-      setIds(raw ? JSON.parse(raw) : []);
+      setIds(readIds(WISH_KEY));
     } catch {
       setIds([]);
     }

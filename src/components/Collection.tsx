@@ -7,9 +7,11 @@ import {
   formatPrice,
   type CatalogueProduct,
 } from "@/lib/catalogue";
-import { IconBag, IconMinus, IconPlus } from "./ui";
+import { readIds, toggleWish, WISH_KEY } from "@/lib/clientLists";
+import { IconBag, IconHeart, IconMinus, IconPlus } from "./ui";
 
 const PAGE = 8;
+const PRICE_CEIL = Math.max(...CATALOGUE_PRODUCTS.map((p) => p.minPrice), 10);
 
 export function Collection({
   quantities,
@@ -38,21 +40,28 @@ export function Collection({
 
   const [sort, setSort] = useState("listed");
   const [visible, setVisible] = useState(PAGE);
+  const [maxPrice, setMaxPrice] = useState(PRICE_CEIL);
+  const [wished, setWished] = useState<string[]>([]);
+
+  useEffect(() => {
+    setWished(readIds(WISH_KEY));
+  }, []);
 
   const filtered = useMemo(() => {
     let list = CATALOGUE_PRODUCTS.filter((p) => {
       if (activeCategory && p.categorySlug !== activeCategory) return false;
+      if (p.minPrice > maxPrice) return false;
       if (!q) return true;
       return `${p.name} ${p.category} ${p.unit}`.toLowerCase().includes(q);
     });
     if (sort === "price-asc") list = [...list].sort((a, b) => a.minPrice - b.minPrice);
     else if (sort === "price-desc") list = [...list].sort((a, b) => b.minPrice - a.minPrice);
     return list;
-  }, [activeCategory, q, sort]);
+  }, [activeCategory, q, sort, maxPrice]);
 
   useEffect(() => {
     setVisible(PAGE);
-  }, [activeCategory, q, sort]);
+  }, [activeCategory, q, sort, maxPrice]);
 
   const shown = filtered.slice(0, visible);
   const remaining = Math.max(0, filtered.length - shown.length);
@@ -64,6 +73,8 @@ export function Collection({
     setLocalQ("");
     onClearSearch();
     onChangeCategory("");
+    setSort("listed");
+    setMaxPrice(PRICE_CEIL);
   };
 
   return (
@@ -108,11 +119,23 @@ export function Collection({
           </div>
         </div>
 
-        <div className="mt-3 flex items-center justify-between gap-3">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <p className="text-xs text-muted">
             {filtered.length} {filtered.length === 1 ? "product" : "products"}
             {q ? ` · “${localQ.trim()}”` : ""}
+            {maxPrice < PRICE_CEIL ? ` · listed up to ₹${maxPrice}` : ""}
           </p>
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="flex items-center gap-2 text-xs text-muted">
+              Max listed ₹{maxPrice}
+              <input
+                type="range"
+                min={10}
+                max={PRICE_CEIL}
+                value={maxPrice}
+                onChange={(e) => setMaxPrice(Number(e.target.value))}
+              />
+            </label>
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value)}
@@ -123,6 +146,12 @@ export function Collection({
             <option value="price-asc">Price: low to high</option>
             <option value="price-desc">Price: high to low</option>
           </select>
+            {(activeCategory || q || maxPrice < PRICE_CEIL || sort !== "listed") ? (
+              <button type="button" onClick={reset} className="text-xs font-semibold text-navy underline">
+                Clear filters
+              </button>
+            ) : null}
+          </div>
         </div>
 
         <div className="mt-3 grid grid-cols-2 gap-2.5 sm:gap-5 lg:grid-cols-4">
@@ -152,6 +181,26 @@ export function Collection({
                       {qty}
                     </span>
                   ) : null}
+                  <span
+                    role="button"
+                    tabIndex={0}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setWished(toggleWish(product.id));
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.stopPropagation();
+                        setWished(toggleWish(product.id));
+                      }
+                    }}
+                    className={`absolute right-2 top-2 grid size-8 place-items-center rounded-full bg-white/95 ${
+                      wished.includes(product.id) ? "text-navy" : "text-muted"
+                    }`}
+                    aria-label={wished.includes(product.id) ? "Remove from wishlist" : "Save to wishlist"}
+                  >
+                    <IconHeart className="size-3.5" />
+                  </span>
                 </button>
                 <div className="flex flex-1 flex-col gap-2 p-2.5 md:px-4 md:py-3">
                   <button type="button" onClick={() => onQuickView(product)} className="text-left">

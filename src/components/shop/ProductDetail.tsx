@@ -3,12 +3,11 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { CatalogueProduct } from "@/lib/catalogue";
-import { buildProductWhatsApp, formatPrice } from "@/lib/catalogue";
+import { CATALOGUE_PRODUCTS, buildProductWhatsApp, formatPrice } from "@/lib/catalogue";
+import { pushRecent, readIds, toggleWish, WISH_KEY } from "@/lib/clientLists";
 import { useCart } from "../CartProvider";
 import { ProductCard } from "./ProductCard";
 import { IconBag, IconMinus, IconPlus, IconWhatsApp } from "../ui";
-
-const WISH_KEY = "mfh-catalogue-wishlist";
 
 export function ProductDetail({
   product,
@@ -21,6 +20,8 @@ export function ProductDetail({
   const [qty, setQty] = useState(1);
   const [saved, setSaved] = useState(false);
   const [url, setUrl] = useState("");
+  const [zoom, setZoom] = useState(false);
+  const [recent, setRecent] = useState<typeof CATALOGUE_PRODUCTS>([]);
   const inBag = cart.quantities[product.id] ?? 0;
 
   useEffect(() => {
@@ -31,26 +32,10 @@ export function ProductDetail({
 
   useEffect(() => {
     setUrl(window.location.href);
-    try {
-      const raw = localStorage.getItem(WISH_KEY);
-      const ids: string[] = raw ? JSON.parse(raw) : [];
-      setSaved(ids.includes(product.id));
-    } catch {
-      /* ignore */
-    }
+    setSaved(readIds(WISH_KEY).includes(product.id));
+    const ids = pushRecent(product.id).filter((x) => x !== product.id);
+    setRecent(CATALOGUE_PRODUCTS.filter((p) => ids.includes(p.id)).slice(0, 4));
   }, [product.id]);
-
-  const toggleWish = () => {
-    try {
-      const raw = localStorage.getItem(WISH_KEY);
-      const ids: string[] = raw ? JSON.parse(raw) : [];
-      const next = ids.includes(product.id) ? ids.filter((x) => x !== product.id) : [...ids, product.id];
-      localStorage.setItem(WISH_KEY, JSON.stringify(next));
-      setSaved(next.includes(product.id));
-    } catch {
-      /* ignore */
-    }
-  };
 
   const wa = buildProductWhatsApp(product, qty, url || `/product/${product.id}`);
 
@@ -64,9 +49,23 @@ export function ProductDetail({
       </p>
       <div className="mt-4 grid gap-8 md:grid-cols-2">
         <div>
-          <div className="overflow-hidden rounded-3xl bg-soft">
+          <button
+            type="button"
+            onClick={() => setZoom(true)}
+            className="overflow-hidden rounded-3xl bg-soft"
+          >
             <img src={product.images[0]} alt={product.name} className="aspect-square w-full object-cover" />
-          </div>
+          </button>
+          {zoom ? (
+            <button
+              type="button"
+              className="fixed inset-0 z-[80] grid place-items-center bg-navy/80 p-4"
+              onClick={() => setZoom(false)}
+              aria-label="Close image"
+            >
+              <img src={product.images[0]} alt={product.name} className="max-h-[90vh] max-w-full object-contain" />
+            </button>
+          ) : null}
           {product.imageKind !== "catalog-match" ? (
             <p className="mt-2 text-xs text-muted">
               Category photograph from the farm catalogue — not a verified photo of this exact batch.
@@ -115,7 +114,11 @@ export function ProductDetail({
             Order this on WhatsApp
           </a>
           <p className="mt-2 text-[11px] text-muted">Opening WhatsApp sends an enquiry. It does not confirm an order.</p>
-          <button type="button" onClick={toggleWish} className="mt-4 text-sm font-semibold underline">
+          <button
+            type="button"
+            onClick={() => setSaved(toggleWish(product.id).includes(product.id))}
+            className="mt-4 text-sm font-semibold underline"
+          >
             {saved ? "Remove from wishlist" : "Save to wishlist"}
           </button>
         </div>
@@ -125,6 +128,16 @@ export function ProductDetail({
           <h2 className="font-display text-xl font-extrabold">More in {product.category}</h2>
           <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3">
             {related.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        </div>
+      ) : null}
+      {recent.length > 0 ? (
+        <div className="mt-12">
+          <h2 className="font-display text-xl font-extrabold">Recently viewed</h2>
+          <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+            {recent.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
           </div>

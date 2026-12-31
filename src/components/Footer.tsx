@@ -66,14 +66,26 @@ export function Footer() {
           <a href="/about" className="hover:text-ink">
             About
           </a>
+          <a href="/contact" className="hover:text-ink">
+            Contact
+          </a>
+          <a href="/faq" className="hover:text-ink">
+            FAQ
+          </a>
           <a href="/shipping" className="hover:text-ink">
             Dispatch
+          </a>
+          <a href="/returns" className="hover:text-ink">
+            Returns
           </a>
           <a href="/privacy" className="hover:text-ink">
             Privacy
           </a>
           <a href="/terms" className="hover:text-ink">
             Terms
+          </a>
+          <a href="/shop/wishlist" className="hover:text-ink">
+            Wishlist
           </a>
         </div>
         <p className="mt-3">© 2026 Midhula Farm Hut · Thrissur, Kerala</p>

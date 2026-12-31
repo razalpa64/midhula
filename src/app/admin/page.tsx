@@ -81,6 +81,26 @@ export default function AdminPage() {
         </Link>
       </div>
       {msg ? <p className="mt-2 text-sm">{msg}</p> : null}
+      <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+        <div className="rounded-2xl bg-soft p-4">
+          <p className="text-xs text-muted">Products</p>
+          <p className="font-display text-2xl font-extrabold">{products.length}</p>
+        </div>
+        <div className="rounded-2xl bg-soft p-4">
+          <p className="text-xs text-muted">Categories</p>
+          <p className="font-display text-2xl font-extrabold">
+            {new Set(products.map((p) => p.category)).size}
+          </p>
+        </div>
+        <div className="rounded-2xl bg-soft p-4">
+          <p className="text-xs text-muted">Price ranges</p>
+          <p className="font-display text-2xl font-extrabold">{products.filter((p) => p.hasRange).length}</p>
+        </div>
+        <div className="rounded-2xl bg-soft p-4">
+          <p className="text-xs text-muted">WhatsApp</p>
+          <p className="font-display text-lg font-extrabold">8129120437</p>
+        </div>
+      </div>
       <div className="mt-6 overflow-x-auto">
         <table className="w-full min-w-[720px] text-left text-sm">
           <thead>
