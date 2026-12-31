@@ -5,7 +5,7 @@ import { IconPlay } from "./ui";
 
 export function Guides() {
   return (
-    <section id="guides" className="mx-auto max-w-[1180px] px-4 py-10 md:px-8 md:py-12">
+    <section id="guides" className="mx-auto max-w-[1180px] px-4 py-8 md:px-8 md:py-10">
       <div className="flex items-end justify-between gap-4">
         <h2 className="font-display text-[1.65rem] font-extrabold tracking-tight md:text-3xl">
           Learn in Malayalam
@@ -20,7 +20,7 @@ export function Guides() {
         </a>
       </div>
       <div className="no-scrollbar -mx-4 mt-6 flex gap-3 overflow-x-auto px-4 pb-2 snap-x snap-mandatory md:mx-0 md:mt-8 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
-        {YOUTUBE_GUIDES.slice(0, 6).map((guide) => (
+        {YOUTUBE_GUIDES.slice(0, 3).map((guide) => (
           <a
             key={guide.id}
             href={guide.url}
