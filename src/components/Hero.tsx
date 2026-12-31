@@ -6,7 +6,7 @@ import { useSmoothScroll } from "./SmoothScroll";
 import { EASE, Magnetic } from "./ui";
 import { PhotoStrip } from "./Marquee";
 
-export function Hero() {
+export function Hero({ onShop }: { onShop?: () => void }) {
   const lenis = useSmoothScroll();
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -40,12 +40,13 @@ export function Hero() {
               <p className="mt-2 text-[13px] leading-snug text-white/90">
                 Farm-bred ornamental fish · Thrissur
               </p>
-              <a
-                href="/shop"
+              <button
+                type="button"
+                onClick={() => (onShop ? onShop() : go("#shop"))}
                 className="mt-4 inline-flex min-h-11 items-center rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-navy"
               >
-                Browse catalogue
-              </a>
+                Shop
+              </button>
             </div>
           </div>
         </div>
@@ -108,12 +109,13 @@ export function Hero() {
               className="mt-7 flex flex-wrap items-center justify-center gap-3"
             >
               <Magnetic>
-                <a
-                  href="/shop"
+                <button
+                  type="button"
+                  onClick={() => (onShop ? onShop() : go("#shop"))}
                   className="inline-flex rounded-full bg-white px-6 py-3 text-sm font-semibold text-navy shadow-lg shadow-navy/20 transition-transform duration-300 hover:scale-[1.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
-                  Browse catalogue
-                </a>
+                  Shop
+                </button>
               </Magnetic>
               <Magnetic>
                 <button

@@ -48,8 +48,8 @@ export function ProductDetail({
   return (
     <div className="mx-auto max-w-[1000px] px-4 py-8">
       <p className="text-xs text-muted">
-        <Link href="/shop" className="underline">
-          Catalogue
+        <Link href="/#shop" className="underline">
+          Shop
         </Link>{" "}
         / {product.category}
       </p>

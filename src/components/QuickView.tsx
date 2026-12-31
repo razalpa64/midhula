@@ -2,7 +2,12 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
-import { buildFishEnquiryMessage, buildWhatsAppUrl, type FishItem } from "@/data/farmData";
+import { buildWhatsAppUrl } from "@/data/farmData";
+import {
+  buildProductWhatsApp,
+  formatPrice,
+  type CatalogueProduct,
+} from "@/lib/catalogue";
 import { useSmoothScroll } from "./SmoothScroll";
 import {
   EASE,
@@ -13,31 +18,22 @@ import {
   IconWhatsApp,
 } from "./ui";
 
-const CARE_ROWS: { key: keyof FishItem["careSheet"]; label: string }[] = [
-  { key: "tankSize", label: "Tank size" },
-  { key: "temperature", label: "Temperature" },
-  { key: "phHardness", label: "pH & hardness" },
-  { key: "temperament", label: "Temperament" },
-  { key: "diet", label: "Diet" },
-  { key: "tip", label: "Pro tip" },
-];
-
 export function QuickView({
-  fish,
+  product,
   currentQty,
   onClose,
   onAddOrUpdate,
 }: {
-  fish: FishItem | null;
+  product: CatalogueProduct | null;
   currentQty: number;
   onClose: () => void;
-  onAddOrUpdate: (fish: FishItem, qty: number) => void;
+  onAddOrUpdate: (product: CatalogueProduct, qty: number) => void;
 }) {
   const lenis = useSmoothScroll();
   const [qty, setQty] = useState(1);
 
   useEffect(() => {
-    if (fish) {
+    if (product) {
       setQty(Math.max(1, currentQty || 1));
       if (lenis) lenis.stop();
       document.body.style.overflow = "hidden";
@@ -49,15 +45,17 @@ export function QuickView({
       if (lenis) lenis.start();
       document.body.style.overflow = "";
     };
-  }, [fish, currentQty, lenis]);
+  }, [product, currentQty, lenis]);
 
-  const whatsappHref = fish
-    ? buildWhatsAppUrl(buildFishEnquiryMessage(fish.name, qty))
+  const whatsappHref = product
+    ? typeof window !== "undefined"
+      ? buildProductWhatsApp(product, qty, window.location.origin + `/product/${product.id}`)
+      : buildWhatsAppUrl(`Hello Midhula Farm Hut, I am interested in ${product.name}.`)
     : "#";
 
   return (
     <AnimatePresence>
-      {fish && (
+      {product && (
         <>
           <motion.div
             className="fixed inset-0 z-[96] bg-navy/40 backdrop-blur-md"
@@ -76,7 +74,7 @@ export function QuickView({
               transition={{ duration: 0.45, ease: EASE }}
               role="dialog"
               aria-modal="true"
-              aria-label={`${fish.name} care sheet`}
+              aria-label={product.name}
             >
               <button
                 onClick={onClose}
@@ -87,43 +85,44 @@ export function QuickView({
               </button>
 
               <div className="relative h-44 shrink-0 bg-moss sm:h-52 md:h-auto md:w-1/2 md:min-h-[520px]">
-                <img
-                  src={fish.imageSrc}
-                  alt={fish.imageAlt}
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
+                {product.images[0] ? (
+                  <img
+                    src={product.images[0]}
+                    alt={product.name}
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                ) : null}
                 <div className="absolute inset-0 bg-gradient-to-t from-abyss/50 to-transparent md:bg-gradient-to-r" />
-                <div className="absolute left-4 top-4 font-mono text-[10px] uppercase tracking-[0.22em] text-white/80">
-                  {fish.index} — Collection
-                </div>
               </div>
 
               <div className="flex min-h-0 flex-1 flex-col">
                 <div className="flex-1 overflow-y-auto p-5 md:p-9">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-full border border-navy/20 bg-navy/5 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-navy">
-                      {fish.category}
+                      {product.category}
                     </span>
                     <span className="rounded-full border border-line px-3 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-fog">
-                      {fish.availabilityLabel}
+                      {product.unit}
                     </span>
                   </div>
 
                   <h3 className="mt-4 font-display text-2xl font-black uppercase leading-none tracking-tight md:mt-5 md:text-4xl">
-                    {fish.name}
+                    {product.name}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-fog">{fish.shortDescription}</p>
-
-                  <div className="mt-5 divide-y divide-line rounded-2xl border border-line">
-                    {CARE_ROWS.map((row) => (
-                      <div key={row.key} className="grid grid-cols-[92px_1fr] gap-3 px-3 py-2.5 md:grid-cols-[110px_1fr] md:px-4">
-                        <span className="font-mono text-[9px] uppercase leading-relaxed tracking-[0.16em] text-fog">
-                          {row.label}
-                        </span>
-                        <span className="text-xs leading-relaxed text-ink">{fish.careSheet[row.key]}</span>
-                      </div>
-                    ))}
-                  </div>
+                  <p className="mt-4 text-xl font-semibold text-navy">{formatPrice(product)}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-fog">{product.description}</p>
+                  <p className="mt-3 text-xs text-muted">{product.availability}</p>
+                  {product.imageKind !== "catalog-match" ? (
+                    <p className="mt-2 text-xs text-muted">
+                      Category photograph — not a verified photo of this exact batch.
+                    </p>
+                  ) : null}
+                  <a
+                    href={`/product/${product.id}`}
+                    className="mt-4 inline-block text-sm font-semibold text-navy underline"
+                  >
+                    Open product page
+                  </a>
                 </div>
 
                 <div className="shrink-0 border-t border-line bg-pond p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:p-6">
@@ -131,16 +130,18 @@ export function QuickView({
                     <div className="flex items-center gap-2 rounded-full border border-line px-1.5 py-1">
                       <button
                         type="button"
-                        onClick={() => setQty((q) => Math.max(1, q - 1))}
+                        onClick={() => setQty((n) => Math.max(1, n - 1))}
                         className="grid size-10 place-items-center rounded-full"
                         aria-label="Decrease quantity"
                       >
                         <IconMinus className="size-3.5" />
                       </button>
-                      <span className="w-6 text-center font-display text-base font-bold tabular-nums">{qty}</span>
+                      <span className="w-6 text-center font-display text-base font-bold tabular-nums">
+                        {qty}
+                      </span>
                       <button
                         type="button"
-                        onClick={() => setQty((q) => Math.min(99, q + 1))}
+                        onClick={() => setQty((n) => Math.min(99, n + 1))}
                         className="grid size-10 place-items-center rounded-full"
                         aria-label="Increase quantity"
                       >
@@ -149,7 +150,7 @@ export function QuickView({
                     </div>
                     <button
                       onClick={() => {
-                        onAddOrUpdate(fish, qty);
+                        onAddOrUpdate(product, qty);
                         onClose();
                       }}
                       className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-navy py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white"
@@ -165,8 +166,11 @@ export function QuickView({
                     className="mt-2.5 flex min-h-12 items-center justify-center gap-2 rounded-full border border-line py-3 text-[11px] uppercase tracking-[0.16em] text-ink"
                   >
                     <IconWhatsApp className="size-4" />
-                    Ask about {fish.name}
+                    Ask about {product.name}
                   </a>
+                  <p className="mt-2 text-center text-[10px] text-muted">
+                    WhatsApp is an enquiry — it does not confirm an order.
+                  </p>
                 </div>
               </div>
             </motion.div>

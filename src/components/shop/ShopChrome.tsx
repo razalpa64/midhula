@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { IconSearch } from "../ui";
 
@@ -12,14 +11,13 @@ export function ShopChrome({
   initialQ?: string;
   wishlistCount?: number;
 }) {
-  const router = useRouter();
   const [q, setQ] = useState(initialQ);
 
   const go = (e: FormEvent) => {
     e.preventDefault();
     const params = new URLSearchParams();
     if (q.trim()) params.set("q", q.trim());
-    router.push(`/shop${params.toString() ? `?${params}` : ""}`);
+    window.location.assign(`/${params.toString() ? `?${params}` : ""}#shop`);
   };
 
   return (
@@ -38,11 +36,11 @@ export function ShopChrome({
             className="w-full rounded-full border border-line bg-soft py-2.5 pl-10 pr-4 text-sm outline-none focus:border-navy"
           />
         </form>
+        <Link href="/#shop" className="text-xs font-semibold">
+          Shop
+        </Link>
         <Link href="/shop/wishlist" className="hidden text-xs font-semibold sm:block">
           Wishlist{wishlistCount ? ` (${wishlistCount})` : ""}
-        </Link>
-        <Link href="/" className="text-xs font-semibold text-muted">
-          Home
         </Link>
       </div>
     </header>
