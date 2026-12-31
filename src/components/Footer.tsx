@@ -4,7 +4,7 @@ import { BRAND_INFO } from "@/data/farmData";
 
 export function Footer() {
   return (
-    <footer id="contact" className="bg-page">
+    <footer id="contact" className="bg-navy text-white">
       <div className="bg-navy text-white">
         <div className="mx-auto max-w-[1180px] px-4 py-10 md:px-8 md:py-14">
           <blockquote className="hidden max-w-2xl font-serif text-[1.15rem] italic leading-snug text-white md:block md:text-2xl">
@@ -67,33 +67,33 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <div className="border-t border-line px-4 py-5 pb-[calc(5.25rem+env(safe-area-inset-bottom))] text-center text-xs text-muted md:pb-5">
+      <div className="border-t border-white/15 px-4 py-5 pb-[calc(5.25rem+env(safe-area-inset-bottom))] text-center text-xs text-white/70 md:pb-5">
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-          <a href="/about" className="hover:text-ink">
+          <a href="/about" className="hover:text-white">
             About
           </a>
-          <a href="/guides" className="hover:text-ink">
+          <a href="/guides" className="hover:text-white">
             Guides
           </a>
-          <a href="/contact" className="hover:text-ink">
+          <a href="/contact" className="hover:text-white">
             Contact
           </a>
-          <a href="/faq" className="hover:text-ink">
+          <a href="/faq" className="hover:text-white">
             FAQ
           </a>
-          <a href="/shipping" className="hover:text-ink">
+          <a href="/shipping" className="hover:text-white">
             Dispatch
           </a>
-          <a href="/returns" className="hover:text-ink">
+          <a href="/returns" className="hover:text-white">
             Returns
           </a>
-          <a href="/privacy" className="hover:text-ink">
+          <a href="/privacy" className="hover:text-white">
             Privacy
           </a>
-          <a href="/terms" className="hover:text-ink">
+          <a href="/terms" className="hover:text-white">
             Terms
           </a>
-          <a href="/shop/wishlist" className="hover:text-ink">
+          <a href="/shop/wishlist" className="hover:text-white">
             Wishlist
           </a>
         </div>
