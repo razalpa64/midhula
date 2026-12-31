@@ -48,21 +48,24 @@ export function Navbar({
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-page/90 pt-[env(safe-area-inset-top)] backdrop-blur-md">
-      <div className="mx-auto flex max-w-[1400px] items-center gap-2 px-4 py-3 md:px-10">
+    <header className="sticky top-0 z-50 border-b border-line/70 bg-page/95 pt-[env(safe-area-inset-top)] backdrop-blur-md">
+      <div className="mx-auto flex max-w-[1180px] items-center gap-2 px-3 py-2.5 md:gap-3 md:px-8 md:py-3">
         <button
           type="button"
           onClick={() => go("#top")}
           className="flex min-h-11 min-w-0 shrink-0 items-center gap-2"
           aria-label="Midhula Farm Hut — home"
         >
-          <img src="/images/brand/logo-transparent.png" alt="" className="size-8 rounded-full object-cover" />
-          <span className="font-display text-[15px] font-extrabold tracking-tight">MIDHULA</span>
+          <img src="/images/brand/logo-transparent.png" alt="" className="size-8 rounded-full object-cover md:size-9" />
+          <span className="text-left leading-none">
+            <span className="block font-display text-[14px] font-extrabold tracking-tight md:text-[15px]">MIDHULA</span>
+            <span className="mt-0.5 hidden text-[10px] uppercase tracking-[0.16em] text-muted sm:block">Farm Hut</span>
+          </span>
         </button>
 
-        <nav className="hidden flex-1 items-center justify-center gap-8 text-sm text-ink lg:flex" aria-label="Primary">
+        <nav className="hidden flex-1 items-center justify-center gap-6 text-sm text-muted lg:flex" aria-label="Primary">
           {LINKS.map((link) => (
-            <button type="button" key={link.href} onClick={() => go(link.href)} className="hover:opacity-60">
+            <button type="button" key={link.href} onClick={() => go(link.href)} className="hover:text-ink">
               {link.label}
             </button>
           ))}
@@ -75,7 +78,7 @@ export function Navbar({
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search guppies, bettas, moina…"
             aria-label="Search varieties"
-            className="w-full rounded-full border border-line bg-card py-2.5 pl-10 pr-4 text-sm outline-none placeholder:text-muted/70 focus:border-ink"
+            className="w-full rounded-full border border-line bg-soft py-2.5 pl-10 pr-4 text-sm outline-none placeholder:text-muted/70 focus:border-navy"
           />
         </form>
 
@@ -83,12 +86,12 @@ export function Navbar({
           <button
             type="button"
             onClick={onOpenEnquiryList}
-            className="relative grid size-11 place-items-center rounded-full text-ink"
+            className="relative grid size-11 place-items-center rounded-full text-navy"
             aria-label={`Open bag, ${selectedCount} items`}
           >
             <IconBag className="size-5" />
             {selectedCount > 0 ? (
-              <span className="absolute right-1 top-1 grid min-w-4 place-items-center rounded-full bg-navy px-1 text-[10px] font-bold leading-4 text-page">
+              <span className="absolute right-1 top-1 grid min-w-4 place-items-center rounded-full bg-navy px-1 text-[10px] font-bold leading-4 text-white">
                 {selectedCount}
               </span>
             ) : null}
@@ -98,7 +101,7 @@ export function Navbar({
             href={BRAND_INFO.defaultWhatsappUrl}
             target="_blank"
             rel="noreferrer"
-            className="hidden rounded-full bg-navy px-4 py-2.5 text-sm font-semibold text-page sm:inline-flex"
+            className="hidden rounded-full bg-navy px-4 py-2.5 text-sm font-semibold text-white sm:inline-flex"
           >
             Enquire now
           </a>
@@ -118,7 +121,7 @@ export function Navbar({
       {open ? (
         <div className="fixed inset-0 z-[70] flex flex-col bg-page px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))] lg:hidden">
           <div className="flex items-center justify-between">
-            <span className="font-serif text-2xl">MIDHULA</span>
+            <span className="font-display text-lg font-extrabold">MIDHULA</span>
             <button
               type="button"
               onClick={() => setOpen(false)}
@@ -136,10 +139,10 @@ export function Navbar({
               placeholder="Search varieties…"
               aria-label="Search varieties"
               autoFocus
-              className="w-full rounded-full border border-line bg-card py-3.5 pl-10 pr-4 text-base"
+              className="w-full rounded-full border border-line bg-soft py-3.5 pl-10 pr-4 text-base"
             />
           </form>
-          <nav className="mt-10 flex flex-1 flex-col gap-1 font-serif text-[2.1rem] leading-[1.15]" aria-label="Mobile">
+          <nav className="mt-8 flex flex-1 flex-col gap-1 overflow-y-auto font-display text-[1.75rem] font-bold leading-none" aria-label="Mobile">
             {LINKS.map((link) => (
               <button type="button" key={link.href} onClick={() => go(link.href)} className="min-h-14 text-left">
                 {link.label}
@@ -160,7 +163,7 @@ export function Navbar({
             href={BRAND_INFO.defaultWhatsappUrl}
             target="_blank"
             rel="noreferrer"
-            className="mt-3 flex min-h-12 items-center justify-center rounded-full bg-navy py-3 font-semibold text-page"
+            className="mt-3 flex min-h-12 items-center justify-center rounded-full bg-navy py-3 font-semibold text-white"
           >
             Enquire now
           </a>

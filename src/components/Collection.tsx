@@ -54,127 +54,140 @@ export function Collection({
   };
 
   return (
-    <section id="collection" className="px-4 pb-10 md:px-12 md:pb-16">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-muted">
-        The collection
-      </p>
-      <div className="mt-4 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <h2 className="font-serif text-[clamp(2.1rem,5vw,3.8rem)] leading-[0.95]">
-          Selected varieties
-        </h2>
-        <label className="relative w-full md:max-w-xs">
-          <span className="sr-only">Search varieties</span>
-          <IconSearch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
-          <input
-            id="shop-search"
-            value={localQ}
-            onChange={(e) => setLocalQ(e.target.value)}
-            placeholder="Search guppies, bettas…"
-            className="w-full rounded-full border border-line bg-card py-3 pl-10 pr-4 text-base outline-none md:py-2.5 md:text-sm"
-          />
-        </label>
-      </div>
-
-      <div className="sticky top-[calc(3.25rem+env(safe-area-inset-top))] z-20 mt-6 bg-page/95 py-2 backdrop-blur-md">
-        <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible">
-          {FISH_CATEGORIES.map((cat) => (
-            <button
-              type="button"
-              key={cat}
-              onClick={() => onChangeCategory(cat)}
-              className={`shrink-0 rounded-full px-3.5 py-2 text-[12px] font-semibold ${
-                activeCategory === cat ? "bg-navy text-page" : "bg-card text-muted"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+    <section id="collection" className="px-3 pb-6 md:px-8 md:pb-8">
+      <div className="mx-auto max-w-[1180px] rounded-[24px] bg-soft px-3 py-7 md:rounded-[32px] md:px-10 md:py-12">
+        <div className="flex flex-col gap-4 md:flex-row md:flex-wrap md:items-end md:justify-between md:gap-6">
+          <div>
+            <h2 className="font-display text-[1.65rem] font-extrabold tracking-tight md:text-3xl">
+              Top varieties
+            </h2>
+            <p className="mt-1.5 max-w-md text-[13px] leading-relaxed text-muted md:mt-2 md:text-sm">
+              Add what you want, set the quantity, then send the bag on WhatsApp.
+            </p>
+          </div>
+          <label className="relative w-full md:max-w-xs">
+            <span className="sr-only">Search varieties</span>
+            <IconSearch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
+            <input
+              id="shop-search"
+              value={localQ}
+              onChange={(e) => setLocalQ(e.target.value)}
+              placeholder="Search guppies, bettas…"
+              className="w-full rounded-full border border-line bg-white py-3 pl-10 pr-4 text-base outline-none md:py-2.5 md:text-sm"
+            />
+          </label>
         </div>
-      </div>
 
-      <p className="mt-4 text-xs text-muted">
-        {filtered.length} {filtered.length === 1 ? "variety" : "varieties"}
-      </p>
-
-      <div className="mt-4 grid grid-cols-2 gap-3 md:gap-6 lg:grid-cols-3">
-        {filtered.map((fish) => {
-          const qty = quantities[fish.id] ?? 0;
-          return (
-            <article key={fish.id} className="group flex flex-col">
+        <div className="sticky top-[calc(3.25rem+env(safe-area-inset-top))] z-20 -mx-1 mt-4 bg-soft/95 py-2 backdrop-blur-md md:static md:mx-0 md:bg-transparent md:py-0 md:backdrop-blur-none">
+          <div className="no-scrollbar flex gap-2 overflow-x-auto px-1 pb-1 md:flex-wrap md:overflow-visible md:px-0">
+            {FISH_CATEGORIES.map((cat) => (
               <button
                 type="button"
-                onClick={() => onQuickView(fish)}
-                className="relative block aspect-[4/5] w-full overflow-hidden rounded-2xl md:rounded-3xl"
+                key={cat}
+                onClick={() => onChangeCategory(cat)}
+                className={`shrink-0 rounded-full px-3.5 py-2 text-[12px] font-semibold md:px-4 md:py-1.5 md:text-xs ${
+                  activeCategory === cat ? "bg-navy text-white" : "bg-white text-muted"
+                }`}
               >
-                <img
-                  src={fish.imageSrc}
-                  alt={fish.imageAlt}
-                  className="h-full w-full object-cover transition-all duration-700 group-hover:scale-105 md:group-hover:opacity-0"
-                />
-                <img
-                  src={fish.hoverImageSrc}
-                  alt=""
-                  className="absolute inset-0 hidden h-full w-full scale-105 object-cover opacity-0 transition-all duration-700 md:block md:group-hover:scale-100 md:group-hover:opacity-100"
-                />
-                {qty > 0 ? (
-                  <span className="absolute left-2 top-2 rounded-full bg-navy px-2 py-0.5 text-[10px] font-semibold text-page md:left-3 md:top-3">
-                    {qty}
-                  </span>
-                ) : null}
+                {cat}
               </button>
-              <div className="flex flex-1 flex-col gap-2 pt-3">
-                <button type="button" onClick={() => onQuickView(fish)} className="text-left">
-                  <h3 className="font-serif text-[1.05rem] leading-tight md:text-2xl">{fish.name}</h3>
-                  <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-muted">{fish.category}</p>
-                </button>
-                {qty === 0 ? (
-                  <button
-                    type="button"
-                    onClick={() => onAddToBag(fish)}
-                    className="mt-auto flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full bg-navy px-3 py-2 text-[11px] font-semibold text-page"
-                  >
-                    <IconBag className="size-3.5" />
-                    Add
-                  </button>
-                ) : (
-                  <div className="mt-auto flex min-h-10 w-full items-center justify-between rounded-full border border-line bg-card px-1 py-1">
-                    <button
-                      type="button"
-                      onClick={() => onUpdateQty(fish.id, -1)}
-                      className="grid size-8 place-items-center"
-                      aria-label={`Decrease ${fish.name}`}
-                    >
-                      <IconMinus className="size-3" />
-                    </button>
-                    <span className="w-5 text-center text-sm font-bold tabular-nums">{qty}</span>
-                    <button
-                      type="button"
-                      onClick={() => onUpdateQty(fish.id, 1)}
-                      className="grid size-8 place-items-center"
-                      aria-label={`Increase ${fish.name}`}
-                    >
-                      <IconPlus className="size-3" />
-                    </button>
-                  </div>
-                )}
-              </div>
-            </article>
-          );
-        })}
-      </div>
-
-      {filtered.length === 0 ? (
-        <div className="mt-10 text-center">
-          <p className="text-sm text-muted">No varieties match that search.</p>
-          <button
-            type="button"
-            onClick={reset}
-            className="mt-4 min-h-11 rounded-full bg-navy px-5 py-2 text-sm font-semibold text-page"
-          >
-            Reset shop
-          </button>
+            ))}
+          </div>
         </div>
-      ) : null}
+
+        <p className="mt-3 text-xs text-muted md:mt-5">
+          {filtered.length} {filtered.length === 1 ? "variety" : "varieties"}
+        </p>
+
+        <div className="mt-3 grid grid-cols-2 gap-2.5 sm:gap-5 lg:grid-cols-4">
+          {filtered.map((fish) => {
+            const qty = quantities[fish.id] ?? 0;
+            return (
+              <article
+                key={fish.id}
+                className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm md:rounded-3xl md:transition-transform md:duration-500 md:ease-out md:hover:-translate-y-1.5 md:hover:shadow-lg"
+              >
+                <button
+                  type="button"
+                  onClick={() => onQuickView(fish)}
+                  className="relative block aspect-[4/5] w-full overflow-hidden"
+                >
+                  <img
+                    src={fish.imageSrc}
+                    alt={fish.imageAlt}
+                    className="h-full w-full object-cover md:transition-all md:duration-700 md:group-hover:scale-105 md:group-hover:opacity-0"
+                  />
+                  <img
+                    src={fish.hoverImageSrc}
+                    alt=""
+                    className="absolute inset-0 hidden h-full w-full scale-105 object-cover opacity-0 md:block md:transition-all md:duration-700 md:group-hover:scale-100 md:group-hover:opacity-100"
+                  />
+                  {qty > 0 ? (
+                    <span className="absolute left-2 top-2 rounded-full bg-navy px-2 py-0.5 text-[10px] font-semibold text-white md:left-3 md:top-3 md:px-2.5 md:py-1 md:text-[11px]">
+                      {qty}
+                    </span>
+                  ) : null}
+                </button>
+                <div className="flex flex-1 flex-col gap-2 p-2.5 md:px-4 md:py-3">
+                  <button type="button" onClick={() => onQuickView(fish)} className="text-left">
+                    <h3 className="line-clamp-2 font-display text-[13px] font-bold leading-tight md:text-lg">
+                      {fish.name}
+                    </h3>
+                    <p className="mt-0.5 text-[10px] text-muted md:text-xs">
+                      {fish.category}
+                      <span className="hidden md:inline"> · Thrissur, Kerala</span>
+                    </p>
+                    <p className="mt-1 hidden truncate text-xs text-muted md:block">{fish.careNote}</p>
+                  </button>
+                  {qty === 0 ? (
+                    <button
+                      type="button"
+                      onClick={() => onAddToBag(fish)}
+                      className="mt-auto flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full bg-navy px-3 py-2 text-[11px] font-semibold text-white"
+                    >
+                      <IconBag className="size-3.5" />
+                      Add
+                    </button>
+                  ) : (
+                    <div className="mt-auto flex min-h-10 w-full items-center justify-between rounded-full border border-line bg-soft px-1 py-1">
+                      <button
+                        type="button"
+                        onClick={() => onUpdateQty(fish.id, -1)}
+                        className="grid size-8 place-items-center"
+                        aria-label={`Decrease ${fish.name}`}
+                      >
+                        <IconMinus className="size-3" />
+                      </button>
+                      <span className="w-5 text-center text-sm font-bold tabular-nums">{qty}</span>
+                      <button
+                        type="button"
+                        onClick={() => onUpdateQty(fish.id, 1)}
+                        className="grid size-8 place-items-center"
+                        aria-label={`Increase ${fish.name}`}
+                      >
+                        <IconPlus className="size-3" />
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {filtered.length === 0 ? (
+          <div className="mt-10 text-center">
+            <p className="text-sm text-muted">No varieties match that search.</p>
+            <button
+              type="button"
+              onClick={reset}
+              className="mt-4 min-h-11 rounded-full bg-navy px-5 py-2 text-sm font-semibold text-white"
+            >
+              Reset shop
+            </button>
+          </div>
+        ) : null}
+      </div>
     </section>
   );
 }
