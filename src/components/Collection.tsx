@@ -34,13 +34,18 @@ export function Collection({
   }, [searchQuery]);
   const q = localQ.trim().toLowerCase();
 
+  const [sort, setSort] = useState("listed");
+
   const filtered = useMemo(() => {
-    return CATALOGUE_PRODUCTS.filter((p) => {
+    let list = CATALOGUE_PRODUCTS.filter((p) => {
       if (activeCategory && p.categorySlug !== activeCategory) return false;
       if (!q) return true;
       return `${p.name} ${p.category} ${p.unit}`.toLowerCase().includes(q);
     });
-  }, [activeCategory, q]);
+    if (sort === "price-asc") list = [...list].sort((a, b) => a.minPrice - b.minPrice);
+    else if (sort === "price-desc") list = [...list].sort((a, b) => b.minPrice - a.minPrice);
+    return list;
+  }, [activeCategory, q, sort]);
 
   const reset = () => {
     setLocalQ("");
@@ -59,20 +64,15 @@ export function Collection({
             Midhula Farm Hut · Thrissur
           </p>
           <h2 className="mt-1 font-display text-[1.65rem] font-extrabold tracking-tight md:text-3xl">
-            Shop
+            {catTitle ?? "All products"}
           </h2>
           <p className="mt-1.5 max-w-lg text-[13px] leading-relaxed text-muted md:mt-2 md:text-sm">
-            {CATALOGUE_PRODUCTS.length} products as listed. Add to your bag — live
-            batch and dispatch are confirmed on WhatsApp before payment.
+            {CATALOGUE_PRODUCTS.length} listed products. Add to your bag — live batch
+            and dispatch are confirmed on WhatsApp before payment.
           </p>
-          <ul className="mt-3 flex flex-wrap gap-2 text-[11px] font-semibold text-navy">
-            <li className="rounded-full bg-white px-3 py-1">Listed price</li>
-            <li className="rounded-full bg-white px-3 py-1">WhatsApp confirms</li>
-            <li className="rounded-full bg-white px-3 py-1">Oxygen packed</li>
-          </ul>
         </div>
 
-        <div className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-20 -mx-1 mt-5 bg-soft/95 py-2 backdrop-blur-md md:static md:mx-0 md:bg-transparent md:py-0 md:backdrop-blur-none">
+        <div className="sticky top-[calc(5.75rem+env(safe-area-inset-top))] z-20 -mx-1 mt-5 bg-soft/95 py-2 backdrop-blur-md md:static md:mx-0 md:bg-transparent md:py-0 md:backdrop-blur-none">
           <div className="no-scrollbar flex gap-2 overflow-x-auto px-1 pb-1 md:flex-wrap md:overflow-visible md:px-0">
             <button
               type="button"
@@ -98,11 +98,24 @@ export function Collection({
           </div>
         </div>
 
-        <p className="mt-3 text-xs text-muted md:mt-5">
-          {filtered.length} {filtered.length === 1 ? "product" : "products"}
-          {catTitle ? ` · ${catTitle}` : ""}
-          {q ? ` · “${localQ.trim()}”` : ""}
-        </p>
+        <div className="mt-3 flex items-center justify-between gap-3 md:mt-5">
+          <p className="text-xs text-muted">
+            {filtered.length} {filtered.length === 1 ? "product" : "products"}
+            {q ? ` · “${localQ.trim()}”` : ""}
+          </p>
+          <label className="flex items-center gap-2 text-xs text-muted">
+            <span className="sr-only">Sort</span>
+            <select
+              value={sort}
+              onChange={(e) => setSort(e.target.value)}
+              className="rounded-full border border-line bg-white px-3 py-1.5 text-xs text-ink"
+            >
+              <option value="listed">Listed order</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+            </select>
+          </label>
+        </div>
 
         <div className="mt-3 grid grid-cols-2 gap-2.5 sm:gap-5 lg:grid-cols-4">
           {filtered.map((product) => {

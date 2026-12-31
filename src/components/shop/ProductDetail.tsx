@@ -55,7 +55,7 @@ export function ProductDetail({
   const wa = buildProductWhatsApp(product, qty, url || `/product/${product.id}`);
 
   return (
-    <div className="mx-auto max-w-[1000px] px-4 py-8">
+    <div className="mx-auto max-w-[1000px] px-4 py-8 pb-36 md:pb-8">
       <p className="text-xs text-muted">
         <Link href="/#shop" className="underline">
           Shop
@@ -81,6 +81,11 @@ export function ProductDetail({
           <p className="mt-4 text-2xl font-semibold text-navy">{formatPrice(product)}</p>
           <p className="mt-2 text-sm text-muted">{product.availability}</p>
           <p className="mt-4 text-sm leading-relaxed text-muted">{product.description}</p>
+          <ul className="mt-4 space-y-1.5 text-[13px] text-muted">
+            <li>Listed price — live batch confirmed on WhatsApp before payment.</li>
+            <li>Oxygen-packed dispatch from Chembuchira, Thrissur.</li>
+            <li>Sold per {product.unit}.</li>
+          </ul>
           <div className="mt-6 flex items-center gap-3">
             <div className="flex items-center rounded-full border border-line px-1">
               <button type="button" className="grid size-10 place-items-center" onClick={() => setQty((n) => Math.max(1, n - 1))} aria-label="Decrease">
@@ -115,6 +120,20 @@ export function ProductDetail({
           </button>
         </div>
       </div>
+      <div className="fixed inset-x-0 z-[60] border-t border-line bg-page/95 px-3 py-2 backdrop-blur-md md:hidden bottom-[calc(3.25rem+env(safe-area-inset-bottom))]">
+        <div className="flex items-center gap-3">
+          <p className="min-w-0 flex-1 text-sm font-semibold text-navy">{formatPrice(product)}</p>
+          <button
+            type="button"
+            onClick={() => cart.setQty(product, qty)}
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-navy px-5 text-sm font-semibold text-white"
+          >
+            <IconBag className="size-4" />
+            {inBag > 0 ? "Update bag" : "Add"}
+          </button>
+        </div>
+      </div>
+
       {related.length > 0 ? (
         <div className="mt-12">
           <h2 className="font-display text-xl font-extrabold">More in {product.category}</h2>

@@ -9,7 +9,6 @@ import { IconBag, IconClose, IconMenu, IconSearch } from "./ui";
 const LINKS = [
   { label: "Home", href: "/#top" },
   { label: "Shop", href: "/#shop" },
-  { label: "How", href: "/#how" },
   { label: "Reviews", href: "/#reviews" },
   { label: "FAQ", href: "/#faq" },
   { label: "Contact", href: "/#contact" },
