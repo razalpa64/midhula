@@ -11,7 +11,7 @@ const LINKS = [
   { label: "Shop", href: "/#shop" },
   { label: "About", href: "/about" },
   { label: "Wishlist", href: "/shop/wishlist" },
-  { label: "Reviews", href: "/#reviews" },
+  { label: "Reviews", href: "/reviews" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
 ];
