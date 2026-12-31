@@ -35,8 +35,8 @@ export function Hero({ onShop }: { onShop?: () => void }) {
       >
         <img
           src="/images/generated/hero-wander.jpg"
-          alt="Shade-netted ornamental fish ponds on a green Kerala hillside above a reservoir, with a farm cottage and coconut palms"
-          className="aspect-[3/4] w-full object-cover object-[center_40%] md:aspect-[16/8.6] md:object-center"
+          alt="Golden-hour shade-netted breeding pond in Thrissur, Kerala, with farm-bred guppies and platies near the surface and coconut palms beyond"
+          className="aspect-[3/4] w-full object-cover object-[center_55%] md:aspect-[16/8.6] md:object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-navy/40 via-navy/35 to-navy/70" />
 
