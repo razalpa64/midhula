@@ -15,6 +15,7 @@ import { EnquiryDrawer } from "./EnquiryDrawer";
 import { Footer } from "./Footer";
 import { Guides } from "./Guides";
 import { Hero } from "./Hero";
+import { Marquee, PhotoStrip } from "./Marquee";
 import { Navbar } from "./Navbar";
 import { Process } from "./Process";
 import { QuickView } from "./QuickView";
@@ -144,7 +145,9 @@ function SiteInner() {
 
       <main id="main-content" className={totalCount > 0 ? "pb-24" : undefined}>
         <Hero onShop={() => goShop("All")} />
+        <Marquee />
         <WhyMidhula />
+        <PhotoStrip />
         <Collection
           quantities={quantities}
           activeCategory={activeCategory}
@@ -159,6 +162,7 @@ function SiteInner() {
         <Process />
         <Guides />
         <Story />
+        <Marquee inverse />
       </main>
 
       <Footer />
