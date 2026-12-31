@@ -1,89 +1,39 @@
 "use client";
 
-import { Reveal, SectionHeader } from "./ui";
-
 const STEPS = [
   {
-    index: "01",
-    title: "Browse & shortlist",
-    description:
-      "Explore the collection and save your favourites to the enquiry list — mix varieties, feeds and cultures freely.",
+    n: "01",
+    title: "Pick your variety",
+    body: "Browse the collection and add guppies, cichlids, bettas or feeds to your bag.",
   },
   {
-    index: "02",
-    title: "WhatsApp the farm",
-    description:
-      "Send your list to +91 81291 20437 with your city or PIN code. You chat with the farm, not a marketplace bot.",
+    n: "02",
+    title: "Confirm on WhatsApp",
+    body: "We share live batch photos, price and the next dispatch day before you pay.",
   },
   {
-    index: "03",
-    title: "Confirm stock & price",
-    description:
-      "We share real batch photos, current availability, pricing and the upcoming dispatch day before you commit.",
-  },
-  {
-    index: "04",
-    title: "Oxygen-pack on dispatch day",
-    description:
-      "Each fish is bagged in oxygen, cushioned in an insulated box, and photographed for you before it leaves Nooluvally.",
-  },
-  {
-    index: "05",
-    title: "All-India courier transit",
-    description:
-      "Your box rides priority courier across Kerala and India, with tracking shared the moment it ships.",
-  },
-  {
-    index: "06",
-    title: "Acclimate & enjoy",
-    description:
-      "Float the bag, drip-acclimate slowly, and watch your new fish colour up — we stay on WhatsApp if you need us.",
+    n: "03",
+    title: "Oxygen-pack & enjoy",
+    body: "Your box leaves Chembuchira with tracking. Float, drip-acclimate, watch them colour up.",
   },
 ];
 
 export function Process() {
   return (
-    <section id="process" className="relative px-5 py-28 md:px-10 md:py-36">
-      <div className="mx-auto max-w-[1440px]">
-        <SectionHeader
-          index="02"
-          label="How it works"
-          title={
-            <>
-              Ponds to <span className="text-outline">your tank.</span>
-            </>
-          }
-          description="Six unhurried steps between our ponds and your living room — most of them happen over a friendly WhatsApp chat."
-          align="center"
-        />
-
-        <div className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
-          {STEPS.map((step, i) => (
-            <div
-              key={step.index}
-              className="group relative bg-pond p-8 transition-colors duration-500 hover:bg-moss md:p-10"
-            >
-              <Reveal delay={i * 0.05}>
-                <div className="flex items-center justify-between">
-                  <span className="font-display text-4xl font-black tracking-tight text-outline transition-all duration-500 group-hover:text-lime group-hover:[-webkit-text-stroke-width:0]">
-                    {step.index}
-                  </span>
-                  <span className="h-1.5 w-1.5 rounded-full bg-lime/40 transition-all duration-500 group-hover:scale-150 group-hover:bg-lime" />
-                </div>
-                <h3 className="mt-8 font-display text-xl font-extrabold uppercase tracking-tight md:text-2xl">
-                  {step.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-fog">{step.description}</p>
-              </Reveal>
+    <section id="process" className="mx-auto max-w-[1180px] px-5 py-16 md:px-8">
+      <h2 className="text-center font-display text-2xl font-extrabold tracking-tight md:text-3xl">
+        Booking made as easy as 1-2-3.
+      </h2>
+      <div className="mt-10 grid gap-8 md:grid-cols-3">
+        {STEPS.map((s) => (
+          <div key={s.n} className="text-center md:text-left">
+            <div className="mx-auto mb-4 grid size-12 place-items-center rounded-2xl border border-line font-display text-lg font-bold text-muted md:mx-0">
+              {s.n}
             </div>
-          ))}
-        </div>
-
-        <Reveal delay={0.2}>
-          <p className="mt-8 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-fog">
-            * Dispatch days & minimum order are confirmed per batch on WhatsApp
-          </p>
-        </Reveal>
+            <h3 className="font-display text-lg font-bold">{s.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{s.body}</p>
+          </div>
+        ))}
       </div>
     </section>
   );

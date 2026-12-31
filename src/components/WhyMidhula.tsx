@@ -1,136 +1,88 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
-import { IconPlus, Reveal, SectionHeader } from "./ui";
+import { BRAND_INFO } from "@/data/farmData";
 
-interface Block {
-  index: string;
-  title: string;
-  bullets: string[];
-  image: string;
-  alt: string;
-  chip: string;
-}
-
-const BLOCKS: Block[] = [
+const FEATURES = [
   {
-    index: "001",
-    title: "Farm-bred, never wild-caught",
-    bullets: [
-      "Raised in our own shade-netted ponds in Nooluvally, Thrissur",
-      "Fully acclimatised to Indian water and weather",
-      "Quarantined batches — no mystery origins, no middlemen",
-      "Hardier, longer-lived stock than imported fish",
-    ],
-    image: "/images/generated/hero-studio-farm.jpg",
-    alt: "Shade-netted ornamental fish breeding ponds at Midhula Farm Hut at dawn",
-    chip: "Nooluvally, Thrissur",
+    title: "Farm-bred stock",
+    body: "Raised in our own Nooluvally ponds — acclimatised to Indian water, not wild-caught or trader-passed.",
+    icon: (
+      <svg viewBox="0 0 32 32" className="size-7" fill="none" stroke="currentColor" strokeWidth="1.6">
+        <path d="M6 22V10l10-6 10 6v12l-10 6-10-6Z" />
+        <path d="M16 16v12M6 10l10 6 10-6" />
+      </svg>
+    ),
   },
   {
-    index: "002",
-    title: "Live-feed cultures, grown on site",
-    bullets: [
-      "Live Moina cultured with our papaya-leaf method",
-      "Peqon Artemia hatching for vivid colour and growth",
-      "Fry raised on live food from day one",
-      "Starter cultures shipped with simple instructions",
-    ],
-    image: "/images/previews/live-food.jpg",
-    alt: "Live Moina culture jars and papaya leaves used for natural fish feed",
-    chip: "Guppy fry fuel",
+    title: "One WhatsApp checkout",
+    body: "Add varieties to your bag, send the list, and confirm live price and dispatch before you pay.",
+    icon: (
+      <svg viewBox="0 0 32 32" className="size-7" fill="none" stroke="currentColor" strokeWidth="1.6">
+        <rect x="6" y="8" width="20" height="16" rx="3" />
+        <path d="M10 14h8M10 18h5" />
+      </svg>
+    ),
   },
   {
-    index: "003",
-    title: "All-India oxygen dispatch",
-    bullets: [
-      "Oxygen-sealed bags cushioned in insulated boxes",
-      "Courier across Kerala and all of India",
-      "Real batch photos and prices before you pay",
-      "Direct WhatsApp support from the farm itself",
-    ],
-    image: "/images/previews/oxygen-packing.jpg",
-    alt: "Oxygen-sealed live ornamental fish transport bags inside an insulated dispatch box",
-    chip: "Kerala → All India",
+    title: "All-India oxygen pack",
+    body: "Live fish leave Chembuchira in oxygen-sealed bags. Dispatch day and DOA terms are confirmed on chat.",
+    icon: (
+      <svg viewBox="0 0 32 32" className="size-7" fill="none" stroke="currentColor" strokeWidth="1.6">
+        <path d="M8 22a6 6 0 1 1 0-12h11a7 7 0 1 1 1 14H8Z" />
+      </svg>
+    ),
   },
 ];
 
-function Row({ block, reverse }: { block: Block; reverse: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], ["-9%", "9%"]);
-
-  return (
-    <div
-      ref={ref}
-      className="grid items-center gap-10 border-t border-line py-16 md:py-20 lg:grid-cols-12 lg:gap-14"
-    >
-      <div className={`lg:col-span-6 ${reverse ? "lg:order-2" : ""}`}>
-        <Reveal>
-          <div className="font-display text-6xl font-black leading-none text-outline md:text-7xl">
-            {block.index}
-          </div>
-          <h3 className="mt-6 font-display text-3xl font-extrabold uppercase leading-[1.02] tracking-tight md:text-5xl">
-            {block.title}
-          </h3>
-        </Reveal>
-        <ul className="mt-8 space-y-4">
-          {block.bullets.map((bullet, i) => (
-            <Reveal key={bullet} delay={0.06 * i} y={18}>
-              <li className="flex items-start gap-3 text-sm leading-relaxed text-fog md:text-base">
-                <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-lime/15 text-lime">
-                  <IconPlus className="size-3" />
-                </span>
-                {bullet}
-              </li>
-            </Reveal>
-          ))}
-        </ul>
-      </div>
-
-      <div className={`lg:col-span-6 ${reverse ? "lg:order-1" : ""}`}>
-        <Reveal>
-          <div className="group relative aspect-[4/3] overflow-hidden rounded-3xl border border-line bg-moss">
-            <motion.img
-              src={block.image}
-              alt={block.alt}
-              loading="lazy"
-              style={{ y }}
-              className="absolute -top-[10%] left-0 h-[120%] w-full object-cover transition-transform duration-700 ease-shape group-hover:scale-[1.04]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-abyss/60 via-transparent to-transparent" />
-            <div className="absolute bottom-4 left-4 rounded-full border border-cream/20 bg-abyss/60 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-cream backdrop-blur">
-              {block.chip}
-            </div>
-          </div>
-        </Reveal>
-      </div>
-    </div>
-  );
-}
-
 export function WhyMidhula() {
   return (
-    <section className="relative px-5 py-28 md:px-10 md:py-36">
-      <div className="mx-auto max-w-[1440px]">
-        <SectionHeader
-          index="04"
-          label="Why Midhula"
-          title={
-            <>
-              Bred at home.
-              <br />
-              Shipped <span className="font-serif italic font-normal normal-case tracking-normal text-lime">with care.</span>
-            </>
-          }
-          description="Three reasons a Midhula fish settles into your tank faster, colours up quicker, and outlives anything pulled from a river or passed through five traders."
-        />
-        <div className="mt-16">
-          {BLOCKS.map((block, i) => (
-            <Row key={block.index} block={block} reverse={i % 2 === 1} />
+    <section id="why" className="mx-auto max-w-[1180px] px-5 py-16 md:px-8 md:py-20">
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-6">
+          <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink md:text-[2.1rem] md:leading-tight">
+            Why thousands of aquarists choose Midhula Farm Hut
+          </h2>
+          <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-muted">
+            From planted community tanks to Polar Blue show pieces, we make
+            buying live ornamental fish easier — honest batches, Malayalam
+            guides, and round-the-clock WhatsApp from the farm itself.
+          </p>
+          <div className="mt-6 flex gap-4 text-muted">
+            <a href={BRAND_INFO.social.instagram.url} target="_blank" rel="noreferrer" aria-label="Instagram" className="hover:text-ink">
+              <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>
+            </a>
+            <a href={BRAND_INFO.social.youtube.url} target="_blank" rel="noreferrer" aria-label="YouTube" className="hover:text-ink">
+              <svg viewBox="0 0 24 24" className="size-5" fill="currentColor"><path d="M23 12.2s0-3.2-.4-4.6c-.2-.9-.9-1.6-1.8-1.8C19.2 5.4 12 5.4 12 5.4s-7.2 0-8.8.4c-.9.2-1.6.9-1.8 1.8C1 9 1 12.2 1 12.2s0 3.2.4 4.6c.2.9.9 1.6 1.8 1.8 1.6.4 8.8.4 8.8.4s7.2 0 8.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.4.4-4.6.4-4.6zM9.8 15.5v-6.6l6.2 3.3-6.2 3.3z"/></svg>
+            </a>
+            <a href={BRAND_INFO.social.facebook.url} target="_blank" rel="noreferrer" aria-label="Facebook" className="hover:text-ink">
+              <svg viewBox="0 0 24 24" className="size-5" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13v-2c0-.6.4-1 1-1z"/></svg>
+            </a>
+          </div>
+          <div className="mt-10 grid grid-cols-3 gap-4 text-center">
+            {[
+              { n: "91.6K", l: "YouTube family" },
+              { n: "729", l: "Malayalam guides" },
+              { n: "9", l: "Signature varieties" },
+            ].map((s) => (
+              <div key={s.l}>
+                <div className="font-display text-2xl font-extrabold md:text-3xl">{s.n}</div>
+                <div className="mt-1 text-xs text-muted">{s.l}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-4 lg:col-span-6">
+          {FEATURES.map((f) => (
+            <div key={f.title} className="flex gap-4 rounded-3xl bg-card p-5 md:p-6">
+              <div className="grid size-14 shrink-0 place-items-center rounded-2xl bg-white text-navy shadow-sm">
+                {f.icon}
+              </div>
+              <div>
+                <h3 className="font-display text-lg font-bold">{f.title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted">{f.body}</p>
+              </div>
+            </div>
           ))}
         </div>
       </div>
