@@ -29,7 +29,7 @@ export function HowItWorks() {
         <div className="mt-4 grid grid-cols-3 gap-2 md:mt-8 md:gap-8">
           {STEPS.map((s) => (
             <div key={s.n} className="rounded-2xl bg-white p-2.5 text-center md:bg-transparent md:p-0 md:text-left">
-              <p className="font-display text-xs font-bold text-navy md:text-lg">{s.n}</p>
+              <p className="mx-auto grid w-fit place-items-center rounded-full bg-pistachio px-2 font-display text-xs font-bold text-ink md:mx-0 md:px-2.5 md:text-lg">{s.n}</p>
               <h3 className="mt-1 font-display text-[11px] font-bold leading-snug md:mt-2 md:text-lg">{s.title}</h3>
               <p className="mt-1 hidden text-sm leading-relaxed text-muted md:block">{s.body}</p>
             </div>

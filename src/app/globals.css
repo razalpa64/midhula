@@ -6,24 +6,26 @@
   --font-serif: "Instrument Serif", "Noto Sans Malayalam", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-canvas: #dce6ea;
+  /* Palette: Pistachio #B9C255 · Frost #E6F1FA · Iced Denim #5798D7 (+ deeper denim for text/buttons) */
+  --color-canvas: #d7e8f6;
   --color-page: #ffffff;
-  --color-ink: #1b2430;
-  --color-muted: #5c6774;
-  --color-navy: #1e2a3a;
-  --color-soft: #eef2f6;
-  --color-card: #e7edf2;
-  --color-line: #d5dee6;
-  --color-lime: #1e2a3a;
-  --color-abyss: #1e2a3a;
+  --color-ink: #15314f;
+  --color-muted: #4d6780;
+  --color-navy: #2c6aa3;
+  --color-soft: #e6f1fa;
+  --color-card: #dcebf8;
+  --color-line: #c4dbef;
+  --color-lime: #5798d7;
+  --color-abyss: #1d4468;
   --color-pond: #ffffff;
-  --color-moss: #eef2f6;
-  --color-fern: #dce6ea;
-  --color-cream: #1b2430;
-  --color-fog: #5c6774;
-  --color-lagoon: #2a9d8f;
-  --color-lime-deep: #15202c;
-  --color-paper: #eef2f6;
+  --color-moss: #e6f1fa;
+  --color-fern: #d7e8f6;
+  --color-cream: #15314f;
+  --color-fog: #4d6780;
+  --color-lagoon: #5798d7;
+  --color-lime-deep: #15314f;
+  --color-paper: #e6f1fa;
+  --color-pistachio: #b9c255;
 
   --animate-marquee: marquee 36s linear infinite;
   --animate-marquee-fast: marquee 22s linear infinite;

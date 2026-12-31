@@ -205,7 +205,7 @@ export function SectionHeader({
             centered ? "justify-center" : ""
           }`}
         >
-          <span className="text-lime">{index}</span>
+          <span className="text-navy">{index}</span>
           <span className="h-px w-10 bg-lime/50" />
           <span className="text-fog">{label}</span>
         </div>

@@ -118,7 +118,7 @@ export function Collection({
           >
             Filter &amp; sort
             {filterCount > 0 ? (
-              <span className="grid size-4 place-items-center rounded-full bg-white text-[10px] text-navy">
+              <span className="grid size-4 place-items-center rounded-full bg-pistachio text-[10px] font-bold text-ink">
                 {filterCount}
               </span>
             ) : null}
