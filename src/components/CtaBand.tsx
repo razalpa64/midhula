@@ -24,7 +24,7 @@ export function CtaBand({ onBrowseFeeds }: { onBrowseFeeds?: () => void }) {
           </a>
         </div>
 
-        <a href="#collection" className="group relative min-h-[280px] overflow-hidden rounded-[28px]">
+        <a href="#collection" className="group relative min-h-[280px] overflow-hidden rounded-[28px] transition-transform duration-500 hover:-translate-y-1">
           <img
             src="/images/previews/oxygen-packing.jpg"
             alt="Oxygen-packed live fish dispatch"
@@ -39,7 +39,7 @@ export function CtaBand({ onBrowseFeeds }: { onBrowseFeeds?: () => void }) {
           </div>
         </a>
 
-        <a href="#story" className="group relative min-h-[280px] overflow-hidden rounded-[28px]">
+        <a href="#story" className="group relative min-h-[280px] overflow-hidden rounded-[28px] transition-transform duration-500 hover:-translate-y-1">
           <img
             src="/images/generated/hero-v2-farm.jpg"
             alt="Midhula Farm Hut breeding ponds at dawn"

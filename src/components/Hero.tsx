@@ -3,6 +3,7 @@
 import { motion, useMotionValue, useSpring } from "motion/react";
 import { BRAND_INFO } from "@/data/farmData";
 import { useSmoothScroll } from "./SmoothScroll";
+import { EASE, Magnetic } from "./ui";
 
 export function Hero({
   onShop,
@@ -61,27 +62,41 @@ export function Hero({
             </h1>
           </motion.div>
 
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-white drop-shadow-md md:text-base">
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.25, ease: EASE }}
+            className="mt-4 max-w-xl text-sm leading-relaxed text-white drop-shadow-md md:text-base"
+          >
             Farm-bred ornamental fish from Nooluvally, Thrissur — add to your bag,
             confirm live price on WhatsApp, oxygen-packed to your tank.
-          </p>
+          </motion.p>
 
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={() => onShop()}
-              className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-navy shadow-lg shadow-navy/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              Shop the collection
-            </button>
-            <button
-              type="button"
-              onClick={() => go("#why")}
-              className="rounded-full border border-white/90 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              Why Midhula
-            </button>
-          </div>
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4, ease: EASE }}
+            className="mt-7 flex flex-wrap items-center justify-center gap-3"
+          >
+            <Magnetic>
+              <button
+                type="button"
+                onClick={() => onShop()}
+                className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-navy shadow-lg shadow-navy/20 transition-transform duration-300 hover:scale-[1.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Shop the collection
+              </button>
+            </Magnetic>
+            <Magnetic>
+              <button
+                type="button"
+                onClick={() => go("#why")}
+                className="rounded-full border border-white/90 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-transform duration-300 hover:scale-[1.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Why Midhula
+              </button>
+            </Magnetic>
+          </motion.div>
         </div>
       </div>
       <p className="sr-only">{BRAND_INFO.name}. {BRAND_INFO.tagline}</p>

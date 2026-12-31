@@ -1,6 +1,7 @@
 "use client";
 
 import { BRAND_INFO } from "@/data/farmData";
+import { Reveal } from "./ui";
 
 const FEATURES = [
   {
@@ -39,6 +40,7 @@ export function WhyMidhula() {
     <section id="why" className="mx-auto max-w-[1180px] px-5 py-16 md:px-8 md:py-20">
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-6">
+          <Reveal>
           <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink md:text-[2.1rem] md:leading-tight">
             Why aquarists choose Midhula Farm Hut
           </h2>
@@ -70,11 +72,12 @@ export function WhyMidhula() {
               </div>
             ))}
           </div>
+          </Reveal>
         </div>
 
         <div className="flex flex-col gap-4 lg:col-span-6">
           {FEATURES.map((f) => (
-            <div key={f.title} className="flex gap-4 rounded-3xl bg-card p-5 md:p-6">
+            <div key={f.title} className="flex gap-4 rounded-3xl bg-card p-5 transition-transform duration-500 hover:-translate-y-1 md:p-6">
               <div className="grid size-14 shrink-0 place-items-center rounded-2xl bg-white text-navy shadow-sm">
                 {f.icon}
               </div>

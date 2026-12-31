@@ -26,13 +26,13 @@ export function Guides() {
             href={guide.url}
             target="_blank"
             rel="noreferrer"
-            className="group overflow-hidden rounded-3xl bg-white shadow-sm"
+            className="group overflow-hidden rounded-3xl bg-white shadow-sm transition-transform duration-500 hover:-translate-y-1.5"
           >
             <div className="relative aspect-video bg-soft">
               <img
                 src={`https://i.ytimg.com/vi/${guide.videoId}/hqdefault.jpg`}
                 alt={guide.originalTitle}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <span className="absolute inset-0 grid place-items-center">
                 <span className="grid size-12 place-items-center rounded-full bg-white text-navy shadow">

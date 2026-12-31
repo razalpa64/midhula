@@ -1,19 +1,85 @@
 "use client";
 
-import { MARQUEE_ITEMS } from "@/data/farmData";
-import { MarqueeRow } from "./ui";
+import type { ReactNode } from "react";
+
+const TICKER = [
+  "Farm-bred in Thrissur",
+  "Live price on WhatsApp",
+  "Oxygen-packed all India",
+  "Honest batches, no mystery origins",
+  "729 Malayalam guides",
+  "Good colour, grown at home",
+];
+
+const PHOTOS = [
+  { src: "/images/generated/hero-v2-guppies.jpg", alt: "Fancy guppies" },
+  { src: "/images/generated/hero-v2-betta.jpg", alt: "Halfmoon betta" },
+  { src: "/images/generated/hero-v2-zebra.jpg", alt: "Green zebra danios" },
+  { src: "/images/generated/hero-v2-cichlids.jpg", alt: "Blue cichlids" },
+  { src: "/images/generated/hero-v2-shrimp.jpg", alt: "Red shrimp" },
+  { src: "/images/generated/hero-v2-farm.jpg", alt: "Nooluvally farm" },
+  { src: "/images/generated/hero-wander.jpg", alt: "Kerala ponds" },
+  { src: "/images/previews/guppies.jpg", alt: "Guppy tank" },
+];
+
+function Loop({
+  children,
+  fast = false,
+}: {
+  children: ReactNode;
+  fast?: boolean;
+}) {
+  return (
+    <div className="marquee-hover overflow-hidden">
+      <div className={`flex w-max ${fast ? "animate-marquee-fast" : "animate-marquee"}`}>
+        {children}
+        <div aria-hidden="true" className="flex">
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function Marquee({ inverse = false }: { inverse?: boolean }) {
   return (
     <section
       aria-hidden="true"
-      className={`relative z-10 overflow-hidden border-y py-5 ${
-        inverse
-          ? "border-line bg-pond text-cream"
-          : "border-lime bg-lime text-abyss"
+      className={`overflow-hidden py-3 ${
+        inverse ? "bg-navy text-white" : "bg-soft text-navy"
       }`}
     >
-      <MarqueeRow items={MARQUEE_ITEMS} className="mask-fade-x" />
+      <Loop>
+        <div className="flex items-center gap-8 pr-8">
+          {TICKER.map((item) => (
+            <span key={item} className="flex items-center gap-8">
+              <span className="whitespace-nowrap font-display text-sm font-extrabold uppercase tracking-[0.12em] md:text-base">
+                {item}
+              </span>
+              <span className="text-lagoon">●</span>
+            </span>
+          ))}
+        </div>
+      </Loop>
+    </section>
+  );
+}
+
+export function PhotoStrip() {
+  return (
+    <section aria-hidden="true" className="overflow-hidden py-6">
+      <Loop fast>
+        <div className="flex gap-3 pr-3">
+          {PHOTOS.map((photo) => (
+            <img
+              key={photo.src}
+              src={photo.src}
+              alt=""
+              className="h-28 w-44 rounded-2xl object-cover md:h-36 md:w-56"
+            />
+          ))}
+        </div>
+      </Loop>
     </section>
   );
 }

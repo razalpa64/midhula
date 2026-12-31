@@ -104,7 +104,7 @@ export function Collection({
           {filtered.map((fish) => {
             const qty = quantities[fish.id] ?? 0;
             return (
-              <article key={fish.id} className="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm">
+              <article key={fish.id} className="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm transition-transform duration-500 ease-out hover:-translate-y-1.5 hover:shadow-lg">
                 <button
                   type="button"
                   onClick={() => onQuickView(fish)}
@@ -113,7 +113,12 @@ export function Collection({
                   <img
                     src={fish.imageSrc}
                     alt={fish.imageAlt}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="h-full w-full object-cover transition-all duration-700 group-hover:scale-105 group-hover:opacity-0"
+                  />
+                  <img
+                    src={fish.hoverImageSrc}
+                    alt=""
+                    className="absolute inset-0 h-full w-full scale-105 object-cover opacity-0 transition-all duration-700 group-hover:scale-100 group-hover:opacity-100"
                   />
                   <span className="absolute right-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-navy">
                     Price on WhatsApp
