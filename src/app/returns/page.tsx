@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
+
+export const metadata: Metadata = {
+  title: "Returns",
+  description:
+    "Returns and dead-on-arrival terms for live orders from Midhula Farm Hut.",
+  alternates: { canonical: "/returns" },
+};
 
 export default function ReturnsPage() {
   return (

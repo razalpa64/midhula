@@ -33,7 +33,7 @@ export function CtaBand({ onBrowseFeeds }: { onBrowseFeeds?: () => void }) {
           href="#shop"
           className="group relative min-h-[200px] w-[85%] shrink-0 snap-start overflow-hidden rounded-[22px] md:min-h-[280px] md:w-auto md:rounded-[28px] md:transition-transform md:duration-500 md:hover:-translate-y-1"
         >
-          <img
+          <img loading="lazy" decoding="async"
             src="/images/previews/oxygen-packing.jpg"
             alt="Oxygen-packed live fish dispatch"
             className="absolute inset-0 h-full w-full object-cover md:transition-transform md:duration-700 md:group-hover:scale-105"
@@ -49,7 +49,7 @@ export function CtaBand({ onBrowseFeeds }: { onBrowseFeeds?: () => void }) {
           href="#contact"
           className="group relative min-h-[200px] w-[85%] shrink-0 snap-start overflow-hidden rounded-[22px] md:min-h-[280px] md:w-auto md:rounded-[28px] md:transition-transform md:duration-500 md:hover:-translate-y-1"
         >
-          <img
+          <img loading="lazy" decoding="async"
             src="/images/generated/hero-v2-farm.jpg"
             alt="Midhula Farm Hut breeding ponds at dawn"
             className="absolute inset-0 h-full w-full object-cover md:transition-transform md:duration-700 md:group-hover:scale-105"

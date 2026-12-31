@@ -10,7 +10,7 @@ export function Footer() {
           <div className="grid gap-8 md:grid-cols-4 md:gap-10">
             <div className="md:col-span-2">
               <div className="flex items-center gap-2">
-                <img
+                <img loading="lazy" decoding="async"
                   src="/images/brand/logo-transparent.png"
                   alt=""
                   className="size-9 rounded-full object-cover ring-1 ring-white/25"

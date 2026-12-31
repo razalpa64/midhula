@@ -8,7 +8,7 @@ export function AboutStory() {
     <section id="about" className="px-3 py-8 md:px-8 md:py-16">
       <div className="mx-auto grid max-w-[1180px] items-center gap-8 md:grid-cols-2 md:gap-12">
         <div className="overflow-hidden rounded-[22px] md:rounded-[28px]">
-          <img
+          <img loading="lazy" decoding="async"
             src="/images/previews/farm-sanctuary.jpg"
             alt="Shade-netted ornamental fish ponds under coconut palms at Midhula Farm Hut, Nooluvally, Thrissur"
             className="aspect-[4/3] w-full object-cover"

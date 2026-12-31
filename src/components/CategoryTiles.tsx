@@ -42,7 +42,7 @@ export function CategoryTiles({
                   on ? "ring-2 ring-navy" : "ring-1 ring-line"
                 }`}
               >
-                <img src={cat.image} alt="" className="aspect-square w-full object-cover" />
+                <img loading="lazy" decoding="async" src={cat.image} alt="" className="aspect-square w-full object-cover" />
                 <span className="block truncate bg-white px-2 py-1.5 text-[10px] font-semibold uppercase tracking-wide text-navy md:py-2 md:text-[11px]">
                   {cat.title}
                 </span>

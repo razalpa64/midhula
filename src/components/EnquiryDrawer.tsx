@@ -187,7 +187,7 @@ export function EnquiryDrawer({
                         transition={{ duration: 0.35, ease: EASE }}
                         className="flex gap-4 px-6 py-5"
                       >
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={fish.imageSrc}
                           alt={fish.imageAlt}
                           className="size-16 shrink-0 rounded-2xl border border-line object-cover"

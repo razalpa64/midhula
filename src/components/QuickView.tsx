@@ -86,7 +86,7 @@ export function QuickView({
 
               <div className="relative h-44 shrink-0 bg-moss sm:h-52 md:h-auto md:w-1/2 md:min-h-[520px]">
                 {product.images[0] ? (
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={product.images[0]}
                     alt={product.name}
                     className="absolute inset-0 h-full w-full object-cover"
