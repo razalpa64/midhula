@@ -6,24 +6,25 @@
   --font-serif: "Instrument Serif", "Noto Sans Malayalam", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-canvas: #dce6ea;
+  /* Lagoon Teal palette: deep teal #1D5C5A for buttons and headings, lagoon #2A9D8F for bars, mint panels */
+  --color-canvas: #d9ebe7;
   --color-page: #ffffff;
-  --color-ink: #1b2430;
-  --color-muted: #5c6774;
-  --color-navy: #1e2a3a;
-  --color-soft: #eef2f6;
-  --color-card: #e7edf2;
-  --color-line: #d5dee6;
-  --color-lime: #1e2a3a;
-  --color-abyss: #1e2a3a;
+  --color-ink: #14303a;
+  --color-muted: #4b6366;
+  --color-navy: #1d5c5a;
+  --color-soft: #e6f3f0;
+  --color-card: #dbeeea;
+  --color-line: #c5e0da;
+  --color-lime: #2a9d8f;
+  --color-abyss: #173f45;
   --color-pond: #ffffff;
-  --color-moss: #eef2f6;
-  --color-fern: #dce6ea;
-  --color-cream: #1b2430;
-  --color-fog: #5c6774;
+  --color-moss: #e6f3f0;
+  --color-fern: #d9ebe7;
+  --color-cream: #14303a;
+  --color-fog: #4b6366;
   --color-lagoon: #2a9d8f;
-  --color-lime-deep: #15202c;
-  --color-paper: #eef2f6;
+  --color-lime-deep: #14303a;
+  --color-paper: #e6f3f0;
 
   --animate-marquee: marquee 36s linear infinite;
   --animate-marquee-fast: marquee 22s linear infinite;
