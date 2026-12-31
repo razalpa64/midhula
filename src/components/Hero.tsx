@@ -23,31 +23,32 @@ export function Hero({ onShop }: { onShop?: () => void }) {
 
   return (
     <section id="top">
-      {/* Mobile — farm photo hero, then the strip */}
+      {/* Mobile — full-bleed viewport, not a rounded card */}
       <div className="md:hidden">
-        <div className="px-3 pt-2">
-          <div className="relative overflow-hidden rounded-[22px]">
-            <img
-              src="/images/generated/hero-wander.jpg"
-              alt="Shade-netted ornamental fish ponds on a green Kerala hillside"
-              className="aspect-[4/5] w-full object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-navy/15" />
-            <div className="absolute inset-x-0 bottom-0 px-5 pb-6 text-center text-white">
-              <h1 className="font-display text-[2.15rem] font-extrabold uppercase leading-none tracking-[-0.04em]">
-                Midhula
-              </h1>
-              <p className="mt-2 text-[13px] leading-snug text-white/90">
-                Farm-bred ornamental fish · Thrissur
-              </p>
-              <button
-                type="button"
-                onClick={() => (onShop ? onShop() : go("#shop"))}
-                className="mt-4 inline-flex min-h-11 items-center rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-navy"
-              >
-                Shop
-              </button>
-            </div>
+        <div className="relative h-[calc(100svh-4rem-env(safe-area-inset-top))] min-h-[28rem] w-full overflow-hidden">
+          <img
+            src="/images/generated/hero-wander.jpg"
+            alt="Shade-netted ornamental fish ponds on a green Kerala hillside"
+            className="absolute inset-0 size-full object-cover object-[center_35%]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/35 to-navy/10" />
+          <div className="absolute inset-x-0 bottom-0 px-5 pb-5 text-white">
+            <h1 className="font-display text-[2.6rem] font-extrabold uppercase leading-[0.86] tracking-[-0.05em]">
+              Midhula
+              <span className="ml-2 align-top text-[0.65rem] font-semibold tracking-[0.28em] text-white/80">
+                FARM
+              </span>
+            </h1>
+            <p className="mt-1.5 text-[13px] leading-snug text-white/90">
+              Farm-bred ornamental fish · Thrissur
+            </p>
+            <button
+              type="button"
+              onClick={() => (onShop ? onShop() : go("#shop"))}
+              className="mt-3 inline-flex min-h-11 items-center rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-navy"
+            >
+              Shop
+            </button>
           </div>
         </div>
         <PhotoStrip />

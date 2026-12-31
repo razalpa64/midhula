@@ -66,7 +66,7 @@ export function Marquee({ inverse = false }: { inverse?: boolean }) {
 
 export function PhotoStrip() {
   return (
-    <section aria-hidden="true" className="overflow-hidden bg-page py-5 md:py-8">
+    <section aria-hidden="true" className="overflow-hidden bg-page py-3 md:py-8">
       <Loop fast>
         <div className="flex gap-3 pr-3 md:gap-4 md:pr-4">
           {PHOTOS.map((photo) => (
