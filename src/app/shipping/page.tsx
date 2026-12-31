@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
+
+export const metadata: Metadata = {
+  title: "Dispatch",
+  description:
+    "How Midhula Farm Hut dispatches live ornamental fish and live feeds across India.",
+  alternates: { canonical: "/shipping" },
+};
 
 export default function ShippingPage() {
   return (

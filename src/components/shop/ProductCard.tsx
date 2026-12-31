@@ -20,7 +20,7 @@ export function ProductCard({ product }: { product: CatalogueProduct }) {
     <article className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white">
       <Link href={`/product/${product.id}`} className="relative block aspect-square overflow-hidden bg-soft">
         {img ? (
-          <img src={img} alt={product.name} className="h-full w-full object-cover" />
+          <img loading="lazy" decoding="async" src={img} alt={product.name} className="h-full w-full object-cover" />
         ) : null}
         {product.imageKind !== "catalog-match" ? (
           <span className="absolute bottom-2 left-2 rounded bg-white/90 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-muted">

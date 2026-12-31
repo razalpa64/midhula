@@ -39,9 +39,11 @@ export function Hero({ onShop }: { onShop?: () => void }) {
           muted
           loop
           playsInline
+          preload="metadata"
           poster="/images/generated/hero-wander.jpg"
           aria-label="Farm video of Midhula Farm Hut ponds"
         >
+          <source src="/videos/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
           <source src="/videos/hero.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-gradient-to-b from-navy/40 via-navy/35 to-navy/70" />

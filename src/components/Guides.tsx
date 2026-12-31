@@ -46,7 +46,7 @@ export function Guides({ all = false }: { all?: boolean }) {
               className="group overflow-hidden rounded-2xl md:rounded-3xl"
             >
               <div className="relative aspect-video overflow-hidden bg-soft">
-                <img src={poster} alt="" className="h-full w-full object-cover" />
+                <img loading="lazy" decoding="async" src={poster} alt="" className="h-full w-full object-cover" />
                 <span className="absolute inset-0 grid place-items-center">
                   <span className="grid size-12 place-items-center rounded-full bg-white text-navy shadow">
                     <IconPlay className="size-5" />

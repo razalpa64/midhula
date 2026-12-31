@@ -1,5 +1,13 @@
+import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
 import { BRAND_INFO } from "@/data/farmData";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description:
+    "Contact Midhula Farm Hut in Thrissur, Kerala by WhatsApp, phone or email.",
+  alternates: { canonical: "/contact" },
+};
 
 export default function ContactPage() {
   return (

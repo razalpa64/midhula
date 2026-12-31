@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
+
+export const metadata: Metadata = {
+  title: "Terms",
+  description:
+    "Terms for using the Midhula Farm Hut website and sending enquiries on WhatsApp.",
+  alternates: { canonical: "/terms" },
+};
 
 export default function TermsPage() {
   return (
