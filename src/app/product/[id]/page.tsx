@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import { ProductDetail } from "@/components/shop/ProductDetail";
-import { ShopChrome } from "@/components/shop/ShopChrome";
-import { Footer } from "@/components/Footer";
+import { PublicShell } from "@/components/PublicShell";
 import { CATALOGUE_PRODUCTS, productById, relatedProducts } from "@/lib/catalogue";
 
 export function generateStaticParams() {
@@ -17,10 +16,10 @@ export default async function ProductPage({
   const product = productById(id);
   if (!product) notFound();
   return (
-    <div className="min-h-screen bg-page">
-      <ShopChrome />
-      <ProductDetail product={product} related={relatedProducts(product)} />
-      <Footer />
-    </div>
+    <PublicShell>
+      <main id="main-content">
+        <ProductDetail product={product} related={relatedProducts(product)} />
+      </main>
+    </PublicShell>
   );
 }

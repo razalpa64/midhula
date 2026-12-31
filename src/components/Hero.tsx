@@ -4,7 +4,6 @@ import { motion, useMotionValue, useSpring } from "motion/react";
 import { BRAND_INFO } from "@/data/farmData";
 import { useSmoothScroll } from "./SmoothScroll";
 import { EASE, Magnetic } from "./ui";
-import { PhotoStrip } from "./Marquee";
 
 export function Hero({ onShop }: { onShop?: () => void }) {
   const lenis = useSmoothScroll();
@@ -51,7 +50,6 @@ export function Hero({ onShop }: { onShop?: () => void }) {
             </button>
           </div>
         </div>
-        <PhotoStrip />
       </div>
 
       {/* Desktop overlay hero */}
@@ -121,10 +119,10 @@ export function Hero({ onShop }: { onShop?: () => void }) {
               <Magnetic>
                 <button
                   type="button"
-                  onClick={() => go("#why")}
+                  onClick={() => go("#how")}
                   className="rounded-full border border-white/90 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-transform duration-300 hover:scale-[1.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
-                  Why Midhula
+                  How it works
                 </button>
               </Magnetic>
             </motion.div>

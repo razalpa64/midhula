@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { CatalogueProduct } from "@/lib/catalogue";
 import { buildProductWhatsApp, formatPrice } from "@/lib/catalogue";
+import { useCart } from "../CartProvider";
 import { ProductCard } from "./ProductCard";
-import { IconMinus, IconPlus, IconWhatsApp } from "../ui";
+import { IconBag, IconMinus, IconPlus, IconWhatsApp } from "../ui";
 
 const WISH_KEY = "mfh-catalogue-wishlist";
 
@@ -16,9 +17,17 @@ export function ProductDetail({
   product: CatalogueProduct;
   related: CatalogueProduct[];
 }) {
+  const cart = useCart();
   const [qty, setQty] = useState(1);
   const [saved, setSaved] = useState(false);
   const [url, setUrl] = useState("");
+  const inBag = cart.quantities[product.id] ?? 0;
+
+  useEffect(() => {
+    setQty(Math.max(1, cart.quantities[product.id] ?? 1));
+    // quantities read once per product
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [product.id]);
 
   useEffect(() => {
     setUrl(window.location.href);
@@ -82,16 +91,24 @@ export function ProductDetail({
                 <IconPlus className="size-3.5" />
               </button>
             </div>
-            <a
-              href={wa}
-              target="_blank"
-              rel="noreferrer"
+            <button
+              type="button"
+              onClick={() => cart.setQty(product, qty)}
               className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-navy text-sm font-semibold text-white"
             >
-              <IconWhatsApp className="size-4" />
-              Enquire on WhatsApp
-            </a>
+              <IconBag className="size-4" />
+              {inBag > 0 ? "Update bag" : "Add to bag"}
+            </button>
           </div>
+          <a
+            href={wa}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-full border border-line text-sm font-semibold"
+          >
+            <IconWhatsApp className="size-4" />
+            Enquire on WhatsApp
+          </a>
           <p className="mt-2 text-[11px] text-muted">Opening WhatsApp sends an enquiry. It does not confirm an order.</p>
           <button type="button" onClick={toggleWish} className="mt-4 text-sm font-semibold underline">
             {saved ? "Remove from wishlist" : "Save to wishlist"}
