@@ -42,6 +42,7 @@ export function Collection({
   const [visible, setVisible] = useState(PAGE);
   const [maxPrice, setMaxPrice] = useState(PRICE_CEIL);
   const [wished, setWished] = useState<string[]>([]);
+  const [sheetOpen, setSheetOpen] = useState(false);
 
   useEffect(() => {
     setWished(readIds(WISH_KEY));
@@ -68,6 +69,17 @@ export function Collection({
 
   const catTitle =
     CATALOGUE_CATEGORIES.find((c) => c.slug === activeCategory)?.title ?? null;
+  const filterCount =
+    (activeCategory ? 1 : 0) + (maxPrice < PRICE_CEIL ? 1 : 0) + (sort !== "listed" ? 1 : 0);
+
+  useEffect(() => {
+    if (!sheetOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSheetOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [sheetOpen]);
 
   const reset = () => {
     setLocalQ("");
@@ -93,7 +105,27 @@ export function Collection({
           </p>
         </div>
 
-        <div className="sticky top-[calc(3.75rem+env(safe-area-inset-top))] z-20 -mx-1 mt-4 bg-soft/95 py-2 backdrop-blur-md md:static md:mx-0 md:bg-transparent md:py-0 md:backdrop-blur-none">
+        <div className="sticky top-[calc(3.75rem+env(safe-area-inset-top))] z-20 -mx-1 mt-4 flex items-center justify-between gap-3 bg-soft/95 py-2 backdrop-blur-md md:hidden">
+          <p className="min-w-0 truncate text-xs text-muted">
+            <span className="font-semibold text-ink">{catTitle ?? "All varieties"}</span>
+            {` · ${filtered.length} ${filtered.length === 1 ? "product" : "products"}`}
+          </p>
+          <button
+            type="button"
+            onClick={() => setSheetOpen(true)}
+            aria-haspopup="dialog"
+            className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-navy px-4 text-xs font-semibold text-white"
+          >
+            Filter &amp; sort
+            {filterCount > 0 ? (
+              <span className="grid size-4 place-items-center rounded-full bg-white text-[10px] text-navy">
+                {filterCount}
+              </span>
+            ) : null}
+          </button>
+        </div>
+
+        <div className="hidden md:block md:mt-4">
           <div className="no-scrollbar flex gap-2 overflow-x-auto px-1 pb-1 md:flex-wrap md:overflow-visible md:px-0">
             <button
               type="button"
@@ -119,7 +151,7 @@ export function Collection({
           </div>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-3 hidden flex-wrap items-center justify-between gap-3 md:flex">
           <p className="text-xs text-muted">
             {filtered.length} {filtered.length === 1 ? "product" : "products"}
             {q ? ` · “${localQ.trim()}”` : ""}
@@ -204,7 +236,7 @@ export function Collection({
                 </button>
                 <div className="flex flex-1 flex-col gap-2 p-2.5 md:px-4 md:py-3">
                   <button type="button" onClick={() => onQuickView(product)} className="text-left">
-                    <p className="text-[10px] font-semibold uppercase tracking-wide text-muted">
+                    <p className="hidden text-[10px] font-semibold uppercase tracking-wide text-muted md:block">
                       {product.category}
                     </p>
                     <h3 className="mt-0.5 line-clamp-2 font-display text-[13px] font-bold leading-tight md:text-lg">
@@ -262,6 +294,92 @@ export function Collection({
             <p className="text-xs text-muted">
               Showing {shown.length} of {filtered.length}
             </p>
+          </div>
+        ) : null}
+
+        {sheetOpen ? (
+          <div className="fixed inset-0 z-[70] md:hidden" role="dialog" aria-modal="true" aria-label="Filter and sort">
+            <button
+              type="button"
+              onClick={() => setSheetOpen(false)}
+              className="absolute inset-0 bg-navy/40"
+              aria-label="Close filters"
+            />
+            <div className="absolute inset-x-0 bottom-0 max-h-[82vh] overflow-y-auto rounded-t-[26px] bg-page px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3 shadow-2xl">
+              <div className="mx-auto h-1 w-10 rounded-full bg-line" />
+              <div className="mt-4 flex items-center justify-between">
+                <h3 className="font-display text-lg font-extrabold tracking-tight">Filter &amp; sort</h3>
+                {filterCount > 0 ? (
+                  <button type="button" onClick={reset} className="text-sm font-semibold text-navy underline">
+                    Clear
+                  </button>
+                ) : null}
+              </div>
+
+              <div className="mt-5">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted">Variety</p>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onChangeCategory("")}
+                    className={`rounded-full px-3.5 py-2 text-[12px] font-semibold ${
+                      activeCategory === "" ? "bg-navy text-white" : "bg-soft text-muted"
+                    }`}
+                  >
+                    All
+                  </button>
+                  {CATALOGUE_CATEGORIES.map((cat) => (
+                    <button
+                      type="button"
+                      key={cat.slug}
+                      onClick={() => onChangeCategory(cat.slug)}
+                      className={`rounded-full px-3.5 py-2 text-[12px] font-semibold ${
+                        activeCategory === cat.slug ? "bg-navy text-white" : "bg-soft text-muted"
+                      }`}
+                    >
+                      {cat.title}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-6">
+                <label className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.22em] text-muted">
+                  Max listed price
+                  <span className="text-sm font-bold normal-case tracking-normal text-ink">₹{maxPrice}</span>
+                </label>
+                <input
+                  type="range"
+                  min={10}
+                  max={PRICE_CEIL}
+                  value={maxPrice}
+                  onChange={(e) => setMaxPrice(Number(e.target.value))}
+                  className="mt-3 w-full accent-navy"
+                />
+              </div>
+
+              <div className="mt-6">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted">Sort by</p>
+                <select
+                  value={sort}
+                  onChange={(e) => setSort(e.target.value)}
+                  className="mt-2.5 min-h-11 w-full rounded-2xl border border-line bg-white px-4 text-sm text-ink"
+                  aria-label="Sort"
+                >
+                  <option value="listed">Listed order</option>
+                  <option value="price-asc">Price: low to high</option>
+                  <option value="price-desc">Price: high to low</option>
+                </select>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setSheetOpen(false)}
+                className="mt-7 min-h-12 w-full rounded-full bg-navy text-sm font-semibold text-white"
+              >
+                Show {filtered.length} {filtered.length === 1 ? "product" : "products"}
+              </button>
+            </div>
           </div>
         ) : null}
 
