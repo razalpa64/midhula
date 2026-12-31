@@ -7,12 +7,7 @@ export function Footer() {
     <footer id="contact" className="bg-navy text-white">
       <div className="bg-navy text-white">
         <div className="mx-auto max-w-[1180px] px-4 py-10 md:px-8 md:py-14">
-          <blockquote className="hidden max-w-2xl font-serif text-[1.15rem] italic leading-snug text-white md:block md:text-2xl">
-            “{BRAND_INFO.storyQuote}”
-          </blockquote>
-          <p className="mt-4 hidden text-sm text-white/70 md:block">— The founder, Midhula Farm Hut</p>
-
-          <div className="grid gap-8 md:mt-10 md:grid-cols-4 md:gap-10">
+          <div className="grid gap-8 md:grid-cols-4 md:gap-10">
             <div className="md:col-span-2">
               <div className="flex items-center gap-2">
                 <img
