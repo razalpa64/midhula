@@ -141,12 +141,12 @@ export function EnquiryDrawer({
                   className="overflow-hidden border-b border-line bg-lime/10"
                 >
                   <div className="flex items-center justify-between gap-3 px-6 py-3">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-lime">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-navy">
                       Your list is saved — come back anytime
                     </p>
                     <button
                       onClick={onDismissToast}
-                      className="text-lime/70 transition-colors hover:text-lime"
+                      className="text-navy/70 transition-colors hover:text-navy"
                       aria-label="Dismiss"
                     >
                       <IconClose className="size-3.5" />
