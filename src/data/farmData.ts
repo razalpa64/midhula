@@ -761,6 +761,62 @@ export const COMMUNITY_HIGHLIGHTS: SocialPostItem[] = [
   },
 ];
 
+export const REVIEWS = [
+  {
+    quote: "High quality fishes, safe courier, affordable price.",
+    name: "Google reviewer",
+    meta: "Google · 4.7★",
+  },
+  {
+    quote: "Different varieties of guppies — healthy and very beautiful.",
+    name: "Fish keeper",
+    meta: "Customer review",
+  },
+  {
+    quote: "Fish and live plants received without damage due to quality packaging.",
+    name: "Customer from Hyderabad",
+    meta: "Courier delivery",
+  },
+  {
+    quote: "Quality and variety are really awesome. Packing and delivery very professional.",
+    name: "Verified buyer",
+    meta: "All-India dispatch",
+  },
+];
+
+export const REVIEW_STATS = {
+  google: "4.7★",
+  justdial: "4.6★",
+  justdialCount: "117 ratings",
+};
+
+export const FAQS = [
+  {
+    q: "How do I order?",
+    a: "Add varieties to your bag, set the quantity, then send the list on WhatsApp. We confirm live batch photos, price and the next dispatch day before you pay.",
+  },
+  {
+    q: "Why is there no price on the site?",
+    a: "Live ornamental fish prices move with batch size, size grade and season. We quote the current rate on WhatsApp with photos of the actual fish you will receive.",
+  },
+  {
+    q: "Do you deliver outside Kerala?",
+    a: "Yes. Fish leave Chembuchira in oxygen-sealed bags via courier across India. Dispatch day, tracking and DOA terms are confirmed on chat.",
+  },
+  {
+    q: "Can I visit the farm?",
+    a: "Midhula Farm Hut is in Nooluvally, Chembuchira, Thrissur. Message us on WhatsApp before you come so we can show you the current batches.",
+  },
+  {
+    q: "Do you sell live food as well?",
+    a: "Yes — Moina starter cultures, Artemia capsules and Spirulina flakes, the same feeds we use in our own fry rooms. Add them from the Live Food & Feeds filter.",
+  },
+  {
+    q: "What if a fish arrives unwell?",
+    a: "Tell us on WhatsApp with a photo as soon as the box arrives. DOA cover and next steps are agreed before dispatch so you are not guessing after delivery.",
+  },
+];
+
 export const MARQUEE_ITEMS = [
   "Fancy Guppies",
   "91.6K YouTube Subscribers",
