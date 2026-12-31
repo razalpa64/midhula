@@ -1,16 +1,15 @@
-// Torn divider between page sections. The navy band hangs from the section
-// above and its bottom edge tears into the section below (same idea as the
-// reference sketch, drawn in the site's navy). Decorative only.
+// Thin torn edge between page sections. A navy strip hangs from the section
+// above and its bottom edge softly tears into the section below. Decorative only.
 export function SectionEdge() {
   return (
-    <div aria-hidden="true" className="pointer-events-none relative h-3.5 w-full overflow-hidden text-navy md:h-6">
+    <div aria-hidden="true" className="pointer-events-none relative h-2 w-full overflow-hidden text-navy md:h-3">
       <svg
-        viewBox="0 0 1440 24"
+        viewBox="0 0 1440 12"
         preserveAspectRatio="none"
         className="absolute inset-x-0 top-0 h-full w-full"
         fill="currentColor"
       >
-        <path d="M0 0 H1440 V12 L1392 19 L1344 19 L1272 19 L1236 22 L1212 22 L1188 22 L1164 16 L1128 22 L1056 10 L1020 22 L972 22 L948 22 L912 19 L864 13 L792 10 L756 10 L696 22 L624 10 L552 13 L528 22 L504 19 L432 10 L396 10 L336 19 L312 10 L276 22 L252 22 L204 10 L132 10 L108 24 L48 13 L0 12 Z" />
+        <path d="M0 0 H1440 V10 Q1440 10 1395.0 9.5 T1350 9 Q1350 9 1275.0 10.5 T1200 12 Q1200 12 1095.0 10.5 T990 9 Q990 9 930.0 9.5 T870 10 Q870 10 780.0 11.0 T690 12 Q690 12 630.0 11.0 T570 10 Q570 10 465.0 10.0 T360 10 Q360 10 285.0 11.0 T210 12 Q210 12 105.0 12.0 T0 12 Z" />
       </svg>
     </div>
   );
