@@ -33,11 +33,17 @@ export function Hero({ onShop }: { onShop?: () => void }) {
           my.set(((e.clientY - r.top) / r.height - 0.5) * -5);
         }}
       >
-        <img
-          src="/images/generated/hero-wander.jpg"
-          alt="Golden-hour shade-netted breeding pond in Thrissur, Kerala, with farm-bred guppies and platies near the surface and coconut palms beyond"
-          className="aspect-[3/4] w-full object-cover object-[center_55%] md:aspect-[16/8.6] md:object-center"
-        />
+        <video
+          className="aspect-[3/4] h-full w-full object-cover object-center md:aspect-[16/8.6]"
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster="/images/generated/hero-wander.jpg"
+          aria-label="Farm video of Midhula Farm Hut ponds"
+        >
+          <source src="/videos/hero.mp4" type="video/mp4" />
+        </video>
         <div className="absolute inset-0 bg-gradient-to-b from-navy/40 via-navy/35 to-navy/70" />
 
         <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center text-white md:px-8">

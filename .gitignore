@@ -43,4 +43,5 @@ next-env.d.ts
 # local reference archives and starter kit folder
 *.zip
 /midhula/
+/google_drive/
 
