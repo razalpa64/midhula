@@ -14,6 +14,7 @@ import { HowItWorks } from "./HowItWorks";
 import { PublicShell } from "./PublicShell";
 import { QuickView } from "./QuickView";
 import { Reviews } from "./Reviews";
+import { SectionEdge } from "./SectionEdge";
 import { WhyMidhula } from "./WhyMidhula";
 import { useSmoothScroll } from "./SmoothScroll";
 
@@ -93,10 +94,13 @@ function HomeBody({
           onQuickView={setQuickView}
           onClearSearch={() => setSearchQuery("")}
         />
+        <SectionEdge />
         <HowItWorks />
         <WhyMidhula />
+        <SectionEdge />
         <AboutStory />
         <Guides />
+        <SectionEdge />
         <Reviews preview />
         <Faq preview />
         <div className="hidden md:block">
