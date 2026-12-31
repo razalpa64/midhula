@@ -144,26 +144,46 @@ function SiteInner() {
         }}
       />
 
-      <main id="main-content">
-        <Hero onShop={() => goShop("All")} />
-        <Marquee />
-        <WhyMidhula />
-        <PhotoStrip />
-        <Collection
-          quantities={quantities}
-          activeCategory={activeCategory}
-          searchQuery={searchQuery}
-          onChangeCategory={setActiveCategory}
-          onAddToBag={(fish) => handleAddToBag(fish, 1)}
-          onUpdateQty={handleUpdateQty}
-          onQuickView={setQuickViewFish}
-          onClearSearch={() => setSearchQuery("")}
-        />
-        <CtaBand onBrowseFeeds={() => goShop("Live Food & Feeds")} />
-        <Process />
-        <Guides />
-        <Story />
-        <Marquee inverse />
+      <main id="main-content" className="flex flex-col">
+        <div className="order-1">
+          <Hero onShop={() => goShop("All")} />
+        </div>
+        <div className="order-2 hidden md:block">
+          <Marquee />
+        </div>
+        <div className="order-3">
+          <WhyMidhula />
+        </div>
+        <div className="order-4 hidden md:block">
+          <PhotoStrip />
+        </div>
+        <div className="order-5">
+          <Collection
+            quantities={quantities}
+            activeCategory={activeCategory}
+            searchQuery={searchQuery}
+            onChangeCategory={setActiveCategory}
+            onAddToBag={(fish) => handleAddToBag(fish, 1)}
+            onUpdateQty={handleUpdateQty}
+            onQuickView={setQuickViewFish}
+            onClearSearch={() => setSearchQuery("")}
+          />
+        </div>
+        <div className="order-6 hidden md:block">
+          <CtaBand onBrowseFeeds={() => goShop("Live Food & Feeds")} />
+        </div>
+        <div className="order-4 md:order-7">
+          <Process onShop={() => goShop("All")} />
+        </div>
+        <div className="order-8">
+          <Guides />
+        </div>
+        <div className="order-9 hidden md:block">
+          <Story />
+        </div>
+        <div className="order-10 hidden md:block">
+          <Marquee inverse />
+        </div>
       </main>
 
       <Footer />
