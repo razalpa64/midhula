@@ -26,9 +26,9 @@ export function Footer() {
         <div>
           <h4 className="text-sm font-semibold">Contact</h4>
           <ul className="mt-3 space-y-2 text-sm text-muted">
-            <li><a href={BRAND_INFO.primaryPhoneHref}>{BRAND_INFO.primaryPhoneDisplay}</a></li>
-            <li><a href={BRAND_INFO.emailHref}>{BRAND_INFO.email}</a></li>
-            <li><a href={BRAND_INFO.defaultWhatsappUrl} target="_blank" rel="noreferrer">WhatsApp enquiry</a></li>
+            <li><a className="hover:text-ink" href={BRAND_INFO.primaryPhoneHref}>{BRAND_INFO.primaryPhoneDisplay}</a></li>
+            <li><a className="hover:text-ink" href={BRAND_INFO.emailHref}>{BRAND_INFO.email}</a></li>
+            <li><a className="hover:text-ink" href={BRAND_INFO.defaultWhatsappUrl} target="_blank" rel="noreferrer">WhatsApp enquiry</a></li>
           </ul>
         </div>
       </div>

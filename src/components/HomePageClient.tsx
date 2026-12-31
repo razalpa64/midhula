@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import {
   FISH_COLLECTION,
-  BRAND_INFO,
+  buildWhatsAppUrl,
   type FishCategory,
   type FishItem,
 } from "@/data/farmData";
@@ -109,11 +109,8 @@ function SiteInner() {
         }}
       />
 
-      <main id="main-content">
-        <Hero
-          onShop={() => setActiveCategory("All")}
-          onExploreFarm={() => undefined}
-        />
+      <main id="main-content" className={totalCount > 0 ? "pb-24" : undefined}>
+        <Hero onShop={() => setActiveCategory("All")} />
         <WhyMidhula />
         <Collection
           quantities={quantities}
@@ -123,7 +120,9 @@ function SiteInner() {
           onToggleSelect={handleToggleSelect}
           onQuickView={setQuickViewFish}
         />
-        <CtaBand />
+        <CtaBand
+          onBrowseFeeds={() => setActiveCategory("Live Food & Feeds")}
+        />
         <Process />
         <Guides />
         <Story />
@@ -134,6 +133,7 @@ function SiteInner() {
       {totalCount > 0 ? (
         <div className="fixed bottom-5 left-1/2 z-[65] flex w-[min(92vw,420px)] -translate-x-1/2 overflow-hidden rounded-full bg-navy text-white shadow-xl">
           <button
+            type="button"
             onClick={() => setDrawerOpen(true)}
             className="flex flex-1 items-center gap-3 px-5 py-3 text-left"
           >
@@ -141,7 +141,11 @@ function SiteInner() {
             <span className="text-sm font-semibold">{totalCount} in bag</span>
           </button>
           <a
-            href={BRAND_INFO.defaultWhatsappUrl}
+            href={buildWhatsAppUrl(
+              `Hello Midhula Farm Hut, I would like to enquire about:\n${selectedItems
+                .map(({ fish, qty }) => `• ${fish.name}${qty > 1 ? ` × ${qty}` : ""}`)
+                .join("\n")}\n\nPlease share current availability, price and delivery details.`
+            )}
             target="_blank"
             rel="noreferrer"
             className="m-1.5 flex items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-navy"

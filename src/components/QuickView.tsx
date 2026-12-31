@@ -132,8 +132,9 @@ export function QuickView({
                 <div className="mt-6 flex items-center gap-4">
                   <div className="flex items-center gap-3 rounded-full border border-line px-2 py-1.5">
                     <button
+                      type="button"
                       onClick={() => setQty((q) => Math.max(1, q - 1))}
-                      className="grid size-8 place-items-center rounded-full transition-colors hover:bg-white/5"
+                      className="grid size-8 place-items-center rounded-full transition-colors hover:bg-soft"
                       aria-label="Decrease quantity"
                     >
                       <IconMinus className="size-3.5" />
@@ -142,8 +143,9 @@ export function QuickView({
                       {qty}
                     </span>
                     <button
+                      type="button"
                       onClick={() => setQty((q) => Math.min(99, q + 1))}
-                      className="grid size-8 place-items-center rounded-full transition-colors hover:bg-white/5"
+                      className="grid size-8 place-items-center rounded-full transition-colors hover:bg-soft"
                       aria-label="Increase quantity"
                     >
                       <IconPlus className="size-3.5" />

@@ -60,20 +60,26 @@ body {
   color: #fff;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 3px;
+}
+
 .hero-depth {
   font-family: var(--font-display);
   font-weight: 800;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.05em;
   line-height: 0.82;
   text-transform: uppercase;
   color: #fff;
   transform: perspective(720px) rotateX(10deg);
   text-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.65),
-    0 3px 0 rgba(180, 198, 210, 0.35),
-    0 8px 0 rgba(20, 30, 40, 0.12),
-    0 18px 28px rgba(10, 20, 30, 0.35),
-    0 42px 80px rgba(10, 20, 30, 0.28);
+    0 1px 0 rgba(255, 255, 255, 0.5),
+    0 2px 0 rgba(20, 30, 40, 0.2),
+    0 10px 24px rgba(10, 20, 30, 0.55),
+    0 28px 60px rgba(10, 20, 30, 0.45);
 }
 
 .hero-depth-ghost {
