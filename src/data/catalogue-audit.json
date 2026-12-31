@@ -1,0 +1,126 @@
+{
+  "sourceProductCount": 120,
+  "importedProductCount": 120,
+  "sourceCategoryCount": 16,
+  "importedCategoryCount": 16,
+  "note": "The supplied list contains 120 entries across 16 categories (prompt mentioned 130; this file matches the listed rows exactly).",
+  "categories": [
+    {
+      "category": "SWORDTAILS",
+      "expected": 15,
+      "imported": 15,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "category": "PLATIES",
+      "expected": 14,
+      "imported": 14,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "category": "GUPPIES",
+      "expected": 45,
+      "imported": 45,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "category": "ZEBRA",
+      "expected": 4,
+      "imported": 4,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "category": "WHAILTALE ZEBRA",
+      "expected": 6,
+      "imported": 6,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "category": "BETTA",
+      "expected": 3,
+      "imported": 3,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "category": "POLAR PARROT FISH",
+      "expected": 2,
+      "imported": 2,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "category": "ZEBRA CONVICT",
+      "expected": 2,
+      "imported": 2,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "category": "GREEN TERROR",
+      "expected": 1,
+      "imported": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "category": "RED JEWEL",
+      "expected": 1,
+      "imported": 1,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "category": "ANGEL",
+      "expected": 3,
+      "imported": 3,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "category": "SHRIMPS",
+      "expected": 4,
+      "imported": 4,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "category": "CRAY FISH",
+      "expected": 4,
+      "imported": 4,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "category": "WATER PLANTS",
+      "expected": 12,
+      "imported": 12,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "category": "FISH FOOD",
+      "expected": 3,
+      "imported": 3,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "category": "OTHER ACCESSORIES",
+      "expected": 1,
+      "imported": 1,
+      "missing": [],
+      "extra": []
+    }
+  ],
+  "missingProducts": [],
+  "priceMismatches": [],
+  "unitMismatches": [],
+  "duplicates": [],
+  "overallVerificationStatus": "PASS"
+}
