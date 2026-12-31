@@ -143,7 +143,11 @@ export function EnquiryDrawer({
                     live price and dispatch on WhatsApp.
                   </p>
                   <button
-                    onClick={onClose}
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      document.querySelector("#collection")?.scrollIntoView({ behavior: "smooth" });
+                    }}
                     className="rounded-full border border-navy px-5 py-2.5 text-xs font-semibold text-navy hover:bg-navy hover:text-white"
                   >
                     Browse the shop

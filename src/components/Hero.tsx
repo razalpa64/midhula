@@ -6,10 +6,8 @@ import { useSmoothScroll } from "./SmoothScroll";
 
 export function Hero({
   onShop,
-  onExploreFarm,
 }: {
   onShop: () => void;
-  onExploreFarm: () => void;
 }) {
   const lenis = useSmoothScroll();
   const mx = useMotionValue(0);
@@ -38,53 +36,55 @@ export function Hero({
         <img
           src="/images/generated/hero-wander.jpg"
           alt="Shade-netted ornamental fish ponds on a green Kerala hillside above a reservoir, with a farm cottage and coconut palms"
-          className="aspect-[16/10] w-full object-cover md:aspect-[16/8.6]"
+          className="aspect-[16/11] w-full object-cover object-center md:aspect-[16/8.6]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy/35 via-transparent to-navy/10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-navy/55 via-navy/30 to-navy/50" />
 
-        <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center text-white">
+        <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center text-white sm:px-8">
           <motion.div
             style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
-            className="relative"
+            className="relative max-w-full"
           >
-            <h1 className="relative text-[clamp(3.6rem,13vw,9.5rem)]">
+            <h1 className="relative">
               <span
-                className="hero-depth-ghost font-display font-extrabold uppercase leading-[0.82] tracking-[-0.055em]"
+                className="hero-depth-ghost font-display text-[clamp(2.4rem,11vw,7.2rem)] font-extrabold uppercase leading-[0.82] tracking-[-0.05em]"
                 aria-hidden="true"
               >
-                Colour
+                Midhula
               </span>
-              <span className="hero-depth relative inline-block">
-                Colour
-                <span className="absolute -right-7 top-1 font-display text-[clamp(0.85rem,1.8vw,1.25rem)] font-semibold tracking-[0.2em] text-white/90 md:-right-11">
-                  KL
+              <span className="hero-depth relative inline-block text-[clamp(2.4rem,11vw,7.2rem)]">
+                Midhula
+                <span className="absolute -right-8 top-1 font-display text-[clamp(0.7rem,1.5vw,1.05rem)] font-semibold tracking-[0.22em] text-white/90 sm:-right-12">
+                  FARM
                 </span>
               </span>
             </h1>
           </motion.div>
 
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/95 drop-shadow md:text-base">
-            Discover farm-bred ornamental fish across Thrissur — live pricing,
-            local care, and oxygen-packed dispatch in one place.
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-white drop-shadow-md md:text-base">
+            Farm-bred ornamental fish from Nooluvally, Thrissur — add to your bag,
+            confirm live price on WhatsApp, oxygen-packed to your tank.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <button
+              type="button"
               onClick={() => go("#collection", onShop)}
-              className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-navy shadow-lg shadow-navy/15"
+              className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-navy shadow-lg shadow-navy/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Shop the collection
             </button>
             <button
-              onClick={() => go("#why", onExploreFarm)}
-              className="rounded-full border border-white/80 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm"
+              type="button"
+              onClick={() => go("#why")}
+              className="rounded-full border border-white/90 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              Explore the farm
+              Why Midhula
             </button>
           </div>
         </div>
       </div>
-      <p className="sr-only">{BRAND_INFO.tagline}</p>
+      <p className="sr-only">{BRAND_INFO.name}. {BRAND_INFO.tagline}</p>
     </section>
   );
 }

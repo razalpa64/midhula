@@ -22,7 +22,7 @@ export function Process() {
   return (
     <section id="process" className="mx-auto max-w-[1180px] px-5 py-16 md:px-8">
       <h2 className="text-center font-display text-2xl font-extrabold tracking-tight md:text-3xl">
-        Booking made as easy as 1-2-3.
+        Ordering is as easy as 1-2-3.
       </h2>
       <div className="mt-10 grid gap-8 md:grid-cols-3">
         {STEPS.map((s) => (

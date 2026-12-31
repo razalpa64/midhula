@@ -40,12 +40,12 @@ export function WhyMidhula() {
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-6">
           <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink md:text-[2.1rem] md:leading-tight">
-            Why thousands of aquarists choose Midhula Farm Hut
+            Why aquarists choose Midhula Farm Hut
           </h2>
           <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-muted">
             From planted community tanks to Polar Blue show pieces, we make
             buying live ornamental fish easier — honest batches, Malayalam
-            guides, and round-the-clock WhatsApp from the farm itself.
+            guides, and WhatsApp support straight from the farm.
           </p>
           <div className="mt-6 flex gap-4 text-muted">
             <a href={BRAND_INFO.social.instagram.url} target="_blank" rel="noreferrer" aria-label="Instagram" className="hover:text-ink">

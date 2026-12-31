@@ -1,8 +1,6 @@
 "use client";
 
-import { BRAND_INFO } from "@/data/farmData";
-
-export function CtaBand() {
+export function CtaBand({ onBrowseFeeds }: { onBrowseFeeds?: () => void }) {
   return (
     <section className="mx-auto max-w-[1180px] px-5 py-6 md:px-8">
       <div className="grid gap-4 md:grid-cols-3">
@@ -15,10 +13,13 @@ export function CtaBand() {
             </p>
           </div>
           <a
-            href={BRAND_INFO.defaultWhatsappUrl}
-            target="_blank"
-            rel="noreferrer"
+            href="#collection"
             className="mt-6 inline-flex w-fit rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-white"
+            onClick={(e) => {
+              e.preventDefault();
+              onBrowseFeeds?.();
+              document.querySelector("#collection")?.scrollIntoView({ behavior: "smooth" });
+            }}
           >
             Browse all feeds
           </a>

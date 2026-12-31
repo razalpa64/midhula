@@ -101,7 +101,7 @@ export function Collection({
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <span className="absolute right-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-navy">
-                    Live price
+                    Price on WhatsApp
                   </span>
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/80 to-transparent p-4 text-left text-white">
                     <h3 className="font-display text-lg font-bold leading-tight">{fish.name}</h3>
@@ -126,7 +126,19 @@ export function Collection({
         </div>
 
         {filtered.length === 0 ? (
-          <p className="mt-10 text-center text-sm text-muted">No varieties match that search.</p>
+          <div className="mt-10 text-center">
+            <p className="text-sm text-muted">No varieties match that search.</p>
+            <button
+              type="button"
+              onClick={() => {
+                setLocalQ("");
+                onChangeCategory("All");
+              }}
+              className="mt-4 rounded-full bg-navy px-5 py-2 text-sm font-semibold text-white"
+            >
+              Reset shop
+            </button>
+          </div>
         ) : null}
       </div>
     </section>
