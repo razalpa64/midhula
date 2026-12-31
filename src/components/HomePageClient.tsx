@@ -13,12 +13,14 @@ import { SmoothScrollProvider, useSmoothScroll } from "./SmoothScroll";
 import { Collection } from "./Collection";
 import { CtaBand } from "./CtaBand";
 import { EnquiryDrawer } from "./EnquiryDrawer";
+import { Faq } from "./Faq";
 import { Footer } from "./Footer";
 import { Guides } from "./Guides";
 import { Hero } from "./Hero";
 import { Marquee, PhotoStrip } from "./Marquee";
 import { Navbar } from "./Navbar";
 import { Process } from "./Process";
+import { Reviews } from "./Reviews";
 import { QuickView } from "./QuickView";
 import { Story } from "./Story";
 import { WhyMidhula } from "./WhyMidhula";
@@ -138,6 +140,7 @@ function SiteInner() {
       <Navbar
         selectedCount={totalCount}
         onOpenEnquiryList={() => setDrawerOpen(true)}
+        searchQuery={searchQuery}
         onSearch={(q) => {
           setSearchQuery(q);
           setActiveCategory("All");
@@ -163,7 +166,9 @@ function SiteInner() {
         />
         <CtaBand onBrowseFeeds={() => goShop("Live Food & Feeds")} />
         <Process />
+        <Reviews />
         <Guides />
+        <Faq />
         <Story />
         <Marquee inverse />
       </main>

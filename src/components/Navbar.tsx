@@ -8,8 +8,8 @@ import { IconBag, IconClose, IconMenu, IconSearch } from "./ui";
 const LINKS = [
   { label: "Home", href: "#top" },
   { label: "Shop", href: "#collection" },
-  { label: "Why", href: "#why" },
-  { label: "Guides", href: "#guides" },
+  { label: "Reviews", href: "#reviews" },
+  { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -17,14 +17,20 @@ export function Navbar({
   selectedCount,
   onOpenEnquiryList,
   onSearch,
+  searchQuery,
 }: {
   selectedCount: number;
   onOpenEnquiryList: () => void;
   onSearch: (query: string) => void;
+  searchQuery: string;
 }) {
   const [open, setOpen] = useState(false);
-  const [q, setQ] = useState("");
+  const [q, setQ] = useState(searchQuery);
   const lenis = useSmoothScroll();
+
+  useEffect(() => {
+    setQ(searchQuery);
+  }, [searchQuery]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -45,6 +51,11 @@ export function Navbar({
     e.preventDefault();
     onSearch(q);
     go("#collection");
+  };
+
+  const typeSearch = (value: string) => {
+    setQ(value);
+    onSearch(value);
   };
 
   return (
@@ -70,17 +81,6 @@ export function Navbar({
             </button>
           ))}
         </nav>
-
-        <form onSubmit={submitSearch} className="relative hidden min-w-[180px] flex-1 md:block lg:max-w-xs">
-          <IconSearch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
-          <input
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="Search guppies, bettas, moina…"
-            aria-label="Search varieties"
-            className="w-full rounded-full border border-line bg-soft py-2.5 pl-10 pr-4 text-sm outline-none placeholder:text-muted/70 focus:border-navy"
-          />
-        </form>
 
         <div className="ml-auto flex items-center gap-1">
           <button
@@ -118,6 +118,19 @@ export function Navbar({
         </div>
       </div>
 
+      <form onSubmit={submitSearch} className="mx-auto max-w-[1180px] px-3 pb-2.5 md:px-8">
+        <label className="relative block">
+          <span className="sr-only">Search varieties</span>
+          <IconSearch className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" />
+          <input
+            value={q}
+            onChange={(e) => typeSearch(e.target.value)}
+            placeholder="Search guppies, bettas, moina…"
+            className="w-full rounded-full border border-line bg-soft py-2.5 pl-11 pr-4 text-base outline-none placeholder:text-muted/70 focus:border-navy md:py-2.5 md:text-sm"
+          />
+        </label>
+      </form>
+
       {open ? (
         <div className="fixed inset-0 z-[70] flex flex-col bg-page px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))] lg:hidden">
           <div className="flex items-center justify-between">
@@ -135,7 +148,7 @@ export function Navbar({
             <IconSearch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
             <input
               value={q}
-              onChange={(e) => setQ(e.target.value)}
+              onChange={(e) => typeSearch(e.target.value)}
               placeholder="Search varieties…"
               aria-label="Search varieties"
               autoFocus

@@ -7,7 +7,7 @@ import {
   type FishCategory,
   type FishItem,
 } from "@/data/farmData";
-import { IconBag, IconMinus, IconPlus, IconSearch } from "./ui";
+import { IconBag, IconMinus, IconPlus } from "./ui";
 
 export function Collection({
   quantities,
@@ -35,7 +35,7 @@ export function Collection({
   const q = localQ.trim().toLowerCase();
 
   const filtered = useMemo(() => {
-    return FISH_COLLECTION.filter((fish) => {
+    const list = FISH_COLLECTION.filter((fish) => {
       const inCat = activeCategory === "All" || fish.category === activeCategory;
       if (!inCat) return false;
       if (!q) return true;
@@ -45,6 +45,7 @@ export function Collection({
         fish.careNote.toLowerCase().includes(q)
       );
     });
+    return [...list].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
   }, [activeCategory, q]);
 
   const reset = () => {
@@ -56,29 +57,22 @@ export function Collection({
   return (
     <section id="collection" className="px-3 pb-6 md:px-8 md:pb-8">
       <div className="mx-auto max-w-[1180px] rounded-[24px] bg-soft px-3 py-7 md:rounded-[32px] md:px-10 md:py-12">
-        <div className="flex flex-col gap-4 md:flex-row md:flex-wrap md:items-end md:justify-between md:gap-6">
-          <div>
-            <h2 className="font-display text-[1.65rem] font-extrabold tracking-tight md:text-3xl">
-              Top varieties
-            </h2>
-            <p className="mt-1.5 max-w-md text-[13px] leading-relaxed text-muted md:mt-2 md:text-sm">
-              Add what you want, set the quantity, then send the bag on WhatsApp.
-            </p>
-          </div>
-          <label className="relative w-full md:max-w-xs">
-            <span className="sr-only">Search varieties</span>
-            <IconSearch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
-            <input
-              id="shop-search"
-              value={localQ}
-              onChange={(e) => setLocalQ(e.target.value)}
-              placeholder="Search guppies, bettas…"
-              className="w-full rounded-full border border-line bg-white py-3 pl-10 pr-4 text-base outline-none md:py-2.5 md:text-sm"
-            />
-          </label>
+        <div>
+          <h2 className="font-display text-[1.65rem] font-extrabold tracking-tight md:text-3xl">
+            Shop the collection
+          </h2>
+          <p className="mt-1.5 max-w-md text-[13px] leading-relaxed text-muted md:mt-2 md:text-sm">
+            Add what you want, set the quantity, then send the bag on WhatsApp.
+            Price is confirmed with live batch photos before you pay.
+          </p>
+          <ul className="mt-3 flex flex-wrap gap-2 text-[11px] font-semibold text-navy">
+            <li className="rounded-full bg-white px-3 py-1">WhatsApp price</li>
+            <li className="rounded-full bg-white px-3 py-1">Oxygen packed</li>
+            <li className="rounded-full bg-white px-3 py-1">Farm-bred · Thrissur</li>
+          </ul>
         </div>
 
-        <div className="sticky top-[calc(3.25rem+env(safe-area-inset-top))] z-20 -mx-1 mt-4 bg-soft/95 py-2 backdrop-blur-md md:static md:mx-0 md:bg-transparent md:py-0 md:backdrop-blur-none">
+        <div className="sticky top-[calc(6.5rem+env(safe-area-inset-top))] z-20 -mx-1 mt-5 bg-soft/95 py-2 backdrop-blur-md md:static md:mx-0 md:bg-transparent md:py-0 md:backdrop-blur-none">
           <div className="no-scrollbar flex gap-2 overflow-x-auto px-1 pb-1 md:flex-wrap md:overflow-visible md:px-0">
             {FISH_CATEGORIES.map((cat) => (
               <button
@@ -122,6 +116,11 @@ export function Collection({
                     alt=""
                     className="absolute inset-0 hidden h-full w-full scale-105 object-cover opacity-0 md:block md:transition-all md:duration-700 md:group-hover:scale-100 md:group-hover:opacity-100"
                   />
+                  {fish.featured ? (
+                    <span className="absolute right-2 top-2 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-semibold text-navy md:right-3 md:top-3">
+                      Popular
+                    </span>
+                  ) : null}
                   {qty > 0 ? (
                     <span className="absolute left-2 top-2 rounded-full bg-navy px-2 py-0.5 text-[10px] font-semibold text-white md:left-3 md:top-3 md:px-2.5 md:py-1 md:text-[11px]">
                       {qty}
