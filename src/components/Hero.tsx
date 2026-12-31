@@ -23,24 +23,31 @@ export function Hero() {
 
   return (
     <section id="top">
-      {/* Mobile — type, one CTA, then the photo strip */}
+      {/* Mobile — farm photo hero, then the strip */}
       <div className="md:hidden">
-        <div className="px-5 pb-2 pt-6 text-center">
-          <h1 className="font-display text-[2.35rem] font-extrabold uppercase leading-none tracking-[-0.04em] text-navy">
-            Midhula
-          </h1>
-          <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.32em] text-muted">
-            Farm
-          </p>
-          <p className="mx-auto mt-3 max-w-[17.5rem] text-[14px] leading-relaxed text-muted">
-            Farm-bred ornamental fish from Nooluvally, Thrissur.
-          </p>
-          <a
-            href="/shop"
-            className="mt-5 inline-flex min-h-12 items-center rounded-full bg-navy px-7 py-3 text-sm font-semibold text-white"
-          >
-            Browse catalogue
-          </a>
+        <div className="px-3 pt-2">
+          <div className="relative overflow-hidden rounded-[22px]">
+            <img
+              src="/images/generated/hero-wander.jpg"
+              alt="Shade-netted ornamental fish ponds on a green Kerala hillside"
+              className="aspect-[4/5] w-full object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-navy/15" />
+            <div className="absolute inset-x-0 bottom-0 px-5 pb-6 text-center text-white">
+              <h1 className="font-display text-[2.15rem] font-extrabold uppercase leading-none tracking-[-0.04em]">
+                Midhula
+              </h1>
+              <p className="mt-2 text-[13px] leading-snug text-white/90">
+                Farm-bred ornamental fish · Thrissur
+              </p>
+              <a
+                href="/shop"
+                className="mt-4 inline-flex min-h-11 items-center rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-navy"
+              >
+                Browse catalogue
+              </a>
+            </div>
+          </div>
         </div>
         <PhotoStrip />
       </div>
