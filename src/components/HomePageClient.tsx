@@ -1,14 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { BRAND_INFO, buildBagEnquiryMessage, buildWhatsAppUrl } from "@/data/farmData";
 import {
-  BRAND_INFO,
-  FISH_COLLECTION,
-  buildBagEnquiryMessage,
-  buildWhatsAppUrl,
-  type FishCategory,
-  type FishItem,
-} from "@/data/farmData";
+  CATALOGUE_PRODUCTS,
+  formatPrice,
+  type CatalogueProduct,
+} from "@/lib/catalogue";
 import { SmoothScrollProvider, useSmoothScroll } from "./SmoothScroll";
 import { Collection } from "./Collection";
 import { CtaBand } from "./CtaBand";
@@ -41,8 +39,8 @@ function SiteInner() {
   const [hydrated, setHydrated] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [toastDismissed, setToastDismissed] = useState(false);
-  const [activeCategory, setActiveCategory] = useState<FishCategory>("All");
-  const [quickViewFish, setQuickViewFish] = useState<FishItem | null>(null);
+  const [activeCategory, setActiveCategory] = useState("");
+  const [quickView, setQuickView] = useState<CatalogueProduct | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
@@ -51,7 +49,9 @@ function SiteInner() {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as Record<string, unknown>;
+        const ids = new Set(CATALOGUE_PRODUCTS.map((p) => p.id));
         Object.entries(parsed).forEach(([id, val]) => {
+          if (!ids.has(id)) return;
           if (typeof val === "number" && Number.isFinite(val) && val > 0) {
             saved[id] = Math.min(99, Math.floor(val));
           }
@@ -77,43 +77,68 @@ function SiteInner() {
   }, [quantities, hydrated]);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const qq = params.get("q");
+    const cc = params.get("cat");
+    if (qq) setSearchQuery(qq);
+    if (cc) setActiveCategory(cc);
+    const goShopHash =
+      window.location.hash === "#shop" || window.location.hash === "#collection" || qq || cc;
+    if (goShopHash) {
+      window.setTimeout(() => scrollToId("#shop", lenis), 80);
+    }
+  }, [lenis]);
+
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      if (quickViewFish) setQuickViewFish(null);
+      if (quickView) setQuickView(null);
       else if (drawerOpen) setDrawerOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [quickViewFish, drawerOpen]);
+  }, [quickView, drawerOpen]);
 
-  const selectedItems = FISH_COLLECTION.filter(
-    (item) => (quantities[item.id] ?? 0) > 0
-  ).map((fish) => ({ fish, qty: quantities[fish.id] }));
+  const selectedItems = CATALOGUE_PRODUCTS.filter((item) => (quantities[item.id] ?? 0) > 0).map(
+    (product) => ({
+      fish: {
+        id: product.id,
+        name: product.name,
+        imageSrc: product.images[0] ?? "",
+        imageAlt: product.name,
+        availabilityLabel: formatPrice(product),
+      },
+      qty: quantities[product.id],
+    })
+  );
   const totalCount = selectedItems.reduce((sum, entry) => sum + entry.qty, 0);
 
   const checkoutHref = useMemo(
     () =>
       buildWhatsAppUrl(
         buildBagEnquiryMessage(
-          selectedItems.map(({ fish, qty }) => ({ name: fish.name, qty }))
+          selectedItems.map(({ fish, qty }) => ({
+            name: `${fish.name} — ${fish.availabilityLabel}`,
+            qty,
+          }))
         )
       ),
     [selectedItems]
   );
 
-  const handleAddToBag = (fish: FishItem, extra = 1) => {
+  const handleAddToBag = (product: CatalogueProduct, extra = 1) => {
     setToastDismissed(false);
     setQuantities((prev) => ({
       ...prev,
-      [fish.id]: Math.min(99, (prev[fish.id] ?? 0) + extra),
+      [product.id]: Math.min(99, (prev[product.id] ?? 0) + extra),
     }));
   };
 
-  const handleAddOrUpdate = (fish: FishItem, qty: number) => {
+  const handleAddOrUpdate = (product: CatalogueProduct, qty: number) => {
     setToastDismissed(false);
     setQuantities((prev) => ({
       ...prev,
-      [fish.id]: Math.max(1, Math.min(99, qty)),
+      [product.id]: Math.max(1, Math.min(99, qty)),
     }));
   };
 
@@ -129,10 +154,16 @@ function SiteInner() {
     });
   };
 
-  const goShop = (category: FishCategory = "All") => {
+  const goShop = (categorySlug = "") => {
     setSearchQuery("");
-    setActiveCategory(category);
-    window.setTimeout(() => scrollToId("#collection", lenis), 40);
+    setActiveCategory(categorySlug);
+    window.setTimeout(() => scrollToId("#shop", lenis), 40);
+  };
+
+  const onSearch = (query: string) => {
+    setSearchQuery(query);
+    setActiveCategory("");
+    window.setTimeout(() => scrollToId("#shop", lenis), 40);
   };
 
   return (
@@ -140,26 +171,28 @@ function SiteInner() {
       <Navbar
         selectedCount={totalCount}
         onOpenEnquiryList={() => setDrawerOpen(true)}
+        onSearch={onSearch}
+        searchQuery={searchQuery}
       />
 
       <main id="main-content">
-        <Hero />
-        <div className="hidden md:block">
-          <PhotoStrip />
-        </div>
-        <Marquee />
-        <WhyMidhula />
+        <Hero onShop={() => goShop()} />
         <Collection
           quantities={quantities}
           activeCategory={activeCategory}
           searchQuery={searchQuery}
           onChangeCategory={setActiveCategory}
-          onAddToBag={(fish) => handleAddToBag(fish, 1)}
+          onAddToBag={(product) => handleAddToBag(product, 1)}
           onUpdateQty={handleUpdateQty}
-          onQuickView={setQuickViewFish}
+          onQuickView={setQuickView}
           onClearSearch={() => setSearchQuery("")}
         />
-        <CtaBand onBrowseFeeds={() => goShop("Live Food & Feeds")} />
+        <div className="hidden md:block">
+          <PhotoStrip />
+        </div>
+        <Marquee />
+        <WhyMidhula />
+        <CtaBand onBrowseFeeds={() => goShop("fish-food")} />
         <Process />
         <Reviews />
         <Guides />
@@ -170,7 +203,7 @@ function SiteInner() {
 
       <Footer />
 
-      {totalCount > 0 && !drawerOpen && !quickViewFish ? (
+      {totalCount > 0 && !drawerOpen && !quickView ? (
         <div className="fixed bottom-5 left-1/2 z-[65] hidden w-[min(92vw,420px)] -translate-x-1/2 overflow-hidden rounded-full bg-navy text-white shadow-xl md:flex">
           <button
             type="button"
@@ -192,7 +225,7 @@ function SiteInner() {
         </div>
       ) : null}
 
-      {!drawerOpen && !quickViewFish ? (
+      {!drawerOpen && !quickView ? (
         <nav
           className="fixed inset-x-0 bottom-0 z-[65] border-t border-line bg-page/95 backdrop-blur-md md:hidden"
           aria-label="Mobile shortcuts"
@@ -200,7 +233,7 @@ function SiteInner() {
           <div className="grid grid-cols-3 px-2 pt-1.5 pb-[max(0.4rem,env(safe-area-inset-bottom))]">
             <button
               type="button"
-              onClick={() => goShop("All")}
+              onClick={() => goShop()}
               className="flex min-h-12 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-navy"
             >
               Shop
@@ -257,14 +290,14 @@ function SiteInner() {
         checkoutHref={checkoutHref}
         onBrowseShop={() => {
           setDrawerOpen(false);
-          goShop("All");
+          goShop();
         }}
       />
 
       <QuickView
-        fish={quickViewFish}
-        currentQty={quickViewFish ? (quantities[quickViewFish.id] ?? 0) : 0}
-        onClose={() => setQuickViewFish(null)}
+        product={quickView}
+        currentQty={quickView ? (quantities[quickView.id] ?? 0) : 0}
+        onClose={() => setQuickView(null)}
         onAddOrUpdate={handleAddOrUpdate}
       />
     </div>

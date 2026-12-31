@@ -11,16 +11,26 @@ export function CtaBand({ onBrowseFeeds }: { onBrowseFeeds?: () => void }) {
               Moina starter cultures, Artemia capsules and Spirulina flakes — the same food that colours our own fry rooms.
             </p>
           </div>
-          <a
-            href="/shop?cat=fish-food"
-            className="mt-5 inline-flex min-h-11 w-fit items-center rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-white"
-          >
-            Browse all feeds
-          </a>
+          {onBrowseFeeds ? (
+            <button
+              type="button"
+              onClick={onBrowseFeeds}
+              className="mt-5 inline-flex min-h-11 w-fit items-center rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-white"
+            >
+              Browse all feeds
+            </button>
+          ) : (
+            <a
+              href="/?cat=fish-food#shop"
+              className="mt-5 inline-flex min-h-11 w-fit items-center rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-white"
+            >
+              Browse all feeds
+            </a>
+          )}
         </div>
 
         <a
-          href="#collection"
+          href="#shop"
           className="group relative min-h-[200px] w-[85%] shrink-0 snap-start overflow-hidden rounded-[22px] md:min-h-[280px] md:w-auto md:rounded-[28px] md:transition-transform md:duration-500 md:hover:-translate-y-1"
         >
           <img

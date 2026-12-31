@@ -8,7 +8,7 @@ import { IconBag, IconClose, IconMenu, IconSearch } from "./ui";
 
 const LINKS = [
   { label: "Home", href: "/#top" },
-  { label: "Shop", href: "/shop" },
+  { label: "Shop", href: "/#shop" },
   { label: "Reviews", href: "/#reviews" },
   { label: "FAQ", href: "/#faq" },
   { label: "Contact", href: "/#contact" },
@@ -17,6 +17,8 @@ const LINKS = [
 export function Navbar({
   selectedCount,
   onOpenEnquiryList,
+  onSearch,
+  searchQuery = "",
 }: {
   selectedCount: number;
   onOpenEnquiryList: () => void;
@@ -24,9 +26,13 @@ export function Navbar({
   searchQuery?: string;
 }) {
   const [open, setOpen] = useState(false);
-  const [q, setQ] = useState("");
+  const [q, setQ] = useState(searchQuery);
   const lenis = useSmoothScroll();
   const router = useRouter();
+
+  useEffect(() => {
+    setQ(searchQuery);
+  }, [searchQuery]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -37,10 +43,6 @@ export function Navbar({
 
   const go = (href: string) => {
     setOpen(false);
-    if (href.startsWith("/shop")) {
-      router.push(href);
-      return;
-    }
     if (href.includes("#")) {
       const hash = href.slice(href.indexOf("#"));
       const el = document.querySelector(hash);
@@ -58,8 +60,12 @@ export function Navbar({
   const submitSearch = (e: FormEvent) => {
     e.preventDefault();
     setOpen(false);
+    if (onSearch) {
+      onSearch(q.trim());
+      return;
+    }
     const params = q.trim() ? `?q=${encodeURIComponent(q.trim())}` : "";
-    router.push(`/shop${params}`);
+    window.location.assign(`/${params}#shop`);
   };
 
   return (
