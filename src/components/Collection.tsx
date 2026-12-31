@@ -54,11 +54,11 @@ export function Collection({
   };
 
   return (
-    <section id="collection" className="px-3 pb-6 md:px-8 md:pb-8">
+    <section id="collection" className="relative z-10 -mt-5 px-3 pb-6 md:mt-0 md:px-8 md:pb-8">
       <div className="mx-auto max-w-[1180px] rounded-[24px] bg-soft px-3 py-7 md:rounded-[32px] md:px-10 md:py-12">
         <div className="flex flex-col gap-4 md:flex-row md:flex-wrap md:items-end md:justify-between md:gap-6">
           <div>
-            <h2 className="font-display text-[1.65rem] font-extrabold tracking-tight md:text-3xl">
+            <h2 className="font-serif text-[1.85rem] leading-tight text-navy md:font-display md:text-3xl md:font-extrabold md:tracking-tight">
               Top varieties
             </h2>
             <p className="mt-1.5 max-w-md text-[13px] leading-relaxed text-muted md:mt-2 md:text-sm">
