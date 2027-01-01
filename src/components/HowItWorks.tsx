@@ -1,43 +1,52 @@
 "use client";
 
+import { SectionHead } from "./SectionHead";
+
 const STEPS = [
   {
     n: "01",
     title: "Pick from the shop",
-    body: "120 listed varieties — fish, plants, shrimp and feeds from the Nooluvally ponds.",
+    body: "120 listed varieties: fish, plants, shrimp and feeds from the Nooluvally ponds.",
   },
   {
     n: "02",
     title: "Confirm on WhatsApp",
-    body: "Send the bag. We share live batch photos, price and the next dispatch day before you pay.",
+    body: "Send your bag. We share live batch photos, the price and the next dispatch day before you pay.",
   },
   {
     n: "03",
     title: "Oxygen-packed to you",
-    body: "The box leaves Chembuchira sealed. Float, drip-acclimate, watch them colour up.",
+    body: "The box leaves Chembuchira sealed. Float, drip-acclimate, then watch them colour up.",
   },
 ];
 
 export function HowItWorks() {
   return (
-    <section id="how" className="px-3 py-4 md:px-8 md:py-12">
-      <div className="mx-auto max-w-[1180px] rounded-[22px] bg-soft px-3 py-5 md:rounded-[32px] md:px-10 md:py-10">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted">How it works</p>
-        <h2 className="mt-1 font-display text-[1.25rem] font-extrabold tracking-tight md:text-3xl">
-          Bag it. We confirm. Then it ships.
-        </h2>
-        <div className="mt-4 grid grid-cols-3 gap-2 md:mt-8 md:gap-8">
+    <section id="how" className="px-3 py-6 md:px-8 md:py-16">
+      <div className="mx-auto max-w-[1180px]">
+        <SectionHead
+          eyebrow="How it works"
+          title="Bag it. We confirm. Then it ships."
+          note="No payment on this site. Your bag goes to WhatsApp, and the batch and price are confirmed there."
+        />
+
+        <ol className="no-scrollbar mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 md:mt-10 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible">
           {STEPS.map((s) => (
-            <div key={s.n} className="rounded-2xl bg-white p-2.5 text-center md:bg-transparent md:p-0 md:text-left">
-              <p className="font-display text-xs font-bold text-navy md:text-lg">{s.n}</p>
-              <h3 className="mt-1 font-display text-[11px] font-bold leading-snug md:mt-2 md:text-lg">{s.title}</h3>
-              <p className="mt-1 hidden text-sm leading-relaxed text-muted md:block">{s.body}</p>
-            </div>
+            <li
+              key={s.n}
+              className="group relative w-[80%] shrink-0 snap-start rounded-2xl border border-line bg-white p-4 md:w-auto md:rounded-3xl md:p-7 md:transition-shadow md:duration-500 md:hover:shadow-lg md:hover:shadow-navy/5"
+            >
+              <span
+                aria-hidden="true"
+                className="font-display text-[2.6rem] font-black leading-none text-navy/15 md:text-7xl"
+              >
+                {s.n}
+              </span>
+              <h3 className="mt-3 font-display text-[1.05rem] font-bold leading-snug md:mt-6 md:text-xl">{s.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{s.body}</p>
+            </li>
           ))}
-        </div>
-        <p className="mt-3 text-center text-[11px] leading-relaxed text-muted md:hidden">
-          Opening chat is not a confirmed order.
-        </p>
+        </ol>
       </div>
     </section>
   );
