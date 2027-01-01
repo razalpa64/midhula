@@ -1,6 +1,7 @@
 "use client";
 
 import Lenis from "lenis";
+import { setScrollLockLenis } from "@/lib/scrollLock";
 import {
   createContext,
   useContext,
@@ -29,6 +30,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       touchMultiplier: 1.4,
     });
     setLenis(instance);
+    setScrollLockLenis(instance);
 
     let raf = 0;
     const loop = (time: number) => {
@@ -39,6 +41,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
 
     return () => {
       cancelAnimationFrame(raf);
+      setScrollLockLenis(null);
       instance.destroy();
       setLenis(null);
     };
