@@ -62,6 +62,7 @@ function ShellInner({
               }
             : undefined
         }
+        onLiveSearch={onSearch}
         searchQuery={searchQuery}
       />
       {children}

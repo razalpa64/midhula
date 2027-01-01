@@ -7,6 +7,7 @@ import {
   formatPrice,
   type CatalogueProduct,
 } from "@/lib/catalogue";
+import { buildWhatsAppUrl } from "@/data/farmData";
 import { readIds, toggleWish, WISH_KEY } from "@/lib/clientLists";
 import { rankProducts } from "@/lib/search";
 import { IconBag, IconHeart, IconMinus, IconPlus } from "./ui";
@@ -386,7 +387,21 @@ export function Collection({
 
         {filtered.length === 0 ? (
           <div className="mt-10 text-center">
-            <p className="text-sm text-muted">No products match that search.</p>
+            <p className="text-sm text-muted">
+              {localQ.trim() ? `Nothing listed for “${localQ.trim()}”.` : "No products match these filters."}
+            </p>
+            {localQ.trim() ? (
+              <a
+                href={buildWhatsAppUrl(
+                  `Hello Midhula Farm Hut, do you have "${localQ.trim()}"? Please confirm the price and current batch.`
+                )}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 inline-flex min-h-11 items-center rounded-full border border-line bg-white px-5 text-sm font-semibold text-navy"
+              >
+                Ask on WhatsApp
+              </a>
+            ) : null}
             <button
               type="button"
               onClick={reset}

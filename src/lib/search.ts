@@ -60,10 +60,12 @@ function wordMatches(rawQuery: string, rawWord: string): boolean {
   if (query.length >= 3 && word.startsWith(query)) return true;
   const max = allowedTypos(query);
   if (max === 0) return false;
+  // Typos must keep the first letter: "gupy" finds "guppy", but "feed" does not find "weed".
+  if (query[0] !== word[0]) return false;
   return editDistance(query, word) <= max;
 }
 
-type Index = { name: string[]; category: string[]; alias: string[]; joined: string };
+type Index = { name: string[]; category: string[]; alias: string[] };
 const indexCache = new WeakMap<Searchable, Index>();
 
 function indexOf(p: Searchable): Index {
@@ -74,21 +76,20 @@ function indexOf(p: Searchable): Index {
     name: tokens(p.name),
     category: tokens(`${p.category} ${p.subcategory ?? ""} ${p.unit ?? ""}`),
     alias: tokens(aliases.join(" ")),
-    joined: normalise(`${p.name} ${p.category} ${aliases.join(" ")}`).replace(/ /g, ""),
   };
   indexCache.set(p, index);
   return index;
 }
 
 // Score for one product against all query words. Each word must match somewhere.
-// Name hits score highest, then category, then aliases. Returns null when a word misses.
+// Name and category hits score the same; aliases score less. Returns null when a word misses.
 function scoreProduct(p: Searchable, queryWords: string[]): number | null {
   const idx = indexOf(p);
   let total = 0;
   for (const qw of queryWords) {
     if (idx.name.some((w) => wordMatches(qw, w))) total += 3;
-    else if (idx.category.some((w) => wordMatches(qw, w))) total += 2;
-    else if (idx.alias.some((w) => wordMatches(qw, w)) || idx.joined.includes(qw)) total += 1;
+    else if (idx.category.some((w) => wordMatches(qw, w))) total += 3;
+    else if (idx.alias.some((w) => wordMatches(qw, w))) total += 1;
     else return null;
   }
   return total;
