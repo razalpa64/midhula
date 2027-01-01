@@ -761,11 +761,20 @@ export const COMMUNITY_HIGHLIGHTS: SocialPostItem[] = [
   },
 ];
 
-export const REVIEWS = [
+// Reviews are shown as quoted. Only a source link we can verify is attached. The Google entry
+// links to the Google business listing, not to this individual review. Add a per-review URL
+// only when the farm supplies it. Do not label a review as "verified" without proof.
+export const REVIEWS: {
+  quote: string;
+  name: string;
+  meta: string;
+  source?: { label: string; url: string };
+}[] = [
   {
     quote: "High quality fishes, safe courier, affordable price.",
     name: "Google reviewer",
     meta: "Google · 4.7★",
+    source: { label: "Google business listing", url: BRAND_INFO.googleBusinessUrl },
   },
   {
     quote: "Different varieties of guppies — healthy and very beautiful.",
@@ -779,7 +788,7 @@ export const REVIEWS = [
   },
   {
     quote: "Quality and variety are really awesome. Packing and delivery very professional.",
-    name: "Verified buyer",
+    name: "Customer (name not shared)",
     meta: "All-India dispatch",
   },
 ];

@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useRef, useState } from "react";
 import { buildBagWhatsApp } from "@/lib/catalogue";
+import { DispatchNote } from "./shop/DispatchNote";
 import { useDialog } from "@/lib/useDialog";
 import {
   EASE,
@@ -253,10 +254,10 @@ export function EnquiryDrawer({
                     />
                   </div>
                   <div className="mt-3 flex items-center justify-between text-sm">
-                    <span className="text-muted">Listed total</span>
+                    <span className="text-muted">Estimated total</span>
                     <span className="font-semibold text-navy">{listedTotal}</span>
                   </div>
-                  <p className="mt-1 text-[10px] leading-relaxed text-fog">{BRAND_NOTE}</p>
+                  <DispatchNote className="mt-3" />
                   <a
                     href={orderHref}
                     target="_blank"
@@ -264,7 +265,7 @@ export function EnquiryDrawer({
                     className="mt-3 flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-navy py-4 text-xs font-semibold uppercase tracking-[0.14em] text-white"
                   >
                     <IconWhatsApp className="size-4" />
-                    Proceed to order on WhatsApp
+                    Send enquiry on WhatsApp
                   </a>
                   <p className="mt-2 text-center text-[10px] text-fog">
                     WhatsApp opens with your list. You send it. That is not a confirmed order.
@@ -290,5 +291,3 @@ export function EnquiryDrawer({
   );
 }
 
-const BRAND_NOTE =
-  "Stock, pricing & dispatch days are confirmed on WhatsApp before payment.";

@@ -12,9 +12,18 @@ import { rankProducts } from "@/lib/search";
 import { IconBag, IconClose, IconMinus, IconPlus } from "./ui";
 import { useDialog } from "@/lib/useDialog";
 import { WishButton } from "./shop/WishButton";
+import { ListingTags } from "./shop/ListingTags";
+import { speciesCareFor } from "@/data/speciesCare";
 
 const PAGE = 8;
 const PRICE_CEIL = Math.max(...CATALOGUE_PRODUCTS.map((p) => p.minPrice), 10);
+
+type TankFilter = "any" | "community" | "solo";
+const TANK_OPTIONS: { value: TankFilter; label: string }[] = [
+  { value: "any", label: "Any tank" },
+  { value: "community", label: "Community tank" },
+  { value: "solo", label: "Keep alone or species tank" },
+];
 
 export function Collection({
   quantities,
@@ -44,6 +53,7 @@ export function Collection({
   const [sort, setSort] = useState("listed");
   const [visible, setVisible] = useState(PAGE);
   const [maxPrice, setMaxPrice] = useState(PRICE_CEIL);
+  const [tank, setTank] = useState<TankFilter>("any");
   const [sheetOpen, setSheetOpen] = useState(false);
   const sheetRef = useRef<HTMLDivElement>(null);
   useDialog(sheetOpen, sheetRef, () => setSheetOpen(false));
@@ -51,18 +61,27 @@ export function Collection({
   const filtered = useMemo(() => {
     let list = CATALOGUE_PRODUCTS.filter((p) => {
       if (activeCategory && p.categorySlug !== activeCategory) return false;
-      return p.minPrice <= maxPrice;
+      if (p.minPrice > maxPrice) return false;
+      if (tank !== "any") {
+        // Only species with sourced care data can be filtered by tank type. Unconfirmed
+        // species are left out of these two filters rather than guessed.
+        const c = speciesCareFor(p.categorySlug)?.compatibility;
+        if (!c) return false;
+        if (tank === "community" && c !== "community") return false;
+        if (tank === "solo" && c === "community") return false;
+      }
+      return true;
     });
     // Typo-tolerant, ranked by relevance; returns the list unchanged when there is no query.
     list = rankProducts(list, q);
     if (sort === "price-asc") list = [...list].sort((a, b) => a.minPrice - b.minPrice);
     else if (sort === "price-desc") list = [...list].sort((a, b) => b.minPrice - a.minPrice);
     return list;
-  }, [activeCategory, q, sort, maxPrice]);
+  }, [activeCategory, q, sort, maxPrice, tank]);
 
   useEffect(() => {
     setVisible(PAGE);
-  }, [activeCategory, q, sort, maxPrice]);
+  }, [activeCategory, q, sort, maxPrice, tank]);
 
   const shown = filtered.slice(0, visible);
   const remaining = Math.max(0, filtered.length - shown.length);
@@ -70,7 +89,7 @@ export function Collection({
   const catTitle =
     CATALOGUE_CATEGORIES.find((c) => c.slug === activeCategory)?.title ?? null;
   const filterCount =
-    (activeCategory ? 1 : 0) + (maxPrice < PRICE_CEIL ? 1 : 0) + (sort !== "listed" ? 1 : 0);
+    (activeCategory ? 1 : 0) + (maxPrice < PRICE_CEIL ? 1 : 0) + (sort !== "listed" ? 1 : 0) + (tank !== "any" ? 1 : 0);
 
   const reset = () => {
     setLocalQ("");
@@ -78,6 +97,7 @@ export function Collection({
     onChangeCategory("");
     setSort("listed");
     setMaxPrice(PRICE_CEIL);
+    setTank("any");
   };
 
   return (
@@ -160,6 +180,18 @@ export function Collection({
               />
             </label>
           <select
+            value={tank}
+            onChange={(e) => setTank(e.target.value as TankFilter)}
+            className="rounded-full border border-line bg-white px-3 py-1.5 text-xs text-ink"
+            aria-label="Tank type"
+          >
+            {TANK_OPTIONS.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+          <select
             value={sort}
             onChange={(e) => setSort(e.target.value)}
             className="rounded-full border border-line bg-white px-3 py-1.5 text-xs text-ink"
@@ -169,7 +201,7 @@ export function Collection({
             <option value="price-asc">Price: low to high</option>
             <option value="price-desc">Price: high to low</option>
           </select>
-            {(activeCategory || q || maxPrice < PRICE_CEIL || sort !== "listed") ? (
+            {(activeCategory || q || maxPrice < PRICE_CEIL || sort !== "listed" || tank !== "any") ? (
               <button type="button" onClick={reset} className="text-xs font-semibold text-navy underline">
                 Clear filters
               </button>
@@ -219,6 +251,7 @@ export function Collection({
                       </button>
                     </h3>
                     <p className="mt-1 text-[12px] font-semibold text-navy md:text-sm">{formatPrice(product)}</p>
+                    <ListingTags product={product} className="mt-1.5" />
                   </div>
                   {qty === 0 ? (
                     <button
@@ -344,6 +377,22 @@ export function Collection({
                   onChange={(e) => setMaxPrice(Number(e.target.value))}
                   className="mt-3 w-full accent-navy"
                 />
+              </div>
+
+              <div className="mt-6">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted">Tank type</p>
+                <select
+                  value={tank}
+                  onChange={(e) => setTank(e.target.value as TankFilter)}
+                  className="mt-2.5 min-h-11 w-full rounded-2xl border border-line bg-white px-4 text-sm text-ink"
+                  aria-label="Tank type"
+                >
+                  {TANK_OPTIONS.map((o) => (
+                    <option key={o.value} value={o.value}>
+                      {o.label}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div className="mt-6">

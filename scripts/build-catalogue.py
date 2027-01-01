@@ -140,6 +140,60 @@ INVENTORY = [
     ("OTHER ACCESSORIES", "Moina net", 60, 60, "piece"),
 ]
 
+# Display-only spelling and capitalisation. INVENTORY keeps the farm's names so product IDs, image
+# matching and the audit stay stable. Old spellings remain searchable via src/data/productKeywords.ts.
+# Uncertain terms (Whailtale, HB, AFR, Pinku, Iovary, Layertail, Princewean, Chillimosic) are NOT
+# changed here until the farm confirms them.
+DISPLAY_CATEGORIES = {
+    "SWORDTAILS": "Swordtails",
+    "PLATIES": "Platies",
+    "GUPPIES": "Guppies",
+    "ZEBRA": "Zebra danios",
+    "BETTA": "Betta",
+    "POLAR PARROT FISH": "Polar parrot fish",
+    "ZEBRA CONVICT": "Zebra convict",
+    "GREEN TERROR": "Green terror",
+    "RED JEWEL": "Red jewel",
+    "ANGEL": "Angelfish",
+    "SHRIMPS": "Shrimps",
+    "CRAY FISH": "Crayfish",
+    "WATER PLANTS": "Water plants",
+    "FISH FOOD": "Fish food",
+    "OTHER ACCESSORIES": "Other accessories",
+}
+
+DISPLAY_NAMES = {
+    "Albino swordtail Red": "Albino swordtail red",
+    "Albino Yellow swordtail": "Albino yellow swordtail",
+    "Red tuxedo Swordtail": "Red tuxedo swordtail",
+    "Green tuxedo Swordtail": "Green tuxedo swordtail",
+    "Red Pintail platy": "Red pintail platy",
+    "Red wagtail High fin": "Red wagtail high fin",
+    "Red wagtail Pintail": "Red wagtail pintail",
+    "Mickey mouse": "Mickey Mouse",
+    "Pecoak blue": "Peacock blue",
+    "Snow White": "Snow white",
+    "Golden Yellow tuxedo": "Golden yellow tuxedo",
+    "Red mosic": "Red mosaic",
+    "Yellow Mosic": "Yellow mosaic",
+    "Pandora blue mosic": "Pandora blue mosaic",
+    "Golden flemingo": "Golden flamingo",
+    "Green diomond": "Green diamond",
+    "Yellow Pinku": "Yellow pinku",
+    "Hb red Curly": "HB red curly",
+    "Afr white ear": "AFR white ear",
+    "Majenta tiger": "Magenta tiger",
+    "Dark Green": "Dark green",
+    "Flourascent green": "Fluorescent green",
+    "Galaxy multicolour plakart": "Galaxy multicolour plakat",
+    "Valantine Pink": "Valentine pink",
+    "Electric Blue": "Electric blue",
+    "Water cabage": "Water cabbage",
+    "Amazon sord": "Amazon sword",
+    "Hygrophilla Difformis": "Hygrophila difformis",
+    "Valisernia": "Vallisneria",
+}
+
 CAT_META = {
     "SWORDTAILS": "Livebearer swordtails farm-bred in Thrissur. Sold per pair. Confirm the current batch on WhatsApp.",
     "PLATIES": "Platies farm-bred at Midhula Farm Hut, Thrissur. Sold per pair.",
@@ -242,6 +296,8 @@ def main():
 
     for i, (cat, name, lo, hi, unit) in enumerate(INVENTORY, 1):
         match, kind, score = best_image(name, cat, catalog, used)
+        disp_cat = DISPLAY_CATEGORIES.get(cat, cat)
+        disp_name = DISPLAY_NAMES.get(name, name)
         images = []
         image_file = None
         if match:
@@ -264,8 +320,8 @@ def main():
         has_range = lo != hi
         product = {
             "id": pid,
-            "name": name,
-            "category": cat,
+            "name": disp_name,
+            "category": disp_cat,
             "categorySlug": slug(cat),
             "subcategory": None,
             "price": None if has_range else lo,
@@ -277,7 +333,7 @@ def main():
             "images": images,
             "imageKind": kind,
             "imageMatchScore": round(score, 3),
-            "description": f"{name} from Midhula Farm Hut, Nooluvally, Thrissur. Sold per {unit}. Live batch and dispatch confirmed on WhatsApp before payment.",
+            "description": f"{disp_name} from Midhula Farm Hut, Nooluvally, Thrissur. Sold per {unit}. Live batch and dispatch confirmed on WhatsApp before payment.",
             "availability": "Confirm current batch on WhatsApp",
             "createdAt": TODAY,
             "updatedAt": TODAY,
@@ -290,7 +346,7 @@ def main():
         img = next((p["images"][0] for p in items if p["images"]), "")
         cat_list.append(
             {
-                "title": cat,
+                "title": DISPLAY_CATEGORIES.get(cat, cat),
                 "slug": slug(cat),
                 "description": CAT_META[cat],
                 "image": img,
@@ -301,7 +357,9 @@ def main():
     # Audit
     expected_by_cat = {}
     for cat, name, lo, hi, unit in INVENTORY:
-        expected_by_cat.setdefault(cat, []).append((name, lo, hi, unit))
+        expected_by_cat.setdefault(DISPLAY_CATEGORIES.get(cat, cat), []).append(
+            (DISPLAY_NAMES.get(name, name), lo, hi, unit)
+        )
     audit_cats = []
     missing = []
     price_mismatch = []

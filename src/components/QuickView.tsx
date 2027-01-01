@@ -17,6 +17,9 @@ import {
   IconPlus,
   IconWhatsApp,
 } from "./ui";
+import { ListingTags } from "./shop/ListingTags";
+import { SpeciesCare } from "./shop/SpeciesCare";
+import { DispatchNote } from "./shop/DispatchNote";
 
 export function QuickView({
   product,
@@ -103,12 +106,18 @@ export function QuickView({
                   </h3>
                   <p className="mt-4 text-xl font-semibold text-navy">{formatPrice(product)}</p>
                   <p className="mt-3 text-sm leading-relaxed text-fog">{product.description}</p>
-                  <p className="mt-3 text-xs text-muted">{product.availability}</p>
+                  <div className="mt-3">
+                    <ListingTags product={product} />
+                  </div>
                   {product.imageKind !== "catalog-match" ? (
                     <p className="mt-2 text-xs text-muted">
                       Category photograph — not a verified photo of this exact batch.
                     </p>
                   ) : null}
+                  <div className="mt-4">
+                    <SpeciesCare product={product} />
+                  </div>
+                  <DispatchNote className="mt-3" />
                   <a
                     href={`/product/${product.id}`}
                     className="mt-4 inline-block text-sm font-semibold text-navy underline"
@@ -158,7 +167,7 @@ export function QuickView({
                     className="mt-2.5 flex min-h-12 items-center justify-center gap-2 rounded-full border border-line py-3 text-[11px] uppercase tracking-[0.16em] text-ink"
                   >
                     <IconWhatsApp className="size-4" />
-                    Ask about {product.name}
+                    Send enquiry on WhatsApp
                   </a>
                   <p className="mt-2 text-center text-[10px] text-muted">
                     WhatsApp is an enquiry — it does not confirm an order.
