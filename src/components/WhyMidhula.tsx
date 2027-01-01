@@ -14,7 +14,7 @@ const FEATURES = [
     ),
   },
   {
-    title: "One WhatsApp checkout",
+    title: "One WhatsApp enquiry",
     body: "Add varieties to your bag, send the list, and confirm live price and dispatch before you pay.",
     icon: (
       <svg viewBox="0 0 32 32" className="size-5 md:size-6" fill="none" stroke="currentColor" strokeWidth="1.6">

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { CatalogueProduct } from "@/lib/catalogue";
 import { formatPrice } from "@/lib/catalogue";
+import { productImageAlt } from "@/lib/seo";
 import { useCart } from "../CartProvider";
 import { IconBag } from "../ui";
 import { WishButton } from "./WishButton";
@@ -18,7 +19,7 @@ export function ProductCard({ product }: { product: CatalogueProduct }) {
       <div className="relative">
         <Link href={`/product/${product.id}`} className="block aspect-square overflow-hidden bg-soft">
           {img ? (
-            <img loading="lazy" decoding="async" src={img} alt={product.name} className="h-full w-full object-cover" />
+            <img loading="lazy" decoding="async" src={img} alt={productImageAlt(product)} className="h-full w-full object-cover" />
           ) : null}
           {product.imageKind !== "catalog-match" ? (
             <span className="absolute bottom-2 left-2 rounded bg-white/90 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-muted">

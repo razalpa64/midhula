@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import audit from "@/data/catalogue-audit.json";
+
+// Internal verification page. Not for search engines.
+export const metadata: Metadata = {
+  title: "Inventory verification",
+  robots: { index: false, follow: false },
+};
 
 export default function AuditPage() {
   return (

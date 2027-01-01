@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Faq } from "@/components/Faq";
 import { PublicShell } from "@/components/PublicShell";
 import { FAQS } from "@/data/farmData";
 
-export const metadata: Metadata = {
-  title: "FAQ",
+export const metadata: Metadata = pageMetadata({
+  title: "FAQ: ordering, dispatch and live fish care",
   description:
-    "Answers about ordering on WhatsApp, listed prices, dispatch across India and caring for live ornamental fish from Midhula Farm Hut.",
-  alternates: { canonical: "/faq" },
-};
+    "Answers about WhatsApp enquiries, listed prices, dispatch across India, dead-on-arrival terms and caring for live ornamental fish from Midhula Farm Hut.",
+  path: "/faq",
+});
 
 // Same questions and answers as the visible FAQ.
 const faqJsonLd = {

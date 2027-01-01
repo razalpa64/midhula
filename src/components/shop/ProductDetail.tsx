@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { CatalogueProduct } from "@/lib/catalogue";
 import { CATALOGUE_PRODUCTS, buildProductWhatsApp, formatPrice, lineListed } from "@/lib/catalogue";
+import { productImageAlt, productSummary } from "@/lib/seo";
 import { pushRecent, toggleWish, useWishlistIds } from "@/lib/clientLists";
 import { acquireScrollLock } from "@/lib/scrollLock";
 import { useCart } from "../CartProvider";
@@ -60,12 +61,18 @@ export function ProductDetail({
       <nav aria-label="Breadcrumb" className="text-xs text-muted">
         <ol className="flex flex-wrap items-center gap-1">
           <li>
-            <Link href="/#shop" className="underline">
-              Shop
+            <Link href="/" className="underline">
+              Home
             </Link>
           </li>
           <li aria-hidden="true">/</li>
-          <li aria-current="page">{product.category}</li>
+          <li>
+            <Link href={`/shop/${product.categorySlug}`} className="underline">
+              {product.category}
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">{product.name}</li>
         </ol>
       </nav>
       <div className="mt-4 grid gap-8 md:grid-cols-2">
@@ -75,7 +82,7 @@ export function ProductDetail({
             onClick={() => setZoom(true)}
             className="overflow-hidden rounded-3xl bg-soft"
           >
-            <img src={product.images[0]} alt={product.name} className="aspect-square w-full object-cover" />
+            <img src={product.images[0]} alt={productImageAlt(product)} className="aspect-square w-full object-cover" />
           </button>
           {zoom ? (
             <button
@@ -84,7 +91,7 @@ export function ProductDetail({
               onClick={() => setZoom(false)}
               aria-label="Close image"
             >
-              <img src={product.images[0]} alt={product.name} className="max-h-[90vh] max-w-full object-contain" />
+              <img src={product.images[0]} alt={productImageAlt(product)} className="max-h-[90vh] max-w-full object-contain" />
             </button>
           ) : null}
           {product.imageKind !== "catalog-match" ? (
@@ -106,7 +113,7 @@ export function ProductDetail({
             <ListingTags product={product} />
             <span className="text-xs text-muted">Batch confirmed on WhatsApp. Not a stock count.</span>
           </div>
-          <p className="mt-4 text-sm leading-relaxed text-muted">{product.description}</p>
+          <p className="mt-4 text-sm leading-relaxed text-muted">{productSummary(product)}</p>
           <ul className="mt-4 space-y-1.5 text-[13px] text-muted">
             <li>Oxygen-packed dispatch from Chembuchira, Thrissur.</li>
             <li>Sold per {product.unit}.</li>

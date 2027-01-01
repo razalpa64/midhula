@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/LegalPage";
 
-export const metadata: Metadata = {
-  title: "Dispatch",
+export const metadata: Metadata = pageMetadata({
+  title: "Dispatch and delivery across India",
   description:
-    "How Midhula Farm Hut dispatches live ornamental fish and live feeds across India.",
-  alternates: { canonical: "/shipping" },
-};
+    "How Midhula Farm Hut dispatches live ornamental fish and live feeds from Chembuchira, Thrissur, across Kerala and India. Charges and dispatch day are confirmed on WhatsApp.",
+  path: "/shipping",
+});
 
 export default function ShippingPage() {
   return (
