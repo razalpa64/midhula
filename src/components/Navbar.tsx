@@ -166,12 +166,13 @@ export function Navbar({
           <button
             type="button"
             onClick={onOpenEnquiryList}
-            className="relative hidden size-11 shrink-0 place-items-center rounded-full text-navy md:grid"
-            aria-label={`Open bag, ${selectedCount} items`}
+            className="hidden h-11 shrink-0 items-center gap-2 rounded-full border border-navy bg-white pl-3.5 pr-2.5 text-sm font-semibold text-navy transition-colors hover:bg-navy hover:text-white md:inline-flex"
+            aria-label={`Open bag, ${selectedCount} ${selectedCount === 1 ? "item" : "items"}`}
           >
-            <IconBag className="size-5" />
+            <IconBag className="size-[18px]" />
+            <span>Bag</span>
             {selectedCount > 0 ? (
-              <span className="absolute right-1 top-1 grid min-w-4 place-items-center rounded-full bg-navy px-1 text-[10px] font-bold leading-4 text-white">
+              <span className="grid min-w-6 place-items-center rounded-full bg-navy px-1.5 py-0.5 text-[11px] font-bold leading-none text-white">
                 {selectedCount}
               </span>
             ) : null}
