@@ -13,7 +13,7 @@ export function Faq({ preview = false }: { preview?: boolean }) {
   return (
     <section id="faq" className="px-3 py-6 md:px-8 md:py-16">
       <div className="mx-auto grid max-w-[1180px] gap-6 md:grid-cols-12 md:gap-14">
-        <div className="md:col-span-4 md:flex md:flex-col md:justify-between">
+        <div className="md:sticky md:top-28 md:col-span-4 md:self-start">
           <SectionHead
             eyebrow="FAQ"
             title="Questions, answered plainly"
@@ -29,7 +29,7 @@ export function Faq({ preview = false }: { preview?: boolean }) {
               ) : null
             }
           />
-          <div className="mt-8 hidden rounded-2xl border border-line bg-soft p-5 md:block">
+          <div className="mt-8 hidden rounded-2xl border border-line bg-soft p-6 md:block">
             <p className="font-display text-[15px] font-bold text-navy">Still have a question?</p>
             <p className="mt-1.5 text-sm leading-relaxed text-muted">
               Send the varieties you are looking at and your tank size. Opening the chat is not a confirmed order.
