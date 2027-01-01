@@ -13,6 +13,7 @@ export default function ReviewsPage() {
   return (
     <PublicShell>
       <main id="main-content">
+        <h1 className="sr-only">Midhula Farm Hut reviews</h1>
         <Reviews />
       </main>
     </PublicShell>

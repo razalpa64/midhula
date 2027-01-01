@@ -66,7 +66,6 @@ function ShellInner({
         searchQuery={searchQuery}
       />
       {children}
-      <Footer />
 
       {cart.totalCount > 0 && !cart.drawerOpen ? (
         <div className="fixed bottom-5 left-1/2 z-[65] hidden w-[min(92vw,420px)] -translate-x-1/2 overflow-hidden rounded-full bg-navy text-white shadow-xl md:flex">
@@ -144,6 +143,8 @@ function ShellInner({
           </div>
         </nav>
       ) : null}
+
+      <Footer />
 
       <EnquiryDrawer
         selectedItems={cart.selectedItems}

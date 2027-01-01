@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { CatalogueProduct } from "@/lib/catalogue";
 import { CATALOGUE_PRODUCTS, buildProductWhatsApp, formatPrice } from "@/lib/catalogue";
-import { pushRecent, readIds, toggleWish, WISH_KEY } from "@/lib/clientLists";
+import { pushRecent, toggleWish, useWishlistIds } from "@/lib/clientLists";
 import { useCart } from "../CartProvider";
 import { ProductCard } from "./ProductCard";
-import { IconBag, IconMinus, IconPlus, IconWhatsApp } from "../ui";
+import { IconBag, IconHeart, IconMinus, IconPlus, IconWhatsApp } from "../ui";
 
 export function ProductDetail({
   product,
@@ -18,7 +18,7 @@ export function ProductDetail({
 }) {
   const cart = useCart();
   const [qty, setQty] = useState(1);
-  const [saved, setSaved] = useState(false);
+  const saved = useWishlistIds().includes(product.id);
   const [url, setUrl] = useState("");
   const [zoom, setZoom] = useState(false);
   const [recent, setRecent] = useState<typeof CATALOGUE_PRODUCTS>([]);
@@ -31,8 +31,16 @@ export function ProductDetail({
   }, [product.id]);
 
   useEffect(() => {
+    if (!zoom) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setZoom(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [zoom]);
+
+  useEffect(() => {
     setUrl(window.location.href);
-    setSaved(readIds(WISH_KEY).includes(product.id));
     const ids = pushRecent(product.id).filter((x) => x !== product.id);
     setRecent(CATALOGUE_PRODUCTS.filter((p) => ids.includes(p.id)).slice(0, 4));
   }, [product.id]);
@@ -41,12 +49,17 @@ export function ProductDetail({
 
   return (
     <div className="mx-auto max-w-[1000px] px-4 py-8 pb-8">
-      <p className="text-xs text-muted">
-        <Link href="/#shop" className="underline">
-          Shop
-        </Link>{" "}
-        / {product.category}
-      </p>
+      <nav aria-label="Breadcrumb" className="text-xs text-muted">
+        <ol className="flex flex-wrap items-center gap-1">
+          <li>
+            <Link href="/#shop" className="underline">
+              Shop
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">{product.category}</li>
+        </ol>
+      </nav>
       <div className="mt-4 grid gap-8 md:grid-cols-2">
         <div>
           <button
@@ -116,10 +129,14 @@ export function ProductDetail({
           <p className="mt-2 text-[11px] text-muted">Opening WhatsApp sends an enquiry. It does not confirm an order.</p>
           <button
             type="button"
-            onClick={() => setSaved(toggleWish(product.id).includes(product.id))}
-            className="mt-4 text-sm font-semibold underline"
+            onClick={() => toggleWish(product.id)}
+            aria-pressed={saved}
+            className={`mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors ${
+              saved ? "border-navy bg-navy text-white" : "border-line bg-white text-navy hover:border-navy"
+            }`}
           >
-            {saved ? "Remove from wishlist" : "Save to wishlist"}
+            <IconHeart filled={saved} className="size-4" />
+            {saved ? "Saved to wishlist · remove" : "Save to wishlist"}
           </button>
         </div>
       </div>

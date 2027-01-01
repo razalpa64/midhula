@@ -8,9 +8,9 @@ import {
   type CatalogueProduct,
 } from "@/lib/catalogue";
 import { buildWhatsAppUrl } from "@/data/farmData";
-import { readIds, toggleWish, WISH_KEY } from "@/lib/clientLists";
 import { rankProducts } from "@/lib/search";
-import { IconBag, IconHeart, IconMinus, IconPlus } from "./ui";
+import { IconBag, IconMinus, IconPlus } from "./ui";
+import { WishButton } from "./shop/WishButton";
 
 const PAGE = 8;
 const PRICE_CEIL = Math.max(...CATALOGUE_PRODUCTS.map((p) => p.minPrice), 10);
@@ -43,12 +43,7 @@ export function Collection({
   const [sort, setSort] = useState("listed");
   const [visible, setVisible] = useState(PAGE);
   const [maxPrice, setMaxPrice] = useState(PRICE_CEIL);
-  const [wished, setWished] = useState<string[]>([]);
   const [sheetOpen, setSheetOpen] = useState(false);
-
-  useEffect(() => {
-    setWished(readIds(WISH_KEY));
-  }, []);
 
   const filtered = useMemo(() => {
     let list = CATALOGUE_PRODUCTS.filter((p) => {
@@ -188,7 +183,7 @@ export function Collection({
           </div>
         </div>
 
-        <div className="mt-3 grid grid-cols-2 gap-2.5 sm:gap-5 lg:grid-cols-4">
+        <div className="mt-3 grid grid-cols-2 gap-2.5 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
           {shown.map((product) => {
             const qty = quantities[product.id] ?? 0;
             const img = product.images[0];
@@ -197,57 +192,40 @@ export function Collection({
                 key={product.id}
                 className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm md:rounded-3xl"
               >
-                <button
-                  type="button"
-                  onClick={() => onQuickView(product)}
-                  className="relative block aspect-[4/5] w-full overflow-hidden bg-soft"
-                >
-                  {img ? (
-                    <img loading="lazy" decoding="async" src={img} alt={product.name} className="h-full w-full object-cover" />
-                  ) : null}
-                  {product.imageKind !== "catalog-match" ? (
-                    <span className="absolute bottom-2 left-2 rounded-full bg-white/95 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-muted">
-                      Category photo
-                    </span>
-                  ) : null}
-                  {qty > 0 ? (
-                    <span className="absolute left-2 top-2 rounded-full bg-navy px-2 py-0.5 text-[10px] font-semibold text-white">
-                      {qty}
-                    </span>
-                  ) : null}
-                  <span
-                    role="button"
-                    tabIndex={0}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setWished(toggleWish(product.id));
-                    }}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") {
-                        e.stopPropagation();
-                        setWished(toggleWish(product.id));
-                      }
-                    }}
-                    className={`absolute right-2 top-2 grid size-8 place-items-center rounded-full bg-white/95 ${
-                      wished.includes(product.id) ? "text-navy" : "text-muted"
-                    }`}
-                    aria-label={wished.includes(product.id) ? "Remove from wishlist" : "Save to wishlist"}
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => onQuickView(product)}
+                    className="relative block aspect-[4/5] w-full overflow-hidden bg-soft"
                   >
-                    <IconHeart className="size-3.5" />
-                  </span>
-                </button>
+                    {img ? (
+                      <img loading="lazy" decoding="async" src={img} alt={product.name} className="h-full w-full object-cover" />
+                    ) : null}
+                    {product.imageKind !== "catalog-match" ? (
+                      <span className="absolute bottom-2 left-2 rounded-full bg-white/95 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-muted">
+                        Category photo
+                      </span>
+                    ) : null}
+                  </button>
+                  {qty > 0 ? (
+                    <span className="pointer-events-none absolute left-2 top-2 rounded-full bg-navy px-2 py-0.5 text-[10px] font-semibold text-white">
+                      In bag · {qty}
+                    </span>
+                  ) : null}
+                  <WishButton id={product.id} name={product.name} className="absolute right-2 top-2" />
+                </div>
                 <div className="flex flex-1 flex-col gap-2 p-2.5 md:px-4 md:py-3">
-                  <button type="button" onClick={() => onQuickView(product)} className="text-left">
+                  <div>
                     <p className="hidden text-[10px] font-semibold uppercase tracking-wide text-muted md:block">
                       {product.category}
                     </p>
                     <h3 className="mt-0.5 line-clamp-2 font-display text-[13px] font-bold leading-tight md:text-lg">
-                      {product.name}
+                      <button type="button" onClick={() => onQuickView(product)} className="text-left">
+                        {product.name}
+                      </button>
                     </h3>
-                    <p className="mt-1 text-[12px] font-semibold text-navy md:text-sm">
-                      {formatPrice(product)}
-                    </p>
-                  </button>
+                    <p className="mt-1 text-[12px] font-semibold text-navy md:text-sm">{formatPrice(product)}</p>
+                  </div>
                   {qty === 0 ? (
                     <button
                       type="button"
@@ -310,7 +288,7 @@ export function Collection({
             <div className="absolute inset-x-0 bottom-0 max-h-[82vh] overflow-y-auto rounded-t-[26px] bg-page px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3 shadow-2xl">
               <div className="mx-auto h-1 w-10 rounded-full bg-line" />
               <div className="mt-4 flex items-center justify-between">
-                <h3 className="font-display text-lg font-extrabold tracking-tight">Filter &amp; sort</h3>
+                <h2 className="font-display text-lg font-extrabold tracking-tight">Filter &amp; sort</h2>
                 {filterCount > 0 ? (
                   <button type="button" onClick={reset} className="text-sm font-semibold text-navy underline">
                     Clear
