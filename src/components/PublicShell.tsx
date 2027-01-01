@@ -80,7 +80,7 @@ function ShellInner({
             <IconBag className="size-5" />
             <motion.span
               key={cart.totalCount}
-              initial={{ scale: 0.7, opacity: 0.5 }}
+              initial={{ scale: 0.85, opacity: 0.7 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ type: "spring", stiffness: 420, damping: 16 }}
               className="inline-block text-sm font-semibold"
@@ -124,7 +124,7 @@ function ShellInner({
               {cart.totalCount > 0 ? (
                 <motion.span
                   key={cart.totalCount}
-                  initial={{ scale: 0.6 }}
+                  initial={{ scale: 0.8 }}
                   animate={{ scale: 1 }}
                   transition={{ type: "spring", stiffness: 480, damping: 15 }}
                   className="absolute right-[22%] top-1 grid min-w-4 place-items-center rounded-full bg-navy px-1 text-[9px] font-bold leading-4 text-white"

@@ -34,7 +34,7 @@ export function WishButton({
     >
       <motion.span
         key={String(saved)}
-        initial={{ scale: 0.5 }}
+        initial={{ scale: 0.8 }}
         animate={{ scale: 1 }}
         transition={{ type: "spring", stiffness: 500, damping: 14 }}
         className="grid place-items-center"

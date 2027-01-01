@@ -36,10 +36,10 @@ export function HowItWorks() {
           {STEPS.map((s, i) => (
             <motion.li
               key={s.n}
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 6 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "0px 0px -6% 0px" }}
-              transition={{ duration: 0.6, delay: i * 0.08, ease: EASE }}
+              transition={{ duration: 0.45, delay: i * 0.05, ease: EASE }}
               className="group relative w-[80%] shrink-0 snap-start rounded-2xl border border-line bg-white p-4 md:w-auto md:rounded-3xl md:p-7 md:transition-shadow md:duration-500 md:hover:shadow-lg md:hover:shadow-navy/5"
             >
               <span

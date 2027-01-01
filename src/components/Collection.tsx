@@ -218,11 +218,11 @@ export function Collection({
             return (
               <motion.article
                 key={product.id}
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 6 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "0px 0px -6% 0px" }}
-                transition={{ duration: 0.6, delay: (i % 4) * 0.05, ease: EASE }}
-                className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow duration-500 md:rounded-3xl md:hover:shadow-xl md:hover:shadow-navy/10"
+                transition={{ duration: 0.45, delay: (i % 4) * 0.03, ease: EASE }}
+                className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow duration-500 md:rounded-3xl md:hover:shadow-lg md:hover:shadow-navy/5"
               >
                 <div className="relative">
                   <button
@@ -236,7 +236,7 @@ export function Collection({
                         decoding="async"
                         src={img}
                         alt={product.name}
-                        className="h-full w-full object-cover md:transition-transform md:duration-700 md:group-hover:scale-105"
+                        className="h-full w-full object-cover md:transition-transform md:duration-700 md:group-hover:scale-[1.02]"
                       />
                     ) : null}
                     {product.imageKind !== "catalog-match" ? (

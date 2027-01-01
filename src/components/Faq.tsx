@@ -60,7 +60,7 @@ export function Faq({ preview = false }: { preview?: boolean }) {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.35, ease: EASE }}
+                      transition={{ duration: 0.3, ease: EASE }}
                       className="overflow-hidden"
                     >
                       <p className="pb-5 pr-10 text-[14px] leading-relaxed text-muted md:pb-6 md:text-[15px]">{item.a}</p>
