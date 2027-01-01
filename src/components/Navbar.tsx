@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { BRAND_INFO } from "@/data/farmData";
 import { CATALOGUE_PRODUCTS } from "@/lib/catalogue";
+import { useDialog } from "@/lib/useDialog";
 import { useSmoothScroll } from "./SmoothScroll";
 import { IconBag, IconClose, IconMenu, IconSearch } from "./ui";
 
@@ -65,6 +66,8 @@ export function Navbar({
   const lenis = useSmoothScroll();
   const router = useRouter();
   const closeRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  useDialog(open, menuRef, () => setOpen(false));
   // The menu is portalled to <body> so no parent (header, page shell) can clip or tint it.
 
   useEffect(() => {
@@ -85,21 +88,6 @@ export function Navbar({
     return () => window.clearTimeout(t);
   }, [q]);
 
-  // Lock page scroll while the menu is open, move focus into it, and close on Escape.
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    if (!open) return;
-    closeRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
-
   // Internal links route client-side; "#section" links on the home page scroll smoothly.
   // External links and modified clicks (new tab) are left to the browser.
   const navigate = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -111,8 +99,11 @@ export function Navbar({
     if (hashAt !== -1 && window.location.pathname === "/") {
       const el = document.querySelector(href.slice(hashAt)) as HTMLElement | null;
       if (el) {
-        if (lenis) lenis.scrollTo(el, { offset: -80, duration: 1.1 });
-        else el.scrollIntoView({ behavior: "smooth" });
+        // Wait for the menu's scroll lock to release first, or the restore would cancel this scroll.
+        window.setTimeout(() => {
+          if (lenis) lenis.scrollTo(el, { offset: -80, duration: 1.1 });
+          else el.scrollIntoView({ behavior: "smooth" });
+        }, 60);
         return;
       }
     }
@@ -203,6 +194,8 @@ export function Navbar({
       {open
         ? createPortal(
         <div
+          ref={menuRef}
+          tabIndex={-1}
           role="dialog"
           aria-modal="true"
           aria-label="Menu"

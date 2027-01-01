@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import type { CatalogueProduct } from "@/lib/catalogue";
 import { CATALOGUE_PRODUCTS, buildProductWhatsApp, formatPrice } from "@/lib/catalogue";
 import { pushRecent, toggleWish, useWishlistIds } from "@/lib/clientLists";
+import { acquireScrollLock } from "@/lib/scrollLock";
 import { useCart } from "../CartProvider";
 import { ProductCard } from "./ProductCard";
 import { IconBag, IconHeart, IconMinus, IconPlus, IconWhatsApp } from "../ui";
@@ -32,11 +33,15 @@ export function ProductDetail({
 
   useEffect(() => {
     if (!zoom) return;
+    const release = acquireScrollLock();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setZoom(false);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      release();
+    };
   }, [zoom]);
 
   useEffect(() => {

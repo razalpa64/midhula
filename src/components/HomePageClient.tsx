@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CatalogueProduct } from "@/lib/catalogue";
 import { useCart } from "./CartProvider";
 import { CategoryTiles } from "./CategoryTiles";
@@ -39,7 +39,12 @@ function HomeBody({
   const lenis = useSmoothScroll();
   const [quickView, setQuickView] = useState<CatalogueProduct | null>(null);
 
+  // Apply ?q= and ?cat= once, on arrival. Without this guard the effect re-runs when Lenis
+  // finishes starting on desktop and overwrites whatever the visitor has searched since.
+  const arrivedRef = useRef(false);
   useEffect(() => {
+    if (arrivedRef.current) return;
+    arrivedRef.current = true;
     const params = new URLSearchParams(window.location.search);
     const qq = params.get("q");
     const cc = params.get("cat");

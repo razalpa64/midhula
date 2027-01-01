@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   CATALOGUE_CATEGORIES,
   CATALOGUE_PRODUCTS,
@@ -9,7 +9,8 @@ import {
 } from "@/lib/catalogue";
 import { buildWhatsAppUrl } from "@/data/farmData";
 import { rankProducts } from "@/lib/search";
-import { IconBag, IconMinus, IconPlus } from "./ui";
+import { IconBag, IconClose, IconMinus, IconPlus } from "./ui";
+import { useDialog } from "@/lib/useDialog";
 import { WishButton } from "./shop/WishButton";
 
 const PAGE = 8;
@@ -44,6 +45,8 @@ export function Collection({
   const [visible, setVisible] = useState(PAGE);
   const [maxPrice, setMaxPrice] = useState(PRICE_CEIL);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const sheetRef = useRef<HTMLDivElement>(null);
+  useDialog(sheetOpen, sheetRef, () => setSheetOpen(false));
 
   const filtered = useMemo(() => {
     let list = CATALOGUE_PRODUCTS.filter((p) => {
@@ -69,15 +72,6 @@ export function Collection({
   const filterCount =
     (activeCategory ? 1 : 0) + (maxPrice < PRICE_CEIL ? 1 : 0) + (sort !== "listed" ? 1 : 0);
 
-  useEffect(() => {
-    if (!sheetOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSheetOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [sheetOpen]);
-
   const reset = () => {
     setLocalQ("");
     onClearSearch();
@@ -102,7 +96,7 @@ export function Collection({
           </p>
         </div>
 
-        <div className="sticky top-[calc(3.75rem+env(safe-area-inset-top))] z-20 -mx-1 mt-4 flex items-center justify-between gap-3 bg-soft/95 py-2 backdrop-blur-md md:hidden">
+        <div className="sticky top-[calc(4.1rem+env(safe-area-inset-top))] z-20 -mx-1 mt-4 flex items-center justify-between gap-3 bg-soft/95 py-2 backdrop-blur-md md:hidden">
           <p className="min-w-0 truncate text-xs text-muted">
             <span className="font-semibold text-ink">{catTitle ?? "All varieties"}</span>
             {` · ${filtered.length} ${filtered.length === 1 ? "product" : "products"}`}
@@ -278,22 +272,36 @@ export function Collection({
         ) : null}
 
         {sheetOpen ? (
-          <div className="fixed inset-0 z-[70] md:hidden" role="dialog" aria-modal="true" aria-label="Filter and sort">
-            <button
-              type="button"
-              onClick={() => setSheetOpen(false)}
-              className="absolute inset-0 bg-navy/40"
-              aria-label="Close filters"
-            />
-            <div className="absolute inset-x-0 bottom-0 max-h-[82vh] overflow-y-auto rounded-t-[26px] bg-page px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3 shadow-2xl">
+          <div
+            ref={sheetRef}
+            tabIndex={-1}
+            className="fixed inset-0 z-[70] outline-none md:hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="filter-sheet-title"
+          >
+            <div aria-hidden="true" onClick={() => setSheetOpen(false)} className="absolute inset-0 bg-navy/40" />
+            <div className="absolute inset-x-0 bottom-0 max-h-[82dvh] overflow-y-auto overscroll-contain rounded-t-[26px] bg-page px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3 shadow-2xl">
               <div className="mx-auto h-1 w-10 rounded-full bg-line" />
-              <div className="mt-4 flex items-center justify-between">
-                <h2 className="font-display text-lg font-extrabold tracking-tight">Filter &amp; sort</h2>
-                {filterCount > 0 ? (
-                  <button type="button" onClick={reset} className="text-sm font-semibold text-navy underline">
-                    Clear
+              <div className="mt-4 flex items-center justify-between gap-3">
+                <h2 id="filter-sheet-title" className="font-display text-lg font-extrabold tracking-tight">
+                  Filter &amp; sort
+                </h2>
+                <div className="flex items-center gap-2">
+                  {filterCount > 0 ? (
+                    <button type="button" onClick={reset} className="min-h-11 px-2 text-sm font-semibold text-navy underline">
+                      Clear
+                    </button>
+                  ) : null}
+                  <button
+                    type="button"
+                    onClick={() => setSheetOpen(false)}
+                    className="grid size-11 place-items-center rounded-full border border-line bg-white text-ink"
+                    aria-label="Close filters"
+                  >
+                    <IconClose className="size-4" />
                   </button>
-                ) : null}
+                </div>
               </div>
 
               <div className="mt-5">

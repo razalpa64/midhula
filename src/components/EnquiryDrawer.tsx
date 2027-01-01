@@ -1,9 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { buildBagWhatsApp } from "@/lib/catalogue";
-import { useSmoothScroll } from "./SmoothScroll";
+import { useDialog } from "@/lib/useDialog";
 import {
   EASE,
   IconClose,
@@ -56,7 +56,8 @@ export function EnquiryDrawer({
   checkoutHref?: string;
   onBrowseShop: () => void;
 }) {
-  const lenis = useSmoothScroll();
+  const dialogRef = useRef<HTMLElement>(null);
+  useDialog(isOpen, dialogRef, onClose);
   const [name, setName] = useState("");
   const [place, setPlace] = useState("");
   const [notes, setNotes] = useState("");
@@ -80,15 +81,6 @@ export function EnquiryDrawer({
     [selectedItems, name, place, notes]
   );
 
-  useEffect(() => {
-    if (!isOpen) return;
-    if (lenis) lenis.stop();
-    document.body.style.overflow = "hidden";
-    return () => {
-      if (lenis) lenis.start();
-      document.body.style.overflow = "";
-    };
-  }, [isOpen, lenis]);
 
 
 
@@ -105,6 +97,8 @@ export function EnquiryDrawer({
             aria-hidden="true"
           />
           <motion.aside
+            ref={dialogRef}
+            tabIndex={-1}
             className="fixed right-0 top-0 z-[95] flex h-full w-full max-w-md flex-col border-l border-line bg-pond pt-[env(safe-area-inset-top)]"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}

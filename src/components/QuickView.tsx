@@ -1,14 +1,14 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { buildWhatsAppUrl } from "@/data/farmData";
 import {
   buildProductWhatsApp,
   formatPrice,
   type CatalogueProduct,
 } from "@/lib/catalogue";
-import { useSmoothScroll } from "./SmoothScroll";
+import { useDialog } from "@/lib/useDialog";
 import {
   EASE,
   IconCheck,
@@ -29,23 +29,13 @@ export function QuickView({
   onClose: () => void;
   onAddOrUpdate: (product: CatalogueProduct, qty: number) => void;
 }) {
-  const lenis = useSmoothScroll();
+  const dialogRef = useRef<HTMLDivElement>(null);
   const [qty, setQty] = useState(1);
+  useDialog(!!product, dialogRef, onClose);
 
   useEffect(() => {
-    if (product) {
-      setQty(Math.max(1, currentQty || 1));
-      if (lenis) lenis.stop();
-      document.body.style.overflow = "hidden";
-    } else {
-      if (lenis) lenis.start();
-      document.body.style.overflow = "";
-    }
-    return () => {
-      if (lenis) lenis.start();
-      document.body.style.overflow = "";
-    };
-  }, [product, currentQty, lenis]);
+    if (product) setQty(Math.max(1, currentQty || 1));
+  }, [product, currentQty]);
 
   const whatsappHref = product
     ? typeof window !== "undefined"
@@ -67,6 +57,8 @@ export function QuickView({
           />
           <div className="pointer-events-none fixed inset-0 z-[97] flex items-end justify-center md:items-center md:p-4">
             <motion.div
+              ref={dialogRef}
+              tabIndex={-1}
               className="pointer-events-auto relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-t-[28px] border border-line bg-pond md:max-h-[90vh] md:flex-row md:rounded-3xl"
               initial={{ opacity: 0, y: 80 }}
               animate={{ opacity: 1, y: 0 }}
