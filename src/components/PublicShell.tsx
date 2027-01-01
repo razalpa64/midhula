@@ -83,7 +83,7 @@ function ShellInner({
             className="m-1.5 flex items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-navy"
           >
             <IconWhatsApp className="size-4" />
-            Order
+            Send enquiry on WhatsApp
           </button>
         </div>
       ) : null}
@@ -124,7 +124,7 @@ function ShellInner({
               >
                 <span className="flex items-center gap-1">
                   <IconWhatsApp className="size-4" />
-                  Order
+                  Send enquiry on WhatsApp
                 </span>
               </button>
             ) : (

@@ -6,28 +6,28 @@
   "note": "The supplied list contains 120 entries across 16 categories (prompt mentioned 130; this file matches the listed rows exactly).",
   "categories": [
     {
-      "category": "SWORDTAILS",
+      "category": "Swordtails",
       "expected": 15,
       "imported": 15,
       "missing": [],
       "extra": []
     },
     {
-      "category": "PLATIES",
+      "category": "Platies",
       "expected": 14,
       "imported": 14,
       "missing": [],
       "extra": []
     },
     {
-      "category": "GUPPIES",
+      "category": "Guppies",
       "expected": 45,
       "imported": 45,
       "missing": [],
       "extra": []
     },
     {
-      "category": "ZEBRA",
+      "category": "Zebra danios",
       "expected": 4,
       "imported": 4,
       "missing": [],
@@ -41,77 +41,77 @@
       "extra": []
     },
     {
-      "category": "BETTA",
+      "category": "Betta",
       "expected": 3,
       "imported": 3,
       "missing": [],
       "extra": []
     },
     {
-      "category": "POLAR PARROT FISH",
+      "category": "Polar parrot fish",
       "expected": 2,
       "imported": 2,
       "missing": [],
       "extra": []
     },
     {
-      "category": "ZEBRA CONVICT",
+      "category": "Zebra convict",
       "expected": 2,
       "imported": 2,
       "missing": [],
       "extra": []
     },
     {
-      "category": "GREEN TERROR",
+      "category": "Green terror",
       "expected": 1,
       "imported": 1,
       "missing": [],
       "extra": []
     },
     {
-      "category": "RED JEWEL",
+      "category": "Red jewel",
       "expected": 1,
       "imported": 1,
       "missing": [],
       "extra": []
     },
     {
-      "category": "ANGEL",
+      "category": "Angelfish",
       "expected": 3,
       "imported": 3,
       "missing": [],
       "extra": []
     },
     {
-      "category": "SHRIMPS",
+      "category": "Shrimps",
       "expected": 4,
       "imported": 4,
       "missing": [],
       "extra": []
     },
     {
-      "category": "CRAY FISH",
+      "category": "Crayfish",
       "expected": 4,
       "imported": 4,
       "missing": [],
       "extra": []
     },
     {
-      "category": "WATER PLANTS",
+      "category": "Water plants",
       "expected": 12,
       "imported": 12,
       "missing": [],
       "extra": []
     },
     {
-      "category": "FISH FOOD",
+      "category": "Fish food",
       "expected": 3,
       "imported": 3,
       "missing": [],
       "extra": []
     },
     {
-      "category": "OTHER ACCESSORIES",
+      "category": "Other accessories",
       "expected": 1,
       "imported": 1,
       "missing": [],

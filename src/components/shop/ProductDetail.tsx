@@ -3,12 +3,15 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { CatalogueProduct } from "@/lib/catalogue";
-import { CATALOGUE_PRODUCTS, buildProductWhatsApp, formatPrice } from "@/lib/catalogue";
+import { CATALOGUE_PRODUCTS, buildProductWhatsApp, formatPrice, lineListed } from "@/lib/catalogue";
 import { pushRecent, toggleWish, useWishlistIds } from "@/lib/clientLists";
 import { acquireScrollLock } from "@/lib/scrollLock";
 import { useCart } from "../CartProvider";
 import { ProductCard } from "./ProductCard";
 import { IconBag, IconHeart, IconMinus, IconPlus, IconWhatsApp } from "../ui";
+import { ListingTags } from "./ListingTags";
+import { SpeciesCare } from "./SpeciesCare";
+import { DispatchNote } from "./DispatchNote";
 
 export function ProductDetail({
   product,
@@ -96,10 +99,15 @@ export function ProductDetail({
           <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">{product.category}</p>
           <h1 className="mt-1 font-display text-3xl font-extrabold leading-tight">{product.name}</h1>
           <p className="mt-4 text-2xl font-semibold text-navy">{formatPrice(product)}</p>
-          <p className="mt-2 text-sm text-muted">{product.availability}</p>
+          <p className="mt-1 text-xs leading-relaxed text-muted">
+            Listed rate per {product.unit}. The farm confirms the final rate for your batch on WhatsApp.
+          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <ListingTags product={product} />
+            <span className="text-xs text-muted">Batch confirmed on WhatsApp. Not a stock count.</span>
+          </div>
           <p className="mt-4 text-sm leading-relaxed text-muted">{product.description}</p>
           <ul className="mt-4 space-y-1.5 text-[13px] text-muted">
-            <li>Listed price — live batch confirmed on WhatsApp before payment.</li>
             <li>Oxygen-packed dispatch from Chembuchira, Thrissur.</li>
             <li>Sold per {product.unit}.</li>
           </ul>
@@ -122,6 +130,11 @@ export function ProductDetail({
               {inBag > 0 ? "Update bag" : "Add to bag"}
             </button>
           </div>
+          <p className="mt-3 text-xs text-muted">
+            Estimated for {qty} {qty === 1 ? product.unit : `${product.unit}s`}:{" "}
+            <span className="font-semibold text-navy">{lineListed(product.minPrice, product.maxPrice, product.hasRange, qty)}</span>
+            {" "}at listed rates.
+          </p>
           <a
             href={wa}
             target="_blank"
@@ -129,9 +142,13 @@ export function ProductDetail({
             className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-full border border-line text-sm font-semibold"
           >
             <IconWhatsApp className="size-4" />
-            Order this on WhatsApp
+            Send enquiry on WhatsApp
           </a>
           <p className="mt-2 text-[11px] text-muted">Opening WhatsApp sends an enquiry. It does not confirm an order.</p>
+          <DispatchNote className="mt-4" />
+          <div className="mt-4">
+            <SpeciesCare product={product} />
+          </div>
           <button
             type="button"
             onClick={() => toggleWish(product.id)}

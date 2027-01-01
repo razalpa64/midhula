@@ -6,6 +6,7 @@ import { formatPrice } from "@/lib/catalogue";
 import { useCart } from "../CartProvider";
 import { IconBag } from "../ui";
 import { WishButton } from "./WishButton";
+import { ListingTags } from "./ListingTags";
 
 export function ProductCard({ product }: { product: CatalogueProduct }) {
   const img = product.images[0];
@@ -40,7 +41,7 @@ export function ProductCard({ product }: { product: CatalogueProduct }) {
           </Link>
         </h3>
         <p className="mt-2 text-sm font-semibold text-navy">{formatPrice(product)}</p>
-        <p className="mt-1 text-[11px] text-muted">{product.availability}</p>
+        <ListingTags product={product} className="mt-1" />
         <div className="mt-3">
           <button
             type="button"

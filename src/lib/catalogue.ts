@@ -9,6 +9,10 @@ export const CATALOGUE_PRODUCTS = data.products as CatalogueProduct[];
 export const CATALOGUE_CATEGORIES = data.categories as CatalogueCategory[];
 export const CATALOGUE_WHATSAPP = "918129120437";
 
+// Per-batch stock is not supplied by the farm yet, so every listing reads "Enquire". Do not show
+// "Available" or "Limited" until the farm provides real stock for that batch.
+export const STOCK_STATUS_LABEL = "Enquire";
+
 export function formatPrice(p: CatalogueProduct): string {
   if (p.hasRange) return `₹${p.minPrice}–₹${p.maxPrice} / ${p.unit}`;
   return `₹${p.price} / ${p.unit}`;
@@ -89,11 +93,11 @@ export function buildBagWhatsApp(
 
   const msg = `Hello Midhula Farm Hut, I would like to place an enquiry.
 
-ORDER LIST (listed prices — live batch confirmed by you)
+ENQUIRY LIST (listed rates; the farm confirms the live batch and final rate)
 
 ${lines.join("\n\n")}
 
-LISTED TOTAL: ${total}
+ESTIMATED TOTAL at listed rates: ${total}
 ${who ? `\n${who}\n` : ""}
 This is an enquiry only — not a confirmed order. Please share current batch photos, availability, delivery charge and the next dispatch.`;
 

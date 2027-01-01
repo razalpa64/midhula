@@ -41,7 +41,18 @@ export function Reviews({ preview = false }: { preview?: boolean }) {
                 </span>
                 <span className="min-w-0">
                   <span className="block font-semibold">{r.name}</span>
-                  <span className="block truncate text-muted">{r.meta}</span>
+                  {r.source ? (
+                    <a
+                      href={r.source.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="block truncate text-muted underline underline-offset-2"
+                    >
+                      {r.meta} · {r.source.label}
+                    </a>
+                  ) : (
+                    <span className="block truncate text-muted">{r.meta}</span>
+                  )}
                 </span>
               </footer>
             </blockquote>
