@@ -38,7 +38,7 @@ export function CategoryTiles({
                 type="button"
                 key={cat.slug}
                 onClick={() => onPick(cat.slug)}
-                className={`group w-[6.75rem] shrink-0 overflow-hidden rounded-2xl text-left transition-[box-shadow,transform] duration-300 active:scale-[0.97] md:w-auto md:hover:-translate-y-1 ${
+                className={`group w-[6.75rem] shrink-0 overflow-hidden rounded-2xl text-left transition-[box-shadow,transform] duration-300 active:scale-[0.97] md:w-auto md:hover:-translate-y-0.5 ${
                   on ? "ring-2 ring-navy" : "ring-1 ring-line"
                 }`}
               >
@@ -47,7 +47,7 @@ export function CategoryTiles({
                   decoding="async"
                   src={cat.image}
                   alt=""
-                  className="aspect-square w-full object-cover md:transition-transform md:duration-700 md:group-hover:scale-105"
+                  className="aspect-square w-full object-cover md:transition-transform md:duration-700 md:group-hover:scale-[1.02]"
                 />
                 <span className="block truncate bg-white px-2 py-1.5 text-[10px] font-semibold uppercase tracking-wide text-navy md:py-2 md:text-[11px]">
                   {cat.title}

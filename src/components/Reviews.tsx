@@ -29,10 +29,10 @@ export function Reviews({ preview = false }: { preview?: boolean }) {
           {REVIEWS.map((r, i) => (
             <motion.blockquote
               key={r.quote}
-              initial={{ opacity: 0, x: 24 }}
+              initial={{ opacity: 0, x: 8 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "0px 0px -6% 0px" }}
-              transition={{ duration: 0.6, delay: i * 0.07, ease: EASE }}
+              transition={{ duration: 0.45, delay: i * 0.05, ease: EASE }}
               className="relative w-[82%] shrink-0 snap-start rounded-2xl border border-line bg-white p-5 md:w-auto md:rounded-3xl md:p-8"
             >
               <span aria-hidden="true" className="absolute right-4 top-2 font-display text-6xl leading-none text-navy/10 md:right-6 md:text-7xl">

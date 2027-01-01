@@ -34,7 +34,7 @@ export function Hero({ onShop }: { onShop?: () => void }) {
         }}
       >
         <video
-          className="aspect-[3/4] h-full w-full object-cover object-center md:aspect-[16/8.6]"
+          className="block h-[clamp(280px,40svh,360px)] w-full object-cover object-center md:aspect-[16/8.6] md:h-auto"
           autoPlay
           muted
           loop
@@ -48,7 +48,7 @@ export function Hero({ onShop }: { onShop?: () => void }) {
         </video>
         <div className="absolute inset-0 bg-gradient-to-b from-navy/40 via-navy/35 to-navy/70" />
 
-        <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center text-white md:px-8">
+        <div className="absolute inset-0 flex flex-col items-center justify-end px-5 pb-5 text-center text-white md:justify-center md:px-8 md:pb-0">
           <motion.div
             style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
             className="relative max-w-full"
@@ -70,9 +70,9 @@ export function Hero({ onShop }: { onShop?: () => void }) {
           </motion.div>
 
           <motion.p
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.25, ease: EASE }}
+            transition={{ duration: 0.6, delay: 0.2, ease: EASE }}
             className="mt-3 max-w-[16rem] text-[13px] leading-snug text-white/95 drop-shadow-md md:mt-4 md:max-w-xl md:text-base md:leading-relaxed"
           >
             <span className="md:hidden">Farm-bred ornamental fish · Thrissur</span>
@@ -83,9 +83,9 @@ export function Hero({ onShop }: { onShop?: () => void }) {
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4, ease: EASE }}
+            transition={{ duration: 0.6, delay: 0.3, ease: EASE }}
             className="mt-5 flex flex-wrap items-center justify-center gap-2.5 md:mt-7 md:gap-3"
           >
             <Magnetic>

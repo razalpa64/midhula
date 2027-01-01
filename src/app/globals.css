@@ -124,7 +124,7 @@ textarea {
 }
 
 .page-enter {
-  animation: page-in 0.45s ease-out both;
+  animation: page-in 0.3s ease-out both;
 }
 
 .no-scrollbar {

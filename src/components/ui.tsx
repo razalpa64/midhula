@@ -145,7 +145,7 @@ export function Tilt({
 export function Magnetic({
   children,
   className,
-  strength = 0.32,
+  strength = 0.16,
 }: {
   children: ReactNode;
   className?: string;
