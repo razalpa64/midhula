@@ -15,6 +15,7 @@ export default function AboutPage() {
   return (
     <PublicShell>
       <main id="main-content">
+        <h1 className="sr-only">About Midhula Farm Hut</h1>
         <AboutStory />
         <Guides />
         <Faq />

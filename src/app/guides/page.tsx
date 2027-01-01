@@ -13,6 +13,7 @@ export default function GuidesPage() {
   return (
     <PublicShell>
       <main id="main-content">
+        <h1 className="sr-only">Free Malayalam fish guides</h1>
         <Guides all />
       </main>
     </PublicShell>

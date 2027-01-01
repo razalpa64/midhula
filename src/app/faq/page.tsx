@@ -26,6 +26,7 @@ export default function FaqPage() {
     <PublicShell>
       <main id="main-content">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+        <h1 className="sr-only">Midhula Farm Hut FAQ</h1>
         <Faq />
       </main>
     </PublicShell>

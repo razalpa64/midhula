@@ -23,7 +23,7 @@ export function Footer() {
               </p>
             </div>
             <div>
-              <h4 className="text-sm font-semibold text-white">Visit</h4>
+              <h2 className="text-sm font-semibold text-white">Visit</h2>
               <p className="mt-3 text-sm leading-relaxed text-white/70">{BRAND_INFO.address}</p>
               <a
                 href={BRAND_INFO.googleMapsUrl}
@@ -35,7 +35,7 @@ export function Footer() {
               </a>
             </div>
             <div>
-              <h4 className="text-sm font-semibold text-white">Contact</h4>
+              <h2 className="text-sm font-semibold text-white">Contact</h2>
               <ul className="mt-3 space-y-2 text-sm text-white/70">
                 <li>
                   <a className="hover:text-white" href={BRAND_INFO.primaryPhoneHref}>
