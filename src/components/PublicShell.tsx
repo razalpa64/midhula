@@ -8,7 +8,8 @@ import { EnquiryDrawer } from "./EnquiryDrawer";
 import { Footer } from "./Footer";
 import { Navbar } from "./Navbar";
 import { SmoothScrollProvider, useSmoothScroll } from "./SmoothScroll";
-import { IconBag, IconWhatsApp } from "./ui";
+import { IconBag, IconWhatsApp, ScrollProgress } from "./ui";
+import { MotionConfig, motion } from "motion/react";
 
 function scrollToId(id: string, lenis: ReturnType<typeof useSmoothScroll>) {
   const el = document.querySelector(id);
@@ -50,7 +51,9 @@ function ShellInner({
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="mx-auto min-h-screen max-w-[1280px] bg-page shadow-xl shadow-navy/5">
+      <ScrollProgress />
       <Navbar
         selectedCount={cart.totalCount}
         onOpenEnquiryList={() => cart.setDrawerOpen(true)}
@@ -75,7 +78,15 @@ function ShellInner({
             className="flex flex-1 items-center gap-3 px-5 py-3 text-left"
           >
             <IconBag className="size-5" />
-            <span className="text-sm font-semibold">{cart.totalCount} in bag</span>
+            <motion.span
+              key={cart.totalCount}
+              initial={{ scale: 0.7, opacity: 0.5 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ type: "spring", stiffness: 420, damping: 16 }}
+              className="inline-block text-sm font-semibold"
+            >
+              {cart.totalCount} in bag
+            </motion.span>
           </button>
           <button
             type="button"
@@ -111,9 +122,15 @@ function ShellInner({
                 Bag
               </span>
               {cart.totalCount > 0 ? (
-                <span className="absolute right-[22%] top-1 grid min-w-4 place-items-center rounded-full bg-navy px-1 text-[9px] font-bold leading-4 text-white">
+                <motion.span
+                  key={cart.totalCount}
+                  initial={{ scale: 0.6 }}
+                  animate={{ scale: 1 }}
+                  transition={{ type: "spring", stiffness: 480, damping: 15 }}
+                  className="absolute right-[22%] top-1 grid min-w-4 place-items-center rounded-full bg-navy px-1 text-[9px] font-bold leading-4 text-white"
+                >
                   {cart.totalCount}
-                </span>
+                </motion.span>
               ) : null}
             </button>
             {cart.totalCount > 0 ? (
@@ -161,6 +178,7 @@ function ShellInner({
         onBrowseShop={goShop}
       />
     </div>
+    </MotionConfig>
   );
 }
 
