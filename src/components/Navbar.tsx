@@ -49,11 +49,14 @@ export function Navbar({
   selectedCount,
   onOpenEnquiryList,
   onSearch,
+  onLiveSearch,
   searchQuery = "",
 }: {
   selectedCount: number;
   onOpenEnquiryList: () => void;
   onSearch?: (query: string) => void;
+  // Called as the user types (debounced). Does not scroll; only filters the shop on the home page.
+  onLiveSearch?: (query: string) => void;
   searchQuery?: string;
 }) {
   const [open, setOpen] = useState(false);
@@ -65,6 +68,20 @@ export function Navbar({
   useEffect(() => {
     setQ(searchQuery);
   }, [searchQuery]);
+
+  // Filter as you type. Refs keep new callback identities from re-firing the search.
+  // Only fires when the text differs from the committed query, so values pushed in from
+  // outside (e.g. a category chip clearing the search) never bounce back as a new search.
+  // Passes the untrimmed text so a typed space is not removed by the sync above.
+  const liveRef = useRef(onLiveSearch);
+  liveRef.current = onLiveSearch;
+  const committedRef = useRef(searchQuery);
+  committedRef.current = searchQuery;
+  useEffect(() => {
+    if (q === committedRef.current) return;
+    const t = window.setTimeout(() => liveRef.current?.(q), 180);
+    return () => window.clearTimeout(t);
+  }, [q]);
 
   // Lock page scroll while the menu is open, move focus into it, and close on Escape.
   useEffect(() => {
