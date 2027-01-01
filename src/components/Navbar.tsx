@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { BRAND_INFO } from "@/data/farmData";
 import { CATALOGUE_PRODUCTS } from "@/lib/catalogue";
@@ -64,6 +65,7 @@ export function Navbar({
   const lenis = useSmoothScroll();
   const router = useRouter();
   const closeRef = useRef<HTMLButtonElement>(null);
+  // The menu is portalled to <body> so no parent (header, page shell) can clip or tint it.
 
   useEffect(() => {
     setQ(searchQuery);
@@ -197,13 +199,13 @@ export function Navbar({
         </div>
       </header>
 
-      {/* Rendered outside the header: the header's blur effect would otherwise trap this full-screen layer. */}
-      {open ? (
+      {open
+        ? createPortal(
         <div
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-page px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-[max(0.9rem,env(safe-area-inset-top))] lg:hidden"
+          className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-white px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-[max(0.9rem,env(safe-area-inset-top))] lg:hidden"
         >
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-2">
@@ -259,8 +261,10 @@ export function Navbar({
             </a>
             <p className="mt-2 text-center text-[11px] text-muted">Opening WhatsApp is not a confirmed order.</p>
           </div>
-        </div>
-      ) : null}
+        </div>,
+        document.body
+          )
+        : null}
     </>
   );
 }

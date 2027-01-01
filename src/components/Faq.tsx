@@ -2,17 +2,33 @@
 
 import { useState } from "react";
 import { FAQS } from "@/data/farmData";
+import { SectionHead } from "./SectionHead";
 
 export function Faq({ preview = false }: { preview?: boolean }) {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="px-3 py-8 md:px-8 md:py-16">
-      <div className="mx-auto max-w-[760px]">
-        <h2 className="text-center font-display text-[1.65rem] font-extrabold tracking-tight md:text-3xl">
-          Frequently Asked Questions
-        </h2>
-        <div className="mt-8 divide-y divide-line border-y border-line">
+    <section id="faq" className="px-3 py-6 md:px-8 md:py-16">
+      <div className="mx-auto grid max-w-[1180px] gap-6 md:grid-cols-12 md:gap-14">
+        <div className="md:col-span-4">
+          <SectionHead
+            eyebrow="FAQ"
+            title="Questions, answered plainly"
+            note="Prices and dispatch are confirmed on WhatsApp before you pay."
+            action={
+              preview ? (
+                <a
+                  href="/faq"
+                  className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-4 text-sm font-semibold text-navy md:hidden"
+                >
+                  All questions
+                </a>
+              ) : null
+            }
+          />
+        </div>
+
+        <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white px-4 md:col-span-8 md:rounded-3xl md:px-7">
           {FAQS.map((item, i) => {
             const isOpen = open === i;
             return (
@@ -20,26 +36,28 @@ export function Faq({ preview = false }: { preview?: boolean }) {
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? null : i)}
-                  className="flex w-full min-h-14 items-center justify-between gap-4 py-4 text-left"
+                  className="flex w-full min-h-14 items-center justify-between gap-4 py-4 text-left md:py-5"
                   aria-expanded={isOpen}
                 >
-                  <span className="font-display text-[15px] font-bold md:text-base">{item.q}</span>
-                  <span className="grid size-8 shrink-0 place-items-center text-lg leading-none text-muted">
-                    {isOpen ? "–" : "+"}
+                  <span className="font-display text-[15px] font-bold md:text-[17px]">{item.q}</span>
+                  <span
+                    aria-hidden="true"
+                    className={`grid size-8 shrink-0 place-items-center rounded-full transition-all duration-300 ${
+                      isOpen ? "rotate-45 bg-navy text-white" : "bg-soft text-navy"
+                    }`}
+                  >
+                    <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.8">
+                      <path d="M8 3v10M3 8h10" />
+                    </svg>
                   </span>
                 </button>
                 {isOpen ? (
-                  <p className="pb-5 text-[14px] leading-relaxed text-muted md:text-[15px]">{item.a}</p>
+                  <p className="pb-5 pr-10 text-[14px] leading-relaxed text-muted md:pb-6 md:text-[15px]">{item.a}</p>
                 ) : null}
               </div>
             );
           })}
         </div>
-        {preview ? (
-          <a href="/faq" className="mt-4 inline-block text-sm font-semibold text-navy underline md:hidden">
-            All questions
-          </a>
-        ) : null}
       </div>
     </section>
   );

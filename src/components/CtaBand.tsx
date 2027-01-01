@@ -4,9 +4,13 @@ export function CtaBand({ onBrowseFeeds }: { onBrowseFeeds?: () => void }) {
   return (
     <section className="mx-auto max-w-[1180px] px-4 py-4 md:px-8 md:py-6">
       <div className="no-scrollbar flex gap-3 overflow-x-auto pb-1 snap-x snap-mandatory md:grid md:grid-cols-3 md:overflow-visible md:pb-0">
-        <div className="flex min-h-[200px] w-[85%] shrink-0 snap-start flex-col justify-between rounded-[22px] bg-card p-5 md:min-h-[280px] md:w-auto md:rounded-[28px] md:p-8">
+        <div className="flex min-h-[200px] w-[85%] shrink-0 snap-start flex-col justify-between rounded-[22px] border border-line bg-white p-5 md:min-h-[280px] md:w-auto md:rounded-[28px] md:p-8">
           <div>
-            <h2 className="font-display text-xl font-extrabold tracking-tight md:text-2xl">Live feeds & cultures</h2>
+            <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-muted">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-navy" />
+              Feed room
+            </p>
+            <h2 className="mt-3 font-display text-xl font-extrabold tracking-tight md:text-2xl">Live feeds &amp; cultures</h2>
             <p className="mt-2 text-[13px] leading-relaxed text-muted md:mt-3 md:text-sm">
               Moina starter cultures, Artemia capsules and Spirulina flakes — the same food that colours our own fry rooms.
             </p>
