@@ -814,7 +814,7 @@ export const FAQS = [
   },
   {
     q: "Do you ship live ornamental fish across India?",
-    a: "Yes. Fish leave Chembuchira in oxygen-sealed bags via courier across India. Dispatch day, tracking and DOA terms are confirmed on WhatsApp before you pay.",
+    a: "Yes. Fish leave Chembuchira by courier across India. Dispatch day, tracking and live-arrival terms are confirmed on WhatsApp before you pay.",
   },
   {
     q: "Are the photos on the website live batch photos?",
@@ -838,11 +838,11 @@ export const FAQS = [
   },
   {
     q: "Do you sell live food as well?",
-    a: "Yes — Moina starter cultures, Artemia capsules and Spirulina flakes, the same feeds we use in our own fry rooms. Add them from the Live Food & Feeds filter.",
+    a: "Yes — Moina starter cultures, Artemia capsules and Spirulina flakes. Add them from the Live Food & Feeds filter.",
   },
   {
     q: "What if a fish arrives unwell?",
-    a: "Tell us on WhatsApp with a photo as soon as the box arrives. DOA cover and next steps are agreed before dispatch so you are not guessing after delivery.",
+    a: "Tell us on WhatsApp with a photo as soon as the box arrives. Live-arrival and DOA terms are confirmed on WhatsApp before dispatch so you are not guessing after delivery.",
   },
 ];
 
