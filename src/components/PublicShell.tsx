@@ -8,7 +8,7 @@ import { EnquiryDrawer } from "./EnquiryDrawer";
 import { Footer } from "./Footer";
 import { Navbar } from "./Navbar";
 import { SmoothScrollProvider, useSmoothScroll } from "./SmoothScroll";
-import { IconBag, IconFish, IconWhatsApp, ScrollProgress } from "./ui";
+import { IconBag, IconWhatsApp, ScrollProgress } from "./ui";
 import { MotionConfig, motion } from "motion/react";
 
 function scrollToId(id: string, lenis: ReturnType<typeof useSmoothScroll>) {
@@ -101,51 +101,38 @@ function ShellInner({
 
       {!cart.drawerOpen ? (
         <nav
-          className="fixed inset-x-0 bottom-0 z-[65] border-t border-line bg-page/95 shadow-[0_-10px_24px_-18px_rgba(30,42,58,0.45)] backdrop-blur-md md:hidden"
+          className="fixed inset-x-0 bottom-0 z-[65] border-t border-line/80 bg-page/90 backdrop-blur-md md:hidden"
           aria-label="Mobile shortcuts"
         >
-          <div className="grid grid-cols-3 items-start px-3 pt-1.5 pb-[max(0.4rem,env(safe-area-inset-bottom))]">
-            <button
-              type="button"
-              onClick={goShop}
-              className="flex min-h-12 flex-col items-center justify-start gap-0.5 text-[11px] font-semibold leading-none text-navy"
-            >
-              <span className="grid size-8 place-items-center">
-                <IconFish className="size-[22px]" />
-              </span>
+          <div className="grid grid-cols-3 items-center px-2 pt-1 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+            <button type="button" onClick={goShop} className="flex min-h-12 items-center justify-center gap-1.5 text-[13px] font-semibold text-navy">
               Shop
             </button>
-            <button
-              type="button"
-              onClick={() => cart.setDrawerOpen(true)}
-              className="flex min-h-12 flex-col items-center justify-start gap-0.5 text-[11px] font-semibold leading-none text-navy"
-            >
-              <span className="relative grid size-8 place-items-center">
+            <button type="button" onClick={() => cart.setDrawerOpen(true)} className="flex min-h-12 items-center justify-center gap-1.5 text-[13px] font-semibold text-navy">
+              <span className="relative inline-flex items-center gap-1.5">
                 <IconBag className="size-[18px]" />
+                Bag
                 {cart.totalCount > 0 ? (
                   <motion.span
                     key={cart.totalCount}
                     initial={{ scale: 0.8 }}
                     animate={{ scale: 1 }}
                     transition={{ type: "spring", stiffness: 480, damping: 15 }}
-                    className="absolute -right-1.5 -top-0.5 grid min-w-4 place-items-center rounded-full bg-navy px-1 text-[9px] font-bold leading-4 text-white ring-2 ring-page"
+                    className="absolute -right-3 -top-1.5 grid min-w-4 place-items-center rounded-full bg-navy px-1 text-[9px] font-bold leading-4 text-white"
                   >
                     {cart.totalCount}
                   </motion.span>
                 ) : null}
               </span>
-              Bag
             </button>
             {cart.totalCount > 0 ? (
               <button
                 type="button"
                 onClick={() => cart.setDrawerOpen(true)}
                 aria-label="Send enquiry on WhatsApp"
-                className="flex min-h-12 flex-col items-center justify-start gap-0.5 text-[11px] font-semibold leading-none text-navy"
+                className="flex min-h-12 items-center justify-center gap-1.5 text-[13px] font-semibold text-navy"
               >
-                <span className="grid size-8 place-items-center rounded-full bg-navy text-white shadow-sm shadow-navy/20">
-                  <IconWhatsApp className="size-4" />
-                </span>
+                <IconWhatsApp className="size-[18px]" />
                 Enquiry
               </button>
             ) : (
@@ -154,11 +141,9 @@ function ShellInner({
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Send enquiry on WhatsApp"
-                className="flex min-h-12 flex-col items-center justify-start gap-0.5 text-[11px] font-semibold leading-none text-navy"
+                className="flex min-h-12 items-center justify-center gap-1.5 text-[13px] font-semibold text-navy"
               >
-                <span className="grid size-8 place-items-center rounded-full bg-navy text-white shadow-sm shadow-navy/20">
-                  <IconWhatsApp className="size-4" />
-                </span>
+                <IconWhatsApp className="size-[18px]" />
                 Enquiry
               </a>
             )}
