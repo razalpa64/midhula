@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/LegalPage";
 import { BRAND_INFO } from "@/data/farmData";
 
-export const metadata: Metadata = {
-  title: "Contact",
+export const metadata: Metadata = pageMetadata({
+  title: "Contact and visit the farm",
   description:
-    "Contact Midhula Farm Hut in Thrissur, Kerala by WhatsApp, phone or email.",
-  alternates: { canonical: "/contact" },
-};
+    "Contact Midhula Farm Hut in Nooluvally, Chembuchira, Thrissur by WhatsApp, phone or email. Enquiries are confirmed on WhatsApp, not by opening the chat.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
@@ -33,6 +34,11 @@ export default function ContactPage() {
         <li>
           <a href={BRAND_INFO.googleMapsUrl} target="_blank" rel="noreferrer" className="font-semibold text-navy">
             Open maps
+          </a>
+        </li>
+        <li>
+          <a href={BRAND_INFO.googleBusinessUrl} target="_blank" rel="noreferrer" className="font-semibold text-navy">
+            Google Business Profile
           </a>
         </li>
       </ul>

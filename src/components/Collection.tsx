@@ -16,6 +16,8 @@ import { motion } from "motion/react";
 import { EASE } from "./ui";
 import { ListingTags } from "./shop/ListingTags";
 import { speciesCareFor } from "@/data/speciesCare";
+import { productImageAlt } from "@/lib/seo";
+import Link from "next/link";
 
 const PAGE = 8;
 const PRICE_CEIL = Math.max(...CATALOGUE_PRODUCTS.map((p) => p.minPrice), 10);
@@ -235,7 +237,7 @@ export function Collection({
                         loading="lazy"
                         decoding="async"
                         src={img}
-                        alt={product.name}
+                        alt={productImageAlt(product)}
                         className="h-full w-full object-cover md:transition-transform md:duration-700 md:group-hover:scale-[1.02]"
                       />
                     ) : null}
@@ -258,9 +260,9 @@ export function Collection({
                       {product.category}
                     </p>
                     <h3 className="mt-0.5 line-clamp-2 font-display text-[13px] font-bold leading-tight md:text-lg">
-                      <button type="button" onClick={() => onQuickView(product)} className="text-left">
+                      <Link href={`/product/${product.id}`} className="text-left">
                         {product.name}
-                      </button>
+                      </Link>
                     </h3>
                     <p className="mt-1 text-[12px] font-semibold text-navy md:text-sm">{formatPrice(product)}</p>
                     <ListingTags product={product} className="mt-1.5" />

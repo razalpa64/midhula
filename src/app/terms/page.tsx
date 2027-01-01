@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/LegalPage";
 
-export const metadata: Metadata = {
-  title: "Terms",
+export const metadata: Metadata = pageMetadata({
+  title: "Website and enquiry terms",
   description:
-    "Terms for using the Midhula Farm Hut website and sending enquiries on WhatsApp.",
-  alternates: { canonical: "/terms" },
-};
+    "Terms for using the Midhula Farm Hut website and sending enquiries on WhatsApp. A listed price or an opened chat is not a confirmed order.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

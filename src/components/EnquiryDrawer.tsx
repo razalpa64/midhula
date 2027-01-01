@@ -280,7 +280,7 @@ export function EnquiryDrawer({
                 </>
               ) : (
                 <p className="mt-3 text-center text-xs text-fog">
-                  Add a variety before checkout.
+                  Add a variety before you send an enquiry.
                 </p>
               )}
             </div>

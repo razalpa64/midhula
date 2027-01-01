@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { BRAND_INFO } from "@/data/farmData";
+import { CATALOGUE_CATEGORIES } from "@/lib/catalogue";
 
 export function Footer() {
   return (
@@ -33,6 +35,14 @@ export function Footer() {
               >
                 Open maps
               </a>
+              <a
+                href={BRAND_INFO.googleBusinessUrl}
+                className="mt-2 block text-sm font-semibold text-white underline underline-offset-4"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Google Business Profile
+              </a>
             </div>
             <div>
               <h2 className="text-sm font-semibold text-white">Contact</h2>
@@ -63,6 +73,18 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/15 px-4 py-5 pb-[calc(5.25rem+env(safe-area-inset-bottom))] text-center text-xs text-white/70 md:pb-5">
+        <nav aria-label="Browse varieties" className="mx-auto mb-5 max-w-[1180px] border-b border-white/15 pb-5 text-left">
+          <h2 className="text-sm font-semibold text-white">Browse varieties</h2>
+          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-white/70">
+            {CATALOGUE_CATEGORIES.map((c) => (
+              <li key={c.slug}>
+                <Link href={`/shop/${c.slug}`} className="hover:text-white">
+                  {c.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
           <a href="/about" className="hover:text-white">
             About

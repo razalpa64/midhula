@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/LegalPage";
 
-export const metadata: Metadata = {
-  title: "Returns",
+export const metadata: Metadata = pageMetadata({
+  title: "Returns and dead-on-arrival terms",
   description:
-    "Returns and dead-on-arrival terms for live orders from Midhula Farm Hut.",
-  alternates: { canonical: "/returns" },
-};
+    "Dead-on-arrival and return terms for live ornamental fish from Midhula Farm Hut. Cover and next steps are agreed on WhatsApp before you pay.",
+  path: "/returns",
+});
 
 export default function ReturnsPage() {
   return (

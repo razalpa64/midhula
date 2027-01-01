@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { AboutStory } from "@/components/AboutStory";
 import { Faq } from "@/components/Faq";
 import { Guides } from "@/components/Guides";
 import { PublicShell } from "@/components/PublicShell";
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata: Metadata = pageMetadata({
+  title: "About the farm",
   description:
-    "The story behind Midhula Farm Hut, an ornamental fish farm in Nooluvally, Chembuchira, Thrissur, Kerala, and our free Malayalam fish-care guides.",
-  alternates: { canonical: "/about" },
-};
+    "Midhula Farm Hut is an ornamental fish farm in Nooluvally, Chembuchira, Thrissur, Kerala. Read the story and watch our free Malayalam fish-care guides.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

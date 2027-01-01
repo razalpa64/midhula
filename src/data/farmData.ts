@@ -70,6 +70,8 @@ export interface DeliveryStep {
 
 export interface YouTubeGuide {
   id: string;
+  /** Catalogue category slugs this guide relates to. Used for internal links to the shop. */
+  categorySlugs: string[];
   videoId: string;
   topic: string;
   title: string;
@@ -608,6 +610,7 @@ export const DELIVERY_STEPS: DeliveryStep[] = [
 export const YOUTUBE_GUIDES: YouTubeGuide[] = [
   {
     id: "green-zebra-breeding",
+    categorySlugs: ["zebra"],
     videoId: "QX29cm7MyLs",
     topic: "Fish Breeding",
     title: "Green Zebra Breeding Guide",
@@ -621,6 +624,7 @@ export const YOUTUBE_GUIDES: YouTubeGuide[] = [
   },
   {
     id: "moina-papaya-leaf",
+    categorySlugs: ["other-accessories"],
     videoId: "NDsRFq-HTw4",
     topic: "Moina Culture",
     title: "Moina Live Culture — Papaya Leaf",
@@ -633,6 +637,7 @@ export const YOUTUBE_GUIDES: YouTubeGuide[] = [
   },
   {
     id: "artemia-hatching",
+    categorySlugs: ["fish-food"],
     videoId: "gBHRU-Lm16I",
     topic: "Artemia Hatching",
     title: "Artemia Hatching Method",
@@ -645,6 +650,7 @@ export const YOUTUBE_GUIDES: YouTubeGuide[] = [
   },
   {
     id: "guppy-buying-guide",
+    categorySlugs: ["guppies"],
     videoId: "Kv2Ib_ttIMc",
     topic: "Guppy Care",
     title: "Guppy Buying & Tank Selection Guide",
@@ -657,6 +663,7 @@ export const YOUTUBE_GUIDES: YouTubeGuide[] = [
   },
   {
     id: "artemia-spirulina-flakes",
+    categorySlugs: ["fish-food"],
     videoId: "fe6TWzJuCHg",
     topic: "Fish Feeds",
     title: "Artemia & Spirulina Flakes Fish Food Guide",
@@ -669,6 +676,7 @@ export const YOUTUBE_GUIDES: YouTubeGuide[] = [
   },
   {
     id: "multi-species-showcase",
+    categorySlugs: ["platies", "swordtails", "betta", "zebra", "polar-parrot-fish"],
     videoId: "6mtpcGiUBJE",
     topic: "Farm Varieties",
     title: "Platy, Betta, Zebra, Swordtail & Polar Blue Showcase",

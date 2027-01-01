@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { CartProvider } from "@/components/CartProvider";
 import { BRAND_INFO } from "@/data/farmData";
 import { SITE_URL } from "@/lib/site";
+import { clip, jsonLd } from "@/lib/seo";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -11,6 +12,9 @@ export const viewport: Viewport = {
   themeColor: "#ffffff",
 };
 
+const SITE_DESCRIPTION =
+  "Farm-bred guppies, swordtails, platies, bettas, zebra danios, shrimp and live fish feeds from Midhula Farm Hut, Nooluvally, Chembuchira, Thrissur, Kerala. Enquire on WhatsApp for current batches.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: "Midhula Farm Hut",
@@ -18,11 +22,9 @@ export const metadata: Metadata = {
     default: "Midhula Farm Hut — Farm-bred ornamental fish · Thrissur, Kerala",
     template: "%s · Midhula Farm Hut",
   },
-  alternates: { canonical: "/" },
-  robots: { index: true, follow: true },
+  // Each page sets its own canonical. Do not set one here, or every page would point at "/".
   formatDetection: { telephone: true, email: true, address: false },
-  description:
-    "Farm-bred fancy guppies, platies, cichlids, swordtails, bettas, freshwater shrimp, and live Moina & Artemia cultures from Midhula Farm Hut in Nooluvally, Chembuchira, Thrissur, Kerala. Oxygen-packed all-India delivery. Enquire on WhatsApp.",
+  description: clip(SITE_DESCRIPTION),
   icons: {
     icon: "/images/brand/logo-transparent.png",
     apple: "/images/brand/logo.png",
@@ -34,7 +36,6 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     siteName: "Midhula Farm Hut",
-    url: "/",
     images: [
       {
         url: "/images/generated/hero-wander.jpg",
@@ -53,14 +54,18 @@ export const metadata: Metadata = {
   },
 };
 
-// Organisation and website facts, taken from BRAND_INFO. No ratings or reviews are claimed.
-const organisationJsonLd = {
+// Business and website facts, all taken from BRAND_INFO. No ratings, reviews, hours or coordinates are
+// claimed, because none are supplied. Add geo coordinates and opening hours from the Google Business Profile once confirmed.
+const businessJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": "LocalBusiness",
   "@id": `${SITE_URL}/#organization`,
   name: BRAND_INFO.name,
+  description:
+    "Ornamental fish farm and live fish feeds in Nooluvally, Chembuchira, Thrissur, Kerala. Enquiries and dispatch are confirmed on WhatsApp.",
   url: SITE_URL,
   logo: `${SITE_URL}/images/brand/logo.png`,
+  image: `${SITE_URL}/images/brand/logo.png`,
   email: BRAND_INFO.email,
   telephone: "+918129120437",
   address: {
@@ -71,7 +76,17 @@ const organisationJsonLd = {
     postalCode: "680684",
     addressCountry: "IN",
   },
-  sameAs: [BRAND_INFO.social.youtube.url],
+  areaServed: [
+    { "@type": "State", name: "Kerala" },
+    { "@type": "Country", name: "India" },
+  ],
+  hasMap: BRAND_INFO.googleMapsUrl,
+  sameAs: [
+    BRAND_INFO.googleBusinessUrl,
+    BRAND_INFO.social.youtube.url,
+    BRAND_INFO.social.instagram.url,
+    BRAND_INFO.social.facebook.url,
+  ],
 };
 
 const websiteJsonLd = {
@@ -80,6 +95,7 @@ const websiteJsonLd = {
   "@id": `${SITE_URL}/#website`,
   name: BRAND_INFO.name,
   url: SITE_URL,
+  inLanguage: "en-IN",
   publisher: { "@id": `${SITE_URL}/#organization` },
   potentialAction: {
     "@type": "SearchAction",
@@ -113,7 +129,7 @@ export default function RootLayout({
         </a>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify([organisationJsonLd, websiteJsonLd]) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd([businessJsonLd, websiteJsonLd]) }}
         />
         <CartProvider>{children}</CartProvider>
       </body>

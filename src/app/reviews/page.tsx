@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PublicShell } from "@/components/PublicShell";
 import { Reviews } from "@/components/Reviews";
 
-export const metadata: Metadata = {
-  title: "Reviews",
+export const metadata: Metadata = pageMetadata({
+  title: "Customer reviews",
   description:
-    "What customers say about Midhula Farm Hut.",
-  alternates: { canonical: "/reviews" },
-};
+    "What customers say about buying ornamental fish and live feeds from Midhula Farm Hut in Thrissur, Kerala, with a link to the Google business listing.",
+  path: "/reviews",
+});
 
 export default function ReviewsPage() {
   return (

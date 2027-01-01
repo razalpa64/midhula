@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/LegalPage";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy",
   description:
-    "How Midhula Farm Hut handles the details you share on this website and on WhatsApp.",
-  alternates: { canonical: "/privacy" },
-};
+    "How Midhula Farm Hut handles the details you share on this website and on WhatsApp. No account is needed and there is no online payment.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

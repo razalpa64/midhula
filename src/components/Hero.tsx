@@ -1,11 +1,14 @@
 "use client";
 
 import { motion, useMotionValue, useSpring } from "motion/react";
+import { preload } from "react-dom";
 import { BRAND_INFO } from "@/data/farmData";
 import { useSmoothScroll } from "./SmoothScroll";
 import { EASE, Magnetic } from "./ui";
 
 export function Hero({ onShop }: { onShop?: () => void }) {
+  // The poster is the first thing painted on a phone while the video loads. Fetch it early.
+  preload("/images/generated/hero-wander.jpg", { as: "image", fetchPriority: "high" });
   const lenis = useSmoothScroll();
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -66,6 +69,7 @@ export function Hero({ onShop }: { onShop?: () => void }) {
               <span className="hero-depth relative inline-block text-[clamp(2.4rem,12vw,7.2rem)]">
                 Midhula
               </span>
+              <span className="sr-only"> Farm Hut: farm-bred ornamental fish, Thrissur, Kerala</span>
             </h1>
           </motion.div>
 
