@@ -12,6 +12,8 @@ import { rankProducts } from "@/lib/search";
 import { IconBag, IconClose, IconMinus, IconPlus } from "./ui";
 import { useDialog } from "@/lib/useDialog";
 import { WishButton } from "./shop/WishButton";
+import { motion } from "motion/react";
+import { EASE } from "./ui";
 import { ListingTags } from "./shop/ListingTags";
 import { speciesCareFor } from "@/data/speciesCare";
 
@@ -210,13 +212,17 @@ export function Collection({
         </div>
 
         <div className="mt-3 grid grid-cols-2 gap-2.5 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
-          {shown.map((product) => {
+          {shown.map((product, i) => {
             const qty = quantities[product.id] ?? 0;
             const img = product.images[0];
             return (
-              <article
+              <motion.article
                 key={product.id}
-                className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm md:rounded-3xl"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "0px 0px -6% 0px" }}
+                transition={{ duration: 0.6, delay: (i % 4) * 0.05, ease: EASE }}
+                className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow duration-500 md:rounded-3xl md:hover:shadow-xl md:hover:shadow-navy/10"
               >
                 <div className="relative">
                   <button
@@ -225,7 +231,13 @@ export function Collection({
                     className="relative block aspect-[4/5] w-full overflow-hidden bg-soft"
                   >
                     {img ? (
-                      <img loading="lazy" decoding="async" src={img} alt={product.name} className="h-full w-full object-cover" />
+                      <img
+                        loading="lazy"
+                        decoding="async"
+                        src={img}
+                        alt={product.name}
+                        className="h-full w-full object-cover md:transition-transform md:duration-700 md:group-hover:scale-105"
+                      />
                     ) : null}
                     {product.imageKind !== "catalog-match" ? (
                       <span className="absolute bottom-2 left-2 rounded-full bg-white/95 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-muted">
@@ -257,7 +269,7 @@ export function Collection({
                     <button
                       type="button"
                       onClick={() => onAddToBag(product)}
-                      className="mt-auto flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full bg-navy px-3 py-2 text-[11px] font-semibold text-white"
+                      className="mt-auto flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full bg-navy px-3 py-2 text-[11px] font-semibold text-white transition-transform duration-150 active:scale-[0.97]"
                     >
                       <IconBag className="size-3.5" />
                       Add
@@ -284,7 +296,7 @@ export function Collection({
                     </div>
                   )}
                 </div>
-              </article>
+              </motion.article>
             );
           })}
         </div>

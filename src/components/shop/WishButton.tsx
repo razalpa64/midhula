@@ -1,6 +1,7 @@
 "use client";
 
 import { toggleWish, useWishlistIds } from "@/lib/clientLists";
+import { motion } from "motion/react";
 import { IconHeart } from "../ui";
 
 // One heart for every product surface. Saved = filled heart on a navy disc, so it reads at a glance.
@@ -31,7 +32,15 @@ export function WishButton({
           : "border-line bg-white/95 text-muted hover:border-navy hover:text-navy"
       } ${className}`}
     >
-      <IconHeart filled={saved} className="size-4" />
+      <motion.span
+        key={String(saved)}
+        initial={{ scale: 0.5 }}
+        animate={{ scale: 1 }}
+        transition={{ type: "spring", stiffness: 500, damping: 14 }}
+        className="grid place-items-center"
+      >
+        <IconHeart filled={saved} className="size-4" />
+      </motion.span>
     </button>
   );
 }

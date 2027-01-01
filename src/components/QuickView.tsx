@@ -154,7 +154,7 @@ export function QuickView({
                         onAddOrUpdate(product, qty);
                         onClose();
                       }}
-                      className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-navy py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white"
+                      className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-navy py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-transform duration-150 active:scale-[0.97]"
                     >
                       <IconCheck className="size-4" />
                       {currentQty > 0 ? "Update bag" : "Add to bag"}

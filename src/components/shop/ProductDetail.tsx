@@ -124,7 +124,7 @@ export function ProductDetail({
             <button
               type="button"
               onClick={() => cart.setQty(product, qty)}
-              className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-navy text-sm font-semibold text-white"
+              className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-navy text-sm font-semibold text-white transition-transform duration-150 active:scale-[0.97]"
             >
               <IconBag className="size-4" />
               {inBag > 0 ? "Update bag" : "Add to bag"}

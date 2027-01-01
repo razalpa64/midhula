@@ -46,7 +46,7 @@ export function ProductCard({ product }: { product: CatalogueProduct }) {
           <button
             type="button"
             onClick={() => cart.add(product, 1)}
-            className="flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full bg-navy text-[11px] font-semibold text-white"
+            className="flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full bg-navy text-[11px] font-semibold text-white transition-transform duration-150 active:scale-[0.97]"
           >
             <IconBag className="size-3.5" />
             {inBag > 0 ? "Add one more" : "Add to bag"}
