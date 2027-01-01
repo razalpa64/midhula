@@ -51,7 +51,7 @@ export function Hero({ onShop }: { onShop?: () => void }) {
         </video>
         <div className="absolute inset-0 bg-gradient-to-b from-navy/40 via-navy/35 to-navy/70" />
 
-        <div className="absolute inset-0 flex flex-col items-center justify-end px-5 pb-5 text-center text-white md:justify-center md:px-8 md:pb-0">
+        <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center text-white md:px-8">
           <motion.div
             style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
             className="relative max-w-full"
@@ -77,13 +77,9 @@ export function Hero({ onShop }: { onShop?: () => void }) {
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2, ease: EASE }}
-            className="mt-3 max-w-[16rem] text-[13px] leading-snug text-white/95 drop-shadow-md md:mt-4 md:max-w-xl md:text-base md:leading-relaxed"
+            className="mt-3 max-w-[18rem] text-[13px] leading-snug text-white/95 drop-shadow-md md:mt-4 md:max-w-xl md:text-base md:leading-relaxed"
           >
-            <span className="md:hidden">Farm-bred ornamental fish · Thrissur</span>
-            <span className="hidden md:inline">
-              Farm-bred ornamental fish from Nooluvally, Thrissur — add to your bag,
-              confirm live price on WhatsApp, oxygen-packed to your tank.
-            </span>
+            Farm-bred ornamental fish from Nooluvally, Thrissur — add to your bag, confirm live price on WhatsApp.
           </motion.p>
 
           <motion.div
@@ -105,7 +101,7 @@ export function Hero({ onShop }: { onShop?: () => void }) {
               <button
                 type="button"
                 onClick={() => go("#how")}
-                className="hidden min-h-11 items-center rounded-full border border-white/90 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm md:inline-flex"
+                className="inline-flex min-h-11 items-center rounded-full border border-white/90 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm"
               >
                 How it works
               </button>
