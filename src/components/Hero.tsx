@@ -77,9 +77,12 @@ export function Hero({ onShop }: { onShop?: () => void }) {
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2, ease: EASE }}
-            className="mt-3 max-w-[18rem] text-[13px] leading-snug text-white/95 drop-shadow-md md:mt-4 md:max-w-xl md:text-base md:leading-relaxed"
+            className="mt-3 max-w-[16rem] text-[13px] leading-snug text-white/95 drop-shadow-md md:mt-4 md:max-w-xl md:text-base md:leading-relaxed"
           >
-            Farm-bred ornamental fish from Nooluvally, Thrissur — add to your bag, confirm live price on WhatsApp.
+            <span className="md:hidden">Farm-bred ornamental fish · Thrissur</span>
+            <span className="hidden md:inline">
+              Farm-bred ornamental fish from Nooluvally, Thrissur — add to your bag, confirm live price on WhatsApp.
+            </span>
           </motion.p>
 
           <motion.div
