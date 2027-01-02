@@ -20,6 +20,11 @@ function getServerSnapshot() {
   return false;
 }
 
+// True when the dark theme is on. Server and first client render use light.
+export function useIsDark() {
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+}
+
 export function setTheme(dark: boolean) {
   const root = document.documentElement;
   root.classList.toggle("dark", dark);
