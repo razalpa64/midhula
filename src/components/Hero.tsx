@@ -49,7 +49,7 @@ export function Hero({ onShop }: { onShop?: () => void }) {
           <source src="/videos/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
           <source src="/videos/hero.mp4" type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-gradient-to-b from-navy/40 via-navy/35 to-navy/70" />
+        <div className="absolute inset-0 bg-gradient-to-b from-scrim/40 via-scrim/35 to-scrim/70" />
 
         <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center text-white md:px-8">
           <motion.div

@@ -124,8 +124,8 @@ export function Audience() {
                     loading="lazy"
                     className="absolute inset-0 h-full w-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-abyss/70 via-transparent to-transparent" />
-                  <div className="absolute bottom-4 left-4 rounded-full border border-cream/20 bg-abyss/60 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-cream backdrop-blur">
+                  <div className="absolute inset-0 bg-gradient-to-t from-scrim/70 via-transparent to-transparent" />
+                  <div className="absolute bottom-4 left-4 rounded-full border border-cream/20 bg-scrim/60 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-cream backdrop-blur">
                     {current.index} — {current.title}
                   </div>
                 </div>
