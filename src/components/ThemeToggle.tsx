@@ -23,7 +23,7 @@ function getServerSnapshot() {
 export function setTheme(dark: boolean) {
   const root = document.documentElement;
   root.classList.toggle("dark", dark);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0e1620" : "#ffffff");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#111111" : "#ffffff");
   try {
     window.localStorage.setItem(STORAGE_KEY, dark ? "dark" : "light");
   } catch {
