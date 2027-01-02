@@ -129,7 +129,7 @@ export function Collection({
             type="button"
             onClick={() => setSheetOpen(true)}
             aria-haspopup="dialog"
-            className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full bg-navy px-4 text-xs font-semibold text-on-navy"
+            className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-navy px-4 text-xs font-semibold text-on-navy"
           >
             Filter &amp; sort
             {filterCount > 0 ? (
