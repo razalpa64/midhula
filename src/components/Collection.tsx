@@ -120,7 +120,7 @@ export function Collection({
           </p>
         </div>
 
-        <div className="sticky top-[calc(4.1rem+env(safe-area-inset-top))] z-20 -mx-1 mt-4 flex items-center justify-between gap-3 bg-soft/95 py-2 backdrop-blur-md md:hidden">
+        <div className="sticky top-[calc(4.1rem+env(safe-area-inset-top))] z-20 -mx-1 mt-4 flex items-center justify-between gap-3 bg-soft/95 pb-2 pt-0 backdrop-blur-md md:hidden">
           <p className="min-w-0 truncate text-xs text-muted">
             <span className="font-semibold text-ink">{catTitle ?? "All varieties"}</span>
             {` · ${filtered.length} ${filtered.length === 1 ? "product" : "products"}`}
@@ -129,7 +129,7 @@ export function Collection({
             type="button"
             onClick={() => setSheetOpen(true)}
             aria-haspopup="dialog"
-            className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-navy px-4 text-xs font-semibold text-on-navy"
+            className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full bg-navy px-4 text-xs font-semibold text-on-navy"
           >
             Filter &amp; sort
             {filterCount > 0 ? (
