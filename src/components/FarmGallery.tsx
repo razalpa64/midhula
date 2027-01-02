@@ -54,7 +54,7 @@ export function FarmGallery() {
                   loading="lazy"
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-shape group-hover:scale-[1.05]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-abyss/80 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-scrim/80 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-cream/85">
                   <span className="text-lime">{String(i + 1).padStart(2, "0")}</span>
                   {frame.caption}

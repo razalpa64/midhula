@@ -42,7 +42,7 @@ export function CtaBand({ onBrowseFeeds }: { onBrowseFeeds?: () => void }) {
             alt="Oxygen-packed live fish dispatch"
             className="absolute inset-0 h-full w-full object-cover md:transition-transform md:duration-700 md:group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-navy/80 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-scrim/80 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-5 text-white md:p-6">
             <h3 className="font-display text-lg font-bold md:text-xl">Oxygen dispatch</h3>
             <p className="mt-1 text-[13px] text-white/85 md:text-sm">Kerala & all-India courier. Batch photos before you pay.</p>
@@ -58,7 +58,7 @@ export function CtaBand({ onBrowseFeeds }: { onBrowseFeeds?: () => void }) {
             alt="Midhula Farm Hut breeding ponds at dawn"
             className="absolute inset-0 h-full w-full object-cover md:transition-transform md:duration-700 md:group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-navy/80 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-scrim/80 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-5 text-white md:p-6">
             <h3 className="font-display text-lg font-bold md:text-xl">Nooluvally farm</h3>
             <p className="mt-1 text-[13px] text-white/85 md:text-sm">Walk the ponds, meet the founder, see the next batch.</p>

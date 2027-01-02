@@ -87,7 +87,7 @@ export function QuickView({
                     className="absolute inset-0 h-full w-full object-cover"
                   />
                 ) : null}
-                <div className="absolute inset-0 bg-gradient-to-t from-abyss/50 to-transparent md:bg-gradient-to-r" />
+                <div className="absolute inset-0 bg-gradient-to-t from-scrim/50 to-transparent md:bg-gradient-to-r" />
               </div>
 
               <div className="flex min-h-0 flex-1 flex-col">

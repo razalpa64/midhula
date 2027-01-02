@@ -55,7 +55,7 @@ export function Guides({ all = false }: { all?: boolean }) {
                     alt=""
                     className="h-full w-full object-cover md:transition-transform md:duration-700 md:group-hover:scale-105"
                   />
-                  <span className="absolute inset-0 grid place-items-center bg-navy/10">
+                  <span className="absolute inset-0 grid place-items-center bg-scrim/10">
                     <span className="grid size-11 place-items-center rounded-full bg-surface/95 text-navy shadow-lg">
                       <IconPlay className="size-4" />
                     </span>
