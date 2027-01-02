@@ -5,11 +5,13 @@ import { preload } from "react-dom";
 import { BRAND_INFO } from "@/data/farmData";
 import { useSmoothScroll } from "./SmoothScroll";
 import { EASE, Magnetic } from "./ui";
+import { useIsDark } from "./ThemeToggle";
 
 export function Hero({ onShop }: { onShop?: () => void }) {
   // The poster is the first thing painted on a phone while the video loads. Fetch it early.
   preload("/images/generated/hero-wander.jpg", { as: "image", fetchPriority: "high" });
   const lenis = useSmoothScroll();
+  const dark = useIsDark();
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const rx = useSpring(my, { stiffness: 60, damping: 18 });
@@ -37,6 +39,7 @@ export function Hero({ onShop }: { onShop?: () => void }) {
         }}
       >
         <video
+          key={dark ? "dark" : "light"}
           className="block h-[clamp(280px,40svh,360px)] w-full object-cover object-center md:aspect-[16/8.6] md:h-auto"
           autoPlay
           muted
@@ -46,10 +49,14 @@ export function Hero({ onShop }: { onShop?: () => void }) {
           poster="/images/generated/hero-wander.jpg"
           aria-label="Farm video of Midhula Farm Hut ponds"
         >
+          {/* Dark theme plays its own video on every screen size. If that file is missing, the
+              browser falls through to the light video below, so the hero never goes blank. */}
+          {dark ? <source src="/videos/hero-dark.mp4" type="video/mp4" /> : null}
           <source src="/videos/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
           <source src="/videos/hero.mp4" type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-gradient-to-b from-scrim/40 via-scrim/35 to-scrim/70" />
+        {/* Dark theme shows the video with no overlay. Light theme keeps its scrim. */}
+        {dark ? null : <div className="absolute inset-0 bg-gradient-to-b from-scrim/40 via-scrim/35 to-scrim/70" />}
 
         <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center text-white md:px-8">
           <motion.div
