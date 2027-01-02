@@ -71,7 +71,7 @@ function ShellInner({
       {children}
 
       {cart.totalCount > 0 && !cart.drawerOpen ? (
-        <div className="fixed bottom-5 left-1/2 z-[65] hidden w-[min(92vw,420px)] -translate-x-1/2 overflow-hidden rounded-full bg-navy text-white shadow-xl md:flex">
+        <div className="fixed bottom-5 left-1/2 z-[65] hidden w-[min(92vw,420px)] -translate-x-1/2 overflow-hidden rounded-full bg-navy text-on-navy shadow-xl md:flex">
           <button
             type="button"
             onClick={() => cart.setDrawerOpen(true)}
@@ -91,7 +91,7 @@ function ShellInner({
           <button
             type="button"
             onClick={() => cart.setDrawerOpen(true)}
-            className="m-1.5 flex items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-navy"
+            className="m-1.5 flex items-center gap-2 rounded-full bg-surface px-4 text-sm font-semibold text-navy"
           >
             <IconWhatsApp className="size-4" />
             Send enquiry on WhatsApp
@@ -118,7 +118,7 @@ function ShellInner({
                     initial={{ scale: 0.8 }}
                     animate={{ scale: 1 }}
                     transition={{ type: "spring", stiffness: 480, damping: 15 }}
-                    className="absolute -right-3 -top-1.5 grid min-w-4 place-items-center rounded-full bg-navy px-1 text-[9px] font-bold leading-4 text-white"
+                    className="absolute -right-3 -top-1.5 grid min-w-4 place-items-center rounded-full bg-navy px-1 text-[9px] font-bold leading-4 text-on-navy"
                   >
                     {cart.totalCount}
                   </motion.span>

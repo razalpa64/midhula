@@ -28,8 +28,8 @@ export function WishButton({
       title={saved ? "Saved to wishlist" : "Save to wishlist"}
       className={`grid size-9 place-items-center rounded-full border shadow-sm transition-[transform,background-color,color,border-color] duration-200 active:scale-90 md:size-10 ${
         saved
-          ? "border-navy bg-navy text-white"
-          : "border-line bg-white/95 text-muted hover:border-navy hover:text-navy"
+          ? "border-navy bg-navy text-on-navy"
+          : "border-line bg-surface/95 text-muted hover:border-navy hover:text-navy"
       } ${className}`}
     >
       <motion.span

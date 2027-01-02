@@ -7,7 +7,7 @@ export function SpeciesCare({ product }: { product: CatalogueProduct }) {
   const care = speciesCareFor(product.categorySlug);
   if (!care) {
     return (
-      <div className="rounded-2xl border border-line bg-white p-3 text-[12px] leading-relaxed text-muted">
+      <div className="rounded-2xl border border-line bg-surface p-3 text-[12px] leading-relaxed text-muted">
         <p className="font-semibold text-ink">Species care</p>
         <p className="mt-1">
           Not confirmed for this category yet. Ask the farm on WhatsApp for adult size, temperament,
@@ -18,7 +18,7 @@ export function SpeciesCare({ product }: { product: CatalogueProduct }) {
   }
   const isPair = product.unit === "pair";
   return (
-    <div className="rounded-2xl border border-line bg-white p-3 text-[12px] leading-relaxed">
+    <div className="rounded-2xl border border-line bg-surface p-3 text-[12px] leading-relaxed">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="font-semibold text-ink">Species care · {care.species}</p>
         <span className="rounded-full bg-soft px-2 py-0.5 text-[10px] font-semibold text-navy">

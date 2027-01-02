@@ -43,7 +43,7 @@ const STATS = [
 export function WhyMidhula() {
   return (
     <section id="why" className="px-3 py-6 md:px-8 md:py-16">
-      <div className="relative mx-auto max-w-[1180px] overflow-hidden rounded-[26px] bg-navy px-5 py-7 text-white md:rounded-[36px] md:px-12 md:py-14">
+      <div className="relative mx-auto max-w-[1180px] overflow-hidden rounded-[26px] bg-abyss px-5 py-7 text-white md:rounded-[36px] md:px-12 md:py-14">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-white/[0.06] blur-3xl"
@@ -117,7 +117,7 @@ export function WhyMidhula() {
                 key={f.title}
                 className="flex items-start gap-3 rounded-2xl bg-white/[0.07] p-3.5 ring-1 ring-white/10 md:gap-5 md:rounded-3xl md:p-6"
               >
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-navy md:size-12 md:rounded-2xl">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-on-white md:size-12 md:rounded-2xl">
                   {f.icon}
                 </span>
                 <span className="min-w-0">

@@ -22,7 +22,7 @@ export function Faq({ preview = false }: { preview?: boolean }) {
               preview ? (
                 <a
                   href="/faq"
-                  className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-4 text-sm font-semibold text-navy transition-colors hover:bg-soft md:hidden"
+                  className="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-4 text-sm font-semibold text-navy transition-colors hover:bg-soft md:hidden"
                 >
                   All questions
                 </a>
@@ -38,7 +38,7 @@ export function Faq({ preview = false }: { preview?: boolean }) {
               href={BRAND_INFO.defaultWhatsappUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-navy px-5 text-sm font-semibold text-white transition-colors hover:bg-navy/90"
+              className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-navy px-5 text-sm font-semibold text-on-navy transition-colors hover:bg-navy/90"
             >
               <IconWhatsApp className="size-4" />
               Ask on WhatsApp
@@ -46,7 +46,7 @@ export function Faq({ preview = false }: { preview?: boolean }) {
           </div>
         </div>
 
-        <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white px-4 md:col-span-8 md:rounded-3xl md:px-7">
+        <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface px-4 md:col-span-8 md:rounded-3xl md:px-7">
           {FAQS.map((item, i) => {
             const isOpen = open === i;
             const buttonId = `${baseId}-q-${i}`;
@@ -79,7 +79,7 @@ export function Faq({ preview = false }: { preview?: boolean }) {
                   <span
                     aria-hidden="true"
                     className={`grid size-8 shrink-0 place-items-center rounded-full transition-all duration-300 ${
-                      isOpen ? "rotate-45 bg-navy text-white" : "bg-soft text-navy group-hover:bg-line"
+                      isOpen ? "rotate-45 bg-navy text-on-navy" : "bg-soft text-navy group-hover:bg-line"
                     }`}
                   >
                     <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.8">

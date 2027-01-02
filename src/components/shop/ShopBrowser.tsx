@@ -71,7 +71,7 @@ export function ShopBrowser({
               <button
                 type="button"
                 onClick={() => setCat("")}
-                className={`rounded-full px-3 py-1.5 text-left text-sm ${cat === "" ? "bg-navy text-white" : "bg-soft"}`}
+                className={`rounded-full px-3 py-1.5 text-left text-sm ${cat === "" ? "bg-navy text-on-navy" : "bg-soft"}`}
               >
                 All ({products.length})
               </button>
@@ -80,7 +80,7 @@ export function ShopBrowser({
                   type="button"
                   key={c.slug}
                   onClick={() => setCat(c.slug)}
-                  className={`rounded-full px-3 py-1.5 text-left text-sm ${cat === c.slug ? "bg-navy text-white" : "bg-soft"}`}
+                  className={`rounded-full px-3 py-1.5 text-left text-sm ${cat === c.slug ? "bg-navy text-on-navy" : "bg-soft"}`}
                 >
                   {c.title} ({c.productCount})
                 </button>
@@ -92,7 +92,7 @@ export function ShopBrowser({
             <select
               value={unit}
               onChange={(e) => setUnit(e.target.value)}
-              className="mt-2 w-full rounded-full border border-line bg-white px-3 py-2 text-sm"
+              className="mt-2 w-full rounded-full border border-line bg-surface px-3 py-2 text-sm"
             >
               <option value="all">All units</option>
               {units.map((u) => (
@@ -123,10 +123,10 @@ export function ShopBrowser({
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Search products…"
-                className="w-full rounded-full border border-line bg-white px-4 py-2.5 text-sm outline-none focus:border-navy"
+                className="w-full rounded-full border border-line bg-surface px-4 py-2.5 text-sm outline-none focus:border-navy"
               />
               {suggestions.length > 0 ? (
-                <ul className="absolute z-20 mt-1 w-full overflow-hidden rounded-2xl border border-line bg-white shadow">
+                <ul className="absolute z-20 mt-1 w-full overflow-hidden rounded-2xl border border-line bg-surface shadow">
                   {suggestions.map((s) => (
                     <li key={s.id}>
                       <Link href={`/product/${s.id}`} className="block px-4 py-2 text-sm hover:bg-soft">
@@ -140,7 +140,7 @@ export function ShopBrowser({
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value)}
-              className="rounded-full border border-line bg-white px-3 py-2.5 text-sm"
+              className="rounded-full border border-line bg-surface px-3 py-2.5 text-sm"
             >
               <option value="name">Name</option>
               <option value="price-asc">Price: low to high</option>

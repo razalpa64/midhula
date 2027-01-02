@@ -38,7 +38,7 @@ export default function WishlistPage() {
             </p>
             <Link
               href="/#shop"
-              className="mt-5 inline-flex min-h-11 items-center rounded-full bg-navy px-5 text-sm font-semibold text-white"
+              className="mt-5 inline-flex min-h-11 items-center rounded-full bg-navy px-5 text-sm font-semibold text-on-navy"
             >
               Browse the shop
             </Link>
@@ -50,7 +50,7 @@ export default function WishlistPage() {
                 <button
                   type="button"
                   onClick={() => notInBag.forEach((p) => cart.add(p, 1))}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-navy px-5 text-sm font-semibold text-white"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-navy px-5 text-sm font-semibold text-on-navy"
                 >
                   <IconBag className="size-4" />
                   Add {notInBag.length === 1 ? "it" : `all ${notInBag.length}`} to bag
@@ -60,7 +60,7 @@ export default function WishlistPage() {
                 href={whatsAppHref}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-5 text-sm font-semibold text-navy"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface px-5 text-sm font-semibold text-navy"
               >
                 <IconWhatsApp className="size-4" />
                 Ask about these on WhatsApp

@@ -70,7 +70,7 @@ export default function AdminPage() {
           placeholder="Search inventory…"
           className="min-w-[200px] flex-1 rounded-full border border-line px-4 py-2 text-sm"
         />
-        <button type="button" onClick={save} className="rounded-full bg-navy px-4 py-2 text-sm font-semibold text-white">
+        <button type="button" onClick={save} className="rounded-full bg-navy px-4 py-2 text-sm font-semibold text-on-navy">
           Save
         </button>
         <button type="button" onClick={csv} className="rounded-full border border-line px-4 py-2 text-sm font-semibold">

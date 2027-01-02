@@ -90,7 +90,7 @@ export function EnquiryDrawer({
       {isOpen && (
         <>
           <motion.div
-            className="fixed inset-0 z-[90] bg-navy/40 backdrop-blur-sm"
+            className="fixed inset-0 z-[90] bg-abyss/40 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -164,7 +164,7 @@ export function EnquiryDrawer({
                   <button
                     type="button"
                     onClick={onBrowseShop}
-                    className="rounded-full border border-navy px-5 py-2.5 text-xs font-semibold text-navy hover:bg-navy hover:text-white"
+                    className="rounded-full border border-navy px-5 py-2.5 text-xs font-semibold text-navy hover:bg-navy hover:text-on-navy"
                   >
                     Browse the shop
                   </button>
@@ -262,7 +262,7 @@ export function EnquiryDrawer({
                     href={orderHref}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-3 flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-navy py-4 text-xs font-semibold uppercase tracking-[0.14em] text-white"
+                    className="mt-3 flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-navy py-4 text-xs font-semibold uppercase tracking-[0.14em] text-on-navy"
                   >
                     <IconWhatsApp className="size-4" />
                     Send enquiry on WhatsApp

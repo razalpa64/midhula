@@ -45,7 +45,7 @@ export function Marquee({ inverse = false }: { inverse?: boolean }) {
     <section
       aria-hidden="true"
       className={`overflow-hidden py-2 md:py-3 ${
-        inverse ? "bg-navy text-white" : "bg-soft text-navy"
+        inverse ? "bg-abyss text-white" : "bg-soft text-navy"
       }`}
     >
       <Loop>

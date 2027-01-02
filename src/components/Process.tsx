@@ -32,7 +32,7 @@ export function Process() {
         {STEPS.map((s, i) => (
           <Reveal key={s.n} delay={i * 0.08} y={20}>
             <div className="flex gap-4 rounded-2xl bg-soft p-4 md:block md:rounded-none md:bg-transparent md:p-2 md:text-left">
-              <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-white font-display text-sm font-bold text-navy md:mb-4 md:size-12 md:rounded-2xl md:border md:border-line md:bg-transparent md:text-lg md:text-muted">
+              <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-surface font-display text-sm font-bold text-navy md:mb-4 md:size-12 md:rounded-2xl md:border md:border-line md:bg-transparent md:text-lg md:text-muted">
                 {s.n}
               </div>
               <div>

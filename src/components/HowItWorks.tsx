@@ -40,7 +40,7 @@ export function HowItWorks() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "0px 0px -6% 0px" }}
               transition={{ duration: 0.45, delay: i * 0.05, ease: EASE }}
-              className="group relative w-[80%] shrink-0 snap-start rounded-2xl border border-line bg-white p-4 md:w-auto md:rounded-3xl md:p-7 md:transition-shadow md:duration-500 md:hover:shadow-lg md:hover:shadow-navy/5"
+              className="group relative w-[80%] shrink-0 snap-start rounded-2xl border border-line bg-surface p-4 md:w-auto md:rounded-3xl md:p-7 md:transition-shadow md:duration-500 md:hover:shadow-lg md:hover:shadow-navy/5"
             >
               <span
                 aria-hidden="true"

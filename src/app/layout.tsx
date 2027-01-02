@@ -104,6 +104,9 @@ const websiteJsonLd = {
   },
 };
 
+// Runs before first paint. Reads the saved choice and adds the "dark" class to <html>. Light by default.
+const THEME_SCRIPT = `(function(){try{if(window.localStorage.getItem("midhula-theme")==="dark"){document.documentElement.classList.add("dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#0e1620");}}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -112,6 +115,7 @@ export default function RootLayout({
   return (
     <html lang="en-IN" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"

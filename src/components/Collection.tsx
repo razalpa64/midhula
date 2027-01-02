@@ -129,11 +129,11 @@ export function Collection({
             type="button"
             onClick={() => setSheetOpen(true)}
             aria-haspopup="dialog"
-            className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-navy px-4 text-xs font-semibold text-white"
+            className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-navy px-4 text-xs font-semibold text-on-navy"
           >
             Filter &amp; sort
             {filterCount > 0 ? (
-              <span className="grid size-4 place-items-center rounded-full bg-white text-[10px] text-navy">
+              <span className="grid size-4 place-items-center rounded-full bg-surface text-[10px] text-navy">
                 {filterCount}
               </span>
             ) : null}
@@ -146,7 +146,7 @@ export function Collection({
               type="button"
               onClick={() => onChangeCategory("")}
               className={`shrink-0 rounded-full px-3.5 py-2 text-[12px] font-semibold ${
-                activeCategory === "" ? "bg-navy text-white" : "bg-white text-muted"
+                activeCategory === "" ? "bg-navy text-on-navy" : "bg-surface text-muted"
               }`}
             >
               All
@@ -157,7 +157,7 @@ export function Collection({
                 key={cat.slug}
                 onClick={() => onChangeCategory(cat.slug)}
                 className={`shrink-0 rounded-full px-3.5 py-2 text-[12px] font-semibold ${
-                  activeCategory === cat.slug ? "bg-navy text-white" : "bg-white text-muted"
+                  activeCategory === cat.slug ? "bg-navy text-on-navy" : "bg-surface text-muted"
                 }`}
               >
                 {cat.title}
@@ -186,7 +186,7 @@ export function Collection({
           <select
             value={tank}
             onChange={(e) => setTank(e.target.value as TankFilter)}
-            className="rounded-full border border-line bg-white px-3 py-1.5 text-xs text-ink"
+            className="rounded-full border border-line bg-surface px-3 py-1.5 text-xs text-ink"
             aria-label="Tank type"
           >
             {TANK_OPTIONS.map((o) => (
@@ -198,7 +198,7 @@ export function Collection({
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value)}
-            className="rounded-full border border-line bg-white px-3 py-1.5 text-xs text-ink"
+            className="rounded-full border border-line bg-surface px-3 py-1.5 text-xs text-ink"
             aria-label="Sort"
           >
             <option value="listed">Listed order</option>
@@ -224,7 +224,7 @@ export function Collection({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "0px 0px -6% 0px" }}
                 transition={{ duration: 0.45, delay: (i % 4) * 0.03, ease: EASE }}
-                className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow duration-500 md:rounded-3xl md:hover:shadow-lg md:hover:shadow-navy/5"
+                className="group flex flex-col overflow-hidden rounded-2xl bg-surface shadow-sm transition-shadow duration-500 md:rounded-3xl md:hover:shadow-lg md:hover:shadow-navy/5"
               >
                 <div className="relative">
                   <button
@@ -242,13 +242,13 @@ export function Collection({
                       />
                     ) : null}
                     {product.imageKind !== "catalog-match" ? (
-                      <span className="absolute bottom-2 left-2 rounded-full bg-white/95 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-muted">
+                      <span className="absolute bottom-2 left-2 rounded-full bg-surface/95 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-muted">
                         Category photo
                       </span>
                     ) : null}
                   </button>
                   {qty > 0 ? (
-                    <span className="pointer-events-none absolute left-2 top-2 rounded-full bg-navy px-2 py-0.5 text-[10px] font-semibold text-white">
+                    <span className="pointer-events-none absolute left-2 top-2 rounded-full bg-navy px-2 py-0.5 text-[10px] font-semibold text-on-navy">
                       In bag · {qty}
                     </span>
                   ) : null}
@@ -271,7 +271,7 @@ export function Collection({
                     <button
                       type="button"
                       onClick={() => onAddToBag(product)}
-                      className="mt-auto flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full bg-navy px-3 py-2 text-[11px] font-semibold text-white transition-transform duration-150 active:scale-[0.97]"
+                      className="mt-auto flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full bg-navy px-3 py-2 text-[11px] font-semibold text-on-navy transition-transform duration-150 active:scale-[0.97]"
                     >
                       <IconBag className="size-3.5" />
                       Add
@@ -308,7 +308,7 @@ export function Collection({
             <button
               type="button"
               onClick={() => setVisible((n) => n + PAGE)}
-              className="min-h-11 rounded-full bg-navy px-6 py-2.5 text-sm font-semibold text-white"
+              className="min-h-11 rounded-full bg-navy px-6 py-2.5 text-sm font-semibold text-on-navy"
             >
               View more
             </button>
@@ -327,7 +327,7 @@ export function Collection({
             aria-modal="true"
             aria-labelledby="filter-sheet-title"
           >
-            <div aria-hidden="true" onClick={() => setSheetOpen(false)} className="absolute inset-0 bg-navy/40" />
+            <div aria-hidden="true" onClick={() => setSheetOpen(false)} className="absolute inset-0 bg-abyss/40" />
             <div className="absolute inset-x-0 bottom-0 max-h-[82dvh] overflow-y-auto overscroll-contain rounded-t-[26px] bg-page px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3 shadow-2xl">
               <div className="mx-auto h-1 w-10 rounded-full bg-line" />
               <div className="mt-4 flex items-center justify-between gap-3">
@@ -343,7 +343,7 @@ export function Collection({
                   <button
                     type="button"
                     onClick={() => setSheetOpen(false)}
-                    className="grid size-11 place-items-center rounded-full border border-line bg-white text-ink"
+                    className="grid size-11 place-items-center rounded-full border border-line bg-surface text-ink"
                     aria-label="Close filters"
                   >
                     <IconClose className="size-4" />
@@ -358,7 +358,7 @@ export function Collection({
                     type="button"
                     onClick={() => onChangeCategory("")}
                     className={`rounded-full px-3.5 py-2 text-[12px] font-semibold ${
-                      activeCategory === "" ? "bg-navy text-white" : "bg-soft text-muted"
+                      activeCategory === "" ? "bg-navy text-on-navy" : "bg-soft text-muted"
                     }`}
                   >
                     All
@@ -369,7 +369,7 @@ export function Collection({
                       key={cat.slug}
                       onClick={() => onChangeCategory(cat.slug)}
                       className={`rounded-full px-3.5 py-2 text-[12px] font-semibold ${
-                        activeCategory === cat.slug ? "bg-navy text-white" : "bg-soft text-muted"
+                        activeCategory === cat.slug ? "bg-navy text-on-navy" : "bg-soft text-muted"
                       }`}
                     >
                       {cat.title}
@@ -398,7 +398,7 @@ export function Collection({
                 <select
                   value={tank}
                   onChange={(e) => setTank(e.target.value as TankFilter)}
-                  className="mt-2.5 min-h-11 w-full rounded-2xl border border-line bg-white px-4 text-sm text-ink"
+                  className="mt-2.5 min-h-11 w-full rounded-2xl border border-line bg-surface px-4 text-sm text-ink"
                   aria-label="Tank type"
                 >
                   {TANK_OPTIONS.map((o) => (
@@ -414,7 +414,7 @@ export function Collection({
                 <select
                   value={sort}
                   onChange={(e) => setSort(e.target.value)}
-                  className="mt-2.5 min-h-11 w-full rounded-2xl border border-line bg-white px-4 text-sm text-ink"
+                  className="mt-2.5 min-h-11 w-full rounded-2xl border border-line bg-surface px-4 text-sm text-ink"
                   aria-label="Sort"
                 >
                   <option value="listed">Listed order</option>
@@ -426,7 +426,7 @@ export function Collection({
               <button
                 type="button"
                 onClick={() => setSheetOpen(false)}
-                className="mt-7 min-h-12 w-full rounded-full bg-navy text-sm font-semibold text-white"
+                className="mt-7 min-h-12 w-full rounded-full bg-navy text-sm font-semibold text-on-navy"
               >
                 Show {filtered.length} {filtered.length === 1 ? "product" : "products"}
               </button>
@@ -446,7 +446,7 @@ export function Collection({
                 )}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-4 inline-flex min-h-11 items-center rounded-full border border-line bg-white px-5 text-sm font-semibold text-navy"
+                className="mt-4 inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-5 text-sm font-semibold text-navy"
               >
                 Ask on WhatsApp
               </a>
@@ -454,7 +454,7 @@ export function Collection({
             <button
               type="button"
               onClick={reset}
-              className="mt-4 min-h-11 rounded-full bg-navy px-5 py-2 text-sm font-semibold text-white"
+              className="mt-4 min-h-11 rounded-full bg-navy px-5 py-2 text-sm font-semibold text-on-navy"
             >
               Reset shop
             </button>

@@ -24,6 +24,9 @@
   --color-lagoon: #2a9d8f;
   --color-lime-deep: #15202c;
   --color-paper: #eef2f6;
+  --color-surface: #ffffff;
+  --color-on-navy: #ffffff;
+  --color-on-white: #1e2a3a;
 
   --animate-marquee: marquee 36s linear infinite;
   --animate-marquee-fast: marquee 22s linear infinite;
@@ -61,7 +64,40 @@ body {
 
 ::selection {
   background: var(--color-navy);
-  color: #fff;
+  color: var(--color-on-navy);
+}
+
+/* Dark theme. Light is the default. Toggled by adding the "dark" class on <html>. */
+html.dark {
+  color-scheme: dark;
+  --color-canvas: #060b11;
+  --color-page: #0e1620;
+  --color-surface: #162231;
+  --color-ink: #e9eef4;
+  --color-muted: #9bacbd;
+  --color-navy: #e9eef4;
+  --color-on-navy: #0e1620;
+  --color-soft: #131d2a;
+  --color-card: #1a2838;
+  --color-line: #2a3a4e;
+  --color-lime: #e9eef4;
+  --color-lime-deep: #cfdbe7;
+  --color-abyss: #050a10;
+  --color-pond: #162231;
+  --color-moss: #131d2a;
+  --color-fern: #1a2838;
+  --color-cream: #e9eef4;
+  --color-fog: #9bacbd;
+  --color-paper: #131d2a;
+}
+
+html.dark ::selection {
+  background: #e9eef4;
+  color: #0e1620;
+}
+
+body {
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 a:focus-visible,

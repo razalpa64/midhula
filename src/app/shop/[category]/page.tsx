@@ -99,7 +99,7 @@ export default async function CategoryPage({
           <div className="mt-5 flex flex-wrap gap-2.5">
             <Link
               href={`/?cat=${cat.slug}#shop`}
-              className="inline-flex min-h-11 items-center rounded-full bg-navy px-5 text-sm font-semibold text-white"
+              className="inline-flex min-h-11 items-center rounded-full bg-navy px-5 text-sm font-semibold text-on-navy"
             >
               Filter in the shop
             </Link>
@@ -107,14 +107,14 @@ export default async function CategoryPage({
               href={BRAND_INFO.defaultWhatsappUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-5 text-sm font-semibold text-navy"
+              className="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-5 text-sm font-semibold text-navy"
             >
               Ask on WhatsApp
             </a>
           </div>
         </header>
 
-        <section aria-labelledby="species-heading" className="mt-8 rounded-2xl border border-line bg-white p-4 md:p-6">
+        <section aria-labelledby="species-heading" className="mt-8 rounded-2xl border border-line bg-surface p-4 md:p-6">
           <h2 id="species-heading" className="font-display text-lg font-extrabold">
             Species care
           </h2>
@@ -175,7 +175,7 @@ export default async function CategoryPage({
             </h2>
             <ul className="mt-4 grid gap-3 md:grid-cols-2">
               {guides.map((guide) => (
-                <li key={guide.id} className="rounded-2xl border border-line bg-white p-4">
+                <li key={guide.id} className="rounded-2xl border border-line bg-surface p-4">
                   <p className="font-display text-[15px] font-bold leading-snug">{guide.title}</p>
                   <p className="mt-1 text-[13px] leading-relaxed text-muted">{guide.summary}</p>
                   <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold text-navy">

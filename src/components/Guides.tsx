@@ -26,7 +26,7 @@ export function Guides({ all = false }: { all?: boolean }) {
             href={BRAND_INFO.social.youtube.url}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-white px-4 text-sm font-semibold text-navy transition-colors hover:border-navy"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-surface px-4 text-sm font-semibold text-navy transition-colors hover:border-navy"
           >
             YouTube channel
             <IconArrowUpRight className="size-3.5" />
@@ -42,7 +42,7 @@ export function Guides({ all = false }: { all?: boolean }) {
             <article
               key={guide.id}
               id={guide.id}
-              className="group flex w-[78%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-line bg-white md:w-auto md:rounded-3xl md:transition-shadow md:duration-500 md:hover:shadow-xl md:hover:shadow-navy/10"
+              className="group flex w-[78%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-line bg-surface md:w-auto md:rounded-3xl md:transition-shadow md:duration-500 md:hover:shadow-xl md:hover:shadow-navy/10"
             >
               <a href={guide.url} target="_blank" rel="noreferrer" className="block flex-1">
                 <div className="relative aspect-video overflow-hidden bg-soft">
@@ -56,7 +56,7 @@ export function Guides({ all = false }: { all?: boolean }) {
                     className="h-full w-full object-cover md:transition-transform md:duration-700 md:group-hover:scale-105"
                   />
                   <span className="absolute inset-0 grid place-items-center bg-navy/10">
-                    <span className="grid size-11 place-items-center rounded-full bg-white/95 text-navy shadow-lg">
+                    <span className="grid size-11 place-items-center rounded-full bg-surface/95 text-navy shadow-lg">
                       <IconPlay className="size-4" />
                     </span>
                   </span>
