@@ -72,30 +72,30 @@ body {
 /* Dark theme. Light is the default. Toggled by adding the "dark" class on <html>. */
 html.dark {
   color-scheme: dark;
-  --color-canvas: #070c14;
-  --color-page: #0d1520;
-  --color-surface: #162234;
-  --color-ink: #dce6f3;
-  --color-muted: #a9bcd5;
-  --color-navy: #a7c5ea;
-  --color-on-navy: #0d1520;
-  --color-soft: #111c2c;
-  --color-card: #1a2a40;
-  --color-line: #56708c;
-  --color-lime: #a7c5ea;
-  --color-lime-deep: #c9dcf2;
-  --color-abyss: #060b13;
-  --color-pond: #162234;
-  --color-moss: #111c2c;
-  --color-fern: #1a2a40;
-  --color-cream: #dce6f3;
-  --color-fog: #a9bcd5;
-  --color-paper: #111c2c;
+  --color-canvas: #080808;
+  --color-page: #111111;
+  --color-surface: #1b1b1b;
+  --color-ink: #ececec;
+  --color-muted: #a3a3a3;
+  --color-navy: #e6e6e6;
+  --color-on-navy: #111111;
+  --color-soft: #161616;
+  --color-card: #202020;
+  --color-line: #666666;
+  --color-lime: #e6e6e6;
+  --color-lime-deep: #f2f2f2;
+  --color-abyss: #050505;
+  --color-pond: #1b1b1b;
+  --color-moss: #161616;
+  --color-fern: #202020;
+  --color-cream: #ececec;
+  --color-fog: #a3a3a3;
+  --color-paper: #161616;
 }
 
 html.dark ::selection {
-  background: #e9eef4;
-  color: #0e1620;
+  background: #e6e6e6;
+  color: #111111;
 }
 
 body {
