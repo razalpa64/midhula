@@ -87,7 +87,7 @@ export function ProductDetail({
           {zoom ? (
             <button
               type="button"
-              className="fixed inset-0 z-[80] grid place-items-center bg-navy/80 p-4"
+              className="fixed inset-0 z-[80] grid place-items-center bg-abyss/80 p-4"
               onClick={() => setZoom(false)}
               aria-label="Close image"
             >
@@ -131,7 +131,7 @@ export function ProductDetail({
             <button
               type="button"
               onClick={() => cart.setQty(product, qty)}
-              className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-navy text-sm font-semibold text-white transition-transform duration-150 active:scale-[0.97]"
+              className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-navy text-sm font-semibold text-on-navy transition-transform duration-150 active:scale-[0.97]"
             >
               <IconBag className="size-4" />
               {inBag > 0 ? "Update bag" : "Add to bag"}
@@ -161,7 +161,7 @@ export function ProductDetail({
             onClick={() => toggleWish(product.id)}
             aria-pressed={saved}
             className={`mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors ${
-              saved ? "border-navy bg-navy text-white" : "border-line bg-white text-navy hover:border-navy"
+              saved ? "border-navy bg-navy text-on-navy" : "border-line bg-surface text-navy hover:border-navy"
             }`}
           >
             <IconHeart filled={saved} className="size-4" />

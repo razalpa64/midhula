@@ -4,7 +4,7 @@ export function CtaBand({ onBrowseFeeds }: { onBrowseFeeds?: () => void }) {
   return (
     <section className="mx-auto max-w-[1180px] px-4 py-4 md:px-8 md:py-6">
       <div className="no-scrollbar flex gap-3 overflow-x-auto pb-1 snap-x snap-mandatory md:grid md:grid-cols-3 md:overflow-visible md:pb-0">
-        <div className="flex min-h-[200px] w-[85%] shrink-0 snap-start flex-col justify-between rounded-[22px] border border-line bg-white p-5 md:min-h-[280px] md:w-auto md:rounded-[28px] md:p-8">
+        <div className="flex min-h-[200px] w-[85%] shrink-0 snap-start flex-col justify-between rounded-[22px] border border-line bg-surface p-5 md:min-h-[280px] md:w-auto md:rounded-[28px] md:p-8">
           <div>
             <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-muted">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-navy" />
@@ -19,14 +19,14 @@ export function CtaBand({ onBrowseFeeds }: { onBrowseFeeds?: () => void }) {
             <button
               type="button"
               onClick={onBrowseFeeds}
-              className="mt-5 inline-flex min-h-11 w-fit items-center rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-white"
+              className="mt-5 inline-flex min-h-11 w-fit items-center rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-on-navy"
             >
               Browse all feeds
             </button>
           ) : (
             <a
               href="/?cat=fish-food#shop"
-              className="mt-5 inline-flex min-h-11 w-fit items-center rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-white"
+              className="mt-5 inline-flex min-h-11 w-fit items-center rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-on-navy"
             >
               Browse all feeds
             </a>

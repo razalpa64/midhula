@@ -95,7 +95,7 @@ export function Hero({ onShop }: { onShop?: () => void }) {
               <button
                 type="button"
                 onClick={shop}
-                className="inline-flex min-h-11 items-center rounded-full bg-white px-7 py-2.5 text-sm font-semibold text-navy shadow-lg shadow-navy/20 md:px-6 md:py-3"
+                className="inline-flex min-h-11 items-center rounded-full bg-white px-7 py-2.5 text-sm font-semibold text-on-white shadow-lg shadow-navy/20 md:px-6 md:py-3"
               >
                 Shop
               </button>

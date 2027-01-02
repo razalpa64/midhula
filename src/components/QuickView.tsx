@@ -51,7 +51,7 @@ export function QuickView({
       {product && (
         <>
           <motion.div
-            className="fixed inset-0 z-[96] bg-navy/40 backdrop-blur-md"
+            className="fixed inset-0 z-[96] bg-abyss/40 backdrop-blur-md"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -73,7 +73,7 @@ export function QuickView({
             >
               <button
                 onClick={onClose}
-                className="absolute right-3 top-3 z-10 grid size-11 place-items-center rounded-full border border-white/40 bg-white/90 text-ink backdrop-blur md:right-4 md:top-4"
+                className="absolute right-3 top-3 z-10 grid size-11 place-items-center rounded-full border border-white/40 bg-surface/90 text-ink backdrop-blur md:right-4 md:top-4"
                 aria-label="Close quick view"
               >
                 <IconClose className="size-4" />
@@ -154,7 +154,7 @@ export function QuickView({
                         onAddOrUpdate(product, qty);
                         onClose();
                       }}
-                      className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-navy py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-transform duration-150 active:scale-[0.97]"
+                      className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-navy py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-on-navy transition-transform duration-150 active:scale-[0.97]"
                     >
                       <IconCheck className="size-4" />
                       {currentQty > 0 ? "Update bag" : "Add to bag"}

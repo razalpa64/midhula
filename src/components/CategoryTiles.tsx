@@ -49,7 +49,7 @@ export function CategoryTiles({
                   alt=""
                   className="aspect-square w-full object-cover md:transition-transform md:duration-700 md:group-hover:scale-[1.02]"
                 />
-                <span className="block truncate bg-white px-2 py-1.5 text-[10px] font-semibold uppercase tracking-wide text-navy md:py-2 md:text-[11px]">
+                <span className="block truncate bg-surface px-2 py-1.5 text-[10px] font-semibold uppercase tracking-wide text-navy md:py-2 md:text-[11px]">
                   {cat.title}
                 </span>
               </button>

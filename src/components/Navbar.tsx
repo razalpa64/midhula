@@ -8,6 +8,7 @@ import { CATALOGUE_PRODUCTS } from "@/lib/catalogue";
 import { useDialog } from "@/lib/useDialog";
 import { useSmoothScroll } from "./SmoothScroll";
 import { IconBag, IconClose, IconMenu, IconSearch } from "./ui";
+import { ThemeIconButton, ThemeSegmented } from "./ThemeToggle";
 
 const DESKTOP_LINKS = [
   { label: "Shop", href: "/#shop" },
@@ -157,23 +158,27 @@ export function Navbar({
           <button
             type="button"
             onClick={onOpenEnquiryList}
-            className="hidden h-11 shrink-0 items-center gap-2 rounded-full border border-navy bg-white pl-3.5 pr-2.5 text-sm font-semibold text-navy transition-colors hover:bg-navy hover:text-white md:inline-flex"
+            className="hidden h-11 shrink-0 items-center gap-2 rounded-full border border-navy bg-surface pl-3.5 pr-2.5 text-sm font-semibold text-navy transition-colors hover:bg-navy hover:text-on-navy md:inline-flex"
             aria-label={`Open bag, ${selectedCount} ${selectedCount === 1 ? "item" : "items"}`}
           >
             <IconBag className="size-[18px]" />
             <span>Bag</span>
             {selectedCount > 0 ? (
-              <span className="grid min-w-6 place-items-center rounded-full bg-navy px-1.5 py-0.5 text-[11px] font-bold leading-none text-white">
+              <span className="grid min-w-6 place-items-center rounded-full bg-navy px-1.5 py-0.5 text-[11px] font-bold leading-none text-on-navy">
                 {selectedCount}
               </span>
             ) : null}
           </button>
 
+          <div className="hidden shrink-0 md:block">
+            <ThemeIconButton />
+          </div>
+
           <a
             href={BRAND_INFO.defaultWhatsappUrl}
             target="_blank"
             rel="noreferrer"
-            className="hidden shrink-0 rounded-full bg-navy px-4 py-2.5 text-sm font-semibold text-white lg:inline-flex"
+            className="hidden shrink-0 rounded-full bg-navy px-4 py-2.5 text-sm font-semibold text-on-navy lg:inline-flex"
           >
             WhatsApp
           </a>
@@ -199,7 +204,7 @@ export function Navbar({
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-white px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-[max(0.9rem,env(safe-area-inset-top))] lg:hidden"
+          className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-surface px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-[max(0.9rem,env(safe-area-inset-top))] lg:hidden"
         >
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-2">
@@ -216,6 +221,8 @@ export function Navbar({
               <IconClose className="size-5" />
             </button>
           </div>
+
+          <ThemeSegmented className="mt-5" />
 
           <nav className="mt-6 flex-1" aria-label="Mobile">
             {MENU_SECTIONS.map((section) => (
@@ -249,7 +256,7 @@ export function Navbar({
               href={BRAND_INFO.defaultWhatsappUrl}
               target="_blank"
               rel="noreferrer"
-              className="flex min-h-12 items-center justify-center rounded-full bg-navy px-5 text-sm font-semibold text-white"
+              className="flex min-h-12 items-center justify-center rounded-full bg-navy px-5 text-sm font-semibold text-on-navy"
             >
               Enquire on WhatsApp
             </a>

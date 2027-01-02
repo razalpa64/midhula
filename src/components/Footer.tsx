@@ -6,8 +6,8 @@ import { CATALOGUE_CATEGORIES } from "@/lib/catalogue";
 
 export function Footer() {
   return (
-    <footer id="contact" className="bg-navy text-white">
-      <div className="bg-navy text-white">
+    <footer id="contact" className="bg-abyss text-white">
+      <div className="bg-abyss text-white">
         <div className="mx-auto max-w-[1180px] px-4 py-10 md:px-8 md:py-14">
           <div className="grid gap-8 md:grid-cols-4 md:gap-10">
             <div className="md:col-span-2">

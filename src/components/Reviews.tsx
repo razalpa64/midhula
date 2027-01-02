@@ -17,7 +17,7 @@ export function Reviews({ preview = false }: { preview?: boolean }) {
             preview ? (
               <a
                 href="/reviews"
-                className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-4 text-sm font-semibold text-navy md:hidden"
+                className="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-4 text-sm font-semibold text-navy md:hidden"
               >
                 All reviews
               </a>
@@ -33,7 +33,7 @@ export function Reviews({ preview = false }: { preview?: boolean }) {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "0px 0px -6% 0px" }}
               transition={{ duration: 0.45, delay: i * 0.05, ease: EASE }}
-              className="relative w-[82%] shrink-0 snap-start rounded-2xl border border-line bg-white p-5 md:w-auto md:rounded-3xl md:p-8"
+              className="relative w-[82%] shrink-0 snap-start rounded-2xl border border-line bg-surface p-5 md:w-auto md:rounded-3xl md:p-8"
             >
               <span aria-hidden="true" className="absolute right-4 top-2 font-display text-6xl leading-none text-navy/10 md:right-6 md:text-7xl">
                 “
